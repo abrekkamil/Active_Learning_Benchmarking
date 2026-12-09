@@ -31,19 +31,22 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HOME = os.path.expanduser("~")
+# cluster paths (NCC by default; the Hamilton8 job exports its own)
+DATA = os.environ.get("ALB_DATASETS", f"{HOME}/Datasets")
+MANI = os.environ.get("ALB_MANIFESTS", f"{HOME}/Code/Federated_Learning/manifests")
 
 DATASETS = {
     # pool = train images after R is taken out
-    "deepcrack": dict(dataset_type="deepcrack", data_dir=f"{HOME}/Datasets/DeepCrack",
+    "deepcrack": dict(dataset_type="deepcrack", data_dir=f"{DATA}/DeepCrack",
                       val_count=50, pool=300 - 50, initial=45, query=6, full_epochs=100),
-    "crackseg9k": dict(dataset_type="crackseg9k", data_dir=f"{HOME}/Datasets/crackseg9k_disk",
+    "crackseg9k": dict(dataset_type="crackseg9k", data_dir=f"{DATA}/crackseg9k_disk",
                        val_count=100, pool=7332 - 100, initial=0.05, query=0.02, full_epochs=50),
     # photo-grouped split (addendum A, 9 Dec): pre-split folders; pool size from its split.json
-    "crackseg9k_pg": dict(dataset_type="crackseg9k", data_dir=f"{HOME}/Datasets/crackseg9k_photosplit_20261209",
+    "crackseg9k_pg": dict(dataset_type="crackseg9k", data_dir=f"{DATA}/crackseg9k_photosplit_20261209",
                           val_source="dir", val_count=0, pool=None, initial=0.05, query=0.02, full_epochs=50),
     "omnicrack30k": dict(dataset_type="omnicrack30k", data_dir="",
-                         manifest_path=f"{HOME}/Code/Federated_Learning/manifests/omnicrack30k_9kformat.csv",
-                         image_cache_dir=f"{HOME}/Datasets/OmniCrack30k_cache256",
+                         manifest_path=f"{MANI}/omnicrack30k_9kformat.csv",
+                         image_cache_dir=f"{DATA}/OmniCrack30k_cache256",
                          val_count=100, pool=14063 - 100, initial=0.05, query=0.02, full_epochs=50),
 }
 _pg = os.path.join(DATASETS["crackseg9k_pg"]["data_dir"], "split.json")
