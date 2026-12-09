@@ -153,6 +153,6 @@ reading `config/revision_B/<stage>/`), after the smoke passes.
 
 ## 11. Noted, not part of Group B
 
-- DeepCrack's official split has train and test images whose names suggest crops of the same photo (e.g. `11289-1…3` in
-  train, `11289-4…9` in test; 10 names occur in both folders with different bytes). Not checked further; a photo-level
-  check of DeepCrack could be a later addendum, as for CrackSeg9k.
+- DeepCrack's official split: 4 of 102 name prefixes occur in both train and test (e.g. `11289-1…10` in train,
+  `11289-1…11` in test; 10 names occur in both folders, with different bytes). These may be crops of the same photo.
+  Not checked further; a photo-level check of DeepCrack could be a later addendum, as for CrackSeg9k.
