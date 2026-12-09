@@ -1,0 +1,68 @@
+{
+ "rule": "revision/2026-12-09_addendum_A_crackseg9k_photo_split.md",
+ "n": 9159,
+ "groups": 1630,
+ "near_unions": 448,
+ "largest_group": 79,
+ "sizes": {
+  "pool": 7224,
+  "R": 103,
+  "test": 1832
+ },
+ "groups_spanning_parts": 0,
+ "residual_phash_le10_across_parts": {
+  "test-train": 16,
+  "train-val": 2
+ },
+ "test_from_official_test": 374,
+ "source_allocation": {
+  "CFD": {
+   "test": 18,
+   "train": 100
+  },
+  "Ceramic": {
+   "train": 78,
+   "test": 20,
+   "val": 2
+  },
+  "Crack500": {
+   "train": 2464,
+   "test": 627,
+   "val": 35
+  },
+  "CrackTree200": {
+   "train": 139,
+   "test": 35,
+   "val": 1
+  },
+  "DeepCrack": {
+   "test": 90,
+   "train": 349,
+   "val": 4
+  },
+  "GAPS384": {
+   "train": 298,
+   "test": 77,
+   "val": 8
+  },
+  "Masonry": {
+   "train": 167,
+   "test": 50,
+   "val": 23
+  },
+  "Rissbilder": {
+   "train": 2166,
+   "test": 547,
+   "val": 23
+  },
+  "SDNET2018": {
+   "train": 1129,
+   "test": 282
+  },
+  "Volker": {
+   "train": 334,
+   "test": 86,
+   "val": 7
+  }
+ }
+}
