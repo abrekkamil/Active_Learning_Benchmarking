@@ -5,13 +5,18 @@
   V2 every AL arm has the same main-model update count (oracle updates listed apart)
   V3 every run has a test curve point per cycle and final_model == "last"
   V4 labels: final labelled counts; sched's budgets equal dyn_rl's
-  V5 R size recorded and equal across arms
-Usage: python scripts/revision/check_runs.py <results root> [--prefix rv_]
+  V5 R size recorded and equal across arms (--stage B2: R may differ, but must equal the R<k> in the name)
+  Group B (--group B):
+  V6 bn_recompute is on and bn_recompute_time is logged for every training call
+  V7 per-image test counts at every curve point; pooled counts give the logged final F1
+  V8 every arm of a dataset+seed ran on one cluster (from results_dir: /nobackup = Hamilton8)
+Usage: python scripts/revision/check_runs.py <results root> [--prefix rv_] [--group B] [--stage B2]
 """
 import argparse, glob, json, os, collections
 
 ap = argparse.ArgumentParser()
 ap.add_argument("root"); ap.add_argument("--prefix", default="rv_")
+ap.add_argument("--group", default="A"); ap.add_argument("--stage", default="")
 a = ap.parse_args()
 runs = {}
 for p in sorted(glob.glob(os.path.join(a.root, "**", a.prefix + "*.json"), recursive=True)):
@@ -46,8 +51,28 @@ for key, arms in sorted(runs.items()):
             bad(f"V4 sched budgets {s} != dyn_rl {dd}")
         print(f"  V4 budgets dyn_rl {dd} | sched {s}")
     Rs = {k: h.get("reward_set_size") for k, (_, _, h) in arms.items()}
-    if len(set(Rs.values())) != 1: bad(f"V5 R sizes differ: {Rs}")
+    if a.stage == "B2":
+        wrong = {k: r for k, r in Rs.items() if not k.startswith(f"R{r}_")}
+        if wrong: bad(f"V5 R size does not match the name: {wrong}")
+        else: print(f"  V5 ok (B2): R sizes {sorted(set(Rs.values()))} match their names")
+    elif len(set(Rs.values())) != 1: bad(f"V5 R sizes differ: {Rs}")
     else: print(f"  V5 ok: R = {next(iter(Rs.values()))}")
+    if a.group == "B":
+        for k, (p, c, h) in arms.items():
+            t = h.get("bn_recompute_time") or []
+            if not c.get("bn_recompute"): bad(f"V6 {k}: bn_recompute off")
+            elif len(t) != len(h.get("updates", [])) or not all(x > 0 for x in t):
+                bad(f"V6 {k}: {len(t)} recompute times for {len(h.get('updates', []))} training calls")
+            pi = h.get("test_curve_per_image") or []
+            if len(pi) != len(h.get("test_curve_f1", [])): bad(f"V7 {k}: {len(pi)} per-image points")
+            elif pi:
+                tp, fp, fn = (sum(x[j] for x in pi[-1]) for j in range(3))
+                f1 = 2 * tp / max(2 * tp + fp + fn, 1)
+                if abs(f1 - h["final_test_metrics"]["f1"]) > 1e-3: bad(f"V7 {k}: pooled F1 {f1:.4f} != final")
+        clusters = {k: ("hamilton8" if c["results_dir"].startswith("/nobackup") else "ncc")
+                    for k, (_, c, _) in arms.items()}
+        if len(set(clusters.values())) != 1: bad(f"V8 clusters differ: {clusters}")
+        else: print(f"  V6/V7 checked; V8 ok: all on {next(iter(clusters.values()))}")
     for k, (_, _, h) in sorted(arms.items()):
         print(f"    {k:10s} final test F1 {h['final_test_metrics'].get('f1', float('nan')):.4f}  "
               f"curve {[round(x,3) for x in h.get('test_curve_f1', [])]}")

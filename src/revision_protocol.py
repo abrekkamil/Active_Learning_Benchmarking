@@ -92,6 +92,10 @@ def log_test_curve(system, model_wrapper, labeled_count, reward_set_size):
     else:
         m = model_wrapper.evaluate(system.dataset_test)
     h = system.history
+    if "host" not in h:   # Group B: where the run ran (V8 also reads results_dir)
+        import socket
+        h["host"] = socket.gethostname()
+        h["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
     pi = m.pop("per_image_counts", None)   # Group B: per-image [tp, fp, fn] on test, every cycle
     if pi is not None:
         h.setdefault("test_curve_per_image", []).append(pi)
