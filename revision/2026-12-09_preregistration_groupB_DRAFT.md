@@ -31,8 +31,8 @@ OmniCrack30k as the third dataset is still to be asked.
 
 ## 2. B1 · three seeds, all arms (answers R1.4, R1 minor 2 and 4)
 
-- Seeds 42, 123, 2026. Arms dyn_rl, fixed_rl, entropy, random, rand_filt, full; **sched: Kamil to decide** (see Q1).
-- 3 datasets × 3 seeds × 6 arms = 54 runs (63 with sched).
+- Seeds 42, 123, 2026. Arms dyn_rl, sched, fixed_rl, entropy, random, rand_filt, full (sched kept: Q1, Kamil 9 Dec).
+- 3 datasets × 3 seeds × 7 arms = 63 runs.
 - The initial set and R do not change with the seed (as in Group A and the paper). The seed changes weight init, shuffles
   and picks.
 
@@ -68,15 +68,14 @@ H200 ≈ Turing ÷ 3.5.
 
 | stage | runs | Turing-h | ≈ H200-h |
 |---|---|---|---|
-| B1 without sched | 54 | 65 | 19 |
-| B1 sched (if kept) | +9 | +9 | +3 |
+| B1 (7 arms) | 63 | 74 | 21 |
 | B2 | 42 | 50 | 14 |
 | B3 (CrackSeg9k) | 3 | 4 | 1 |
 | B4 | 12 | 13 | 4 |
-| **total without B5** | 111 (120) | ≈ 132 (141) | ≈ 38 (40) |
+| **total without B5** | 120 | ≈ 141 | ≈ 40 |
 
 Order: B1 first (it carries the main claims), then B3 and B4 (small), then B2. NCC has no GPU before 17 Dec (forecast
-9 Dec), so Hamilton8 (2 H200 at a time) carries most of it: B1 alone is about 10 h of wall time if both GPUs run.
+9 Dec), so Hamilton8 (2 H200 at a time) carries most of it: B1 alone is about 11 h of wall time if both GPUs run.
 
 ## 8. Reading rule
 
@@ -96,6 +95,7 @@ A run that fails is reported and rerun, not read.
 | P1 | fixed_rl − rand_filt | does the learned pick beat a uniform pick within the same filter, same budget? |
 | P2 | rand_filt − random | does the entropy filter help? |
 | P3 | dyn_rl − fixed_rl | does the dynamic-budget arm differ? (expected ≈ 0: its budget stays even) |
+| P5 | sched − rand_filt | does replaying dyn_rl's budgets differ from the fixed budget? (expected ≈ 0, same reason) |
 | P4 | fixed_rl − entropy, fixed_rl − random, dyn_rl − entropy, dyn_rl − random | the paper's main comparisons |
 | B3 | coreset − random, fixed_rl − coreset | R1.5 |
 | B2 | (R = 25) − (R = 100) and (R = 200) − (R = 100), for fixed_rl and dyn_rl | does the RL need a large R? |
@@ -114,11 +114,10 @@ learning curves with seed bands.
 
 ## 9. Open questions for Kamil before this becomes the pre-registration
 
-- **Q1:** keep `sched` in B1? With dyn_rl's even budget it repeats rand_filt; dropping it saves 9 runs. The note says keep
-  only if Professor Jelena wants it.
+- **Q1 (answered, Kamil 9 Dec ~20:30):** keep `sched` and test it against `rand_filt` for comparison (contrast P5).
 - **Q2:** 3 seeds, or 5 (adds 36 B1 runs, about 43 Turing-h)? With the fix, the repeat spread is 0.04, so 3 may be enough.
 - **Q3:** core-set on CrackSeg9k only, or on all three datasets?
-- **Q4:** approve B1 compute (≈ 19 H200-h) after the smoke passes?
+- **Q4:** approve B1 compute (≈ 21 H200-h) after the smoke passes?
 
 ## 10. Code still to do before launch
 
