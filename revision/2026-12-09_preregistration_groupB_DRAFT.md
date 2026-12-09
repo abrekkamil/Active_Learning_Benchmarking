@@ -115,7 +115,7 @@ learning curves with seed bands.
 ## 9. Open questions for Kamil before this becomes the pre-registration
 
 - **Q1 (answered, Kamil 9 Dec ~20:30):** keep `sched` and test it against `rand_filt` for comparison (contrast P5).
-- **Q2:** 3 seeds, or 5 (adds 36 B1 runs, about 43 Turing-h)? With the fix, the repeat spread is 0.04, so 3 may be enough.
+- **Q2 (answered, Kamil 9 Dec ~20:35):** 3 seeds (42, 123, 2026). With the BatchNorm fix the repeat spread is 0.04.
 - **Q3:** core-set on CrackSeg9k only, or on all three datasets?
 - **Q4:** approve B1 compute (≈ 21 H200-h) after the smoke passes?
 
