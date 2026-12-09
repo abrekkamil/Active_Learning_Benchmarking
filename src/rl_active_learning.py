@@ -788,6 +788,8 @@ class ActiveLearningSystemRL:
                           eval_metrics=eval_metrics, epoch_time=time.time() - t0)
         self.history.setdefault("updates", []).append(train_metrics["updates"])
         self.history["updates_total"] = int(sum(self.history["updates"]))
+        if "bn_recompute_time" in train_metrics:   # addendum B
+            self.history.setdefault("bn_recompute_time", []).append(train_metrics["bn_recompute_time"])
         score = self.get_primary_metric(self.config.task, eval_metrics)
         if getattr(self.config, "ckpt_rule", "best_overall") == "best_overall" and score > self.best_score:
             self.best_score = score

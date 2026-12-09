@@ -4,11 +4,35 @@ train_steps: a fixed number of optimiser steps on the labelled set, the same for
 every arm, so no method gets more gradient updates because it labels more or
 earlier (reviewer R1.4). It reshuffles the labelled set each time it runs out.
 """
+import random
 import time
 
+import numpy as np
 import torch
+from torch.optim.swa_utils import update_bn
 from torch.utils.data import DataLoader
 from tqdm import tqdm
+
+
+def recompute_bn(net, dataset, config, device):
+    """Addendum B (2026-12-09): reset and recompute BatchNorm running statistics on
+    `dataset` (cumulative average). All random-number states are restored afterwards,
+    so training, shuffles and picks are unchanged; only the stored statistics differ.
+    Returns the seconds spent (0.0 if the net has no BatchNorm)."""
+    if not any(isinstance(m, torch.nn.modules.batchnorm._BatchNorm) for m in net.modules()):
+        return 0.0
+    t0 = time.time()
+    st = (random.getstate(), np.random.get_state(), torch.get_rng_state(),
+          torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None)
+    was_training = net.training
+    loader = DataLoader(dataset, batch_size=getattr(config, "batch_size", 8), shuffle=False,
+                        num_workers=getattr(config, "num_workers", 2), pin_memory=True)
+    update_bn(loader, net, device=device)
+    net.train(was_training)
+    random.setstate(st[0]); np.random.set_state(st[1]); torch.set_rng_state(st[2])
+    if st[3] is not None:
+        torch.cuda.set_rng_state_all(st[3])
+    return float(time.time() - t0)
 
 
 def train_steps(model_wrapper, dataset, n_steps, config, desc="steps"):
@@ -50,11 +74,14 @@ def train_steps(model_wrapper, dataset, n_steps, config, desc="steps"):
             if done >= n_steps:
                 break
     pbar.close()
-    return {
+    out = {
         "train_loss": float(total_loss / max(done, 1)),
         "training_time": float(time.time() - start),
         "updates": int(done),
     }
+    if getattr(config, "bn_recompute", False):
+        out["bn_recompute_time"] = recompute_bn(net, dataset, config, model_wrapper.device)
+    return out
 
 
 def log_test_curve(system, model_wrapper, labeled_count, reward_set_size):
