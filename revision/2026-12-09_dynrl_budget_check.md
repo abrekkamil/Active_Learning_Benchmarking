@@ -54,3 +54,13 @@ hundredths per run. This matches what the logs show (scale 1.01–1.04).
   - (b) make the budget a sampled action (e.g. a categorical over a few scales, or a Beta), with a proper log-probability, and no entropy pull to 1.0;
   - (c) drop the dynamic-budget claim and the `sched` arm.
 - With 8 cycles per run, any learned budget gets only 8 rewards. Learning the budget across runs (or across datasets) would be a new method, not a fix.
+
+## Decision (Kamil, 9 Dec 2026, ~19:30)
+
+**Option (a): keep dyn_rl as in the paper and report it.** No code change to the budget head.
+Written after Group A and this check had been read; nothing of Group B has run.
+
+For the Group B pre-registration:
+- dyn_rl runs unchanged; record per cycle the budget, the scale (back-solvable from the budget) and the reward, as now.
+- `sched` stays as defined (replays dyn_rl's budgets); expect it to be an even schedule. Keep it only if Professor Jelena wants the arm; otherwise it can be dropped in the pre-registration with this note as the reason.
+- Paper wording (draft): "In our protocol the budget head stayed near its initial even split (scale 1.01–1.04 of the static budget on all datasets), so dyn_rl's results reflect its learned image selection with an effectively static budget."
