@@ -44,6 +44,7 @@ class DeepCrackSegmentationDataset(Dataset):
         val_fraction: float = 0.2,   # train-carve fraction, OR test-half fraction
         val_seed: int = 12345,
         val_count: int = 0,          # >0: val = exactly this many images (overrides val_fraction)
+        val_reserve: int = 0,        # Group B2: pool = after the first max(val_count, val_reserve) images
     ):
         assert split in ["train", "test", "val"]
         assert val_source in ["train", "test"]
@@ -55,6 +56,7 @@ class DeepCrackSegmentationDataset(Dataset):
         self.val_fraction = val_fraction
         self.val_seed = val_seed
         self.val_count = int(val_count or 0)
+        self.val_reserve = int(val_reserve or 0)
 
         if val_source == "train":
             if split == "test":
@@ -116,8 +118,11 @@ class DeepCrackSegmentationDataset(Dataset):
             n_first = min(self.val_count, len(shuffled) - 1)
         else:
             n_first = max(1, int(round(len(shuffled) * fraction)))
+        # Group B2: R sizes are nested prefixes of one shuffle; with val_reserve the pool starts after
+        # the largest R, so the pool (and the initial set) is the same for every R size.
+        n_block = max(n_first, min(self.val_reserve, len(shuffled) - 1)) if self.val_count > 0 else n_first
         first = sorted(shuffled[:n_first], key=lambda p: p[0])
-        second = sorted(shuffled[n_first:], key=lambda p: p[0])
+        second = sorted(shuffled[n_block:], key=lambda p: p[0])
         return first, second
 
     def _apply_split(self):

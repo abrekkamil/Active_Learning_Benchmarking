@@ -28,13 +28,14 @@ class OmniCrack30kDataset(Dataset):
     """
 
     def __init__(self, manifest_path, split="train", img_size=256,
-                 val_count=100, val_seed=12345, cache_dir=""):
+                 val_count=100, val_seed=12345, cache_dir="", val_reserve=0):
         assert split in ["train", "val", "test"]
         if not manifest_path or not os.path.exists(manifest_path):
             raise FileNotFoundError(f"OmniCrack30k manifest not found: {manifest_path!r}")
         self.split = split
         self.img_size = img_size
         self.val_count = int(val_count or 0)
+        self.val_reserve = int(val_reserve or 0)   # Group B2: pool after max(val_count, val_reserve)
         self.val_seed = val_seed
         self.cache_dir = cache_dir or ""
 
@@ -51,7 +52,8 @@ class OmniCrack30kDataset(Dataset):
                 random.Random(val_seed).shuffle(shuffled)
                 n_val = min(self.val_count, len(shuffled) - 1)
                 val_rows = sorted(shuffled[:n_val], key=lambda r: r["stem"])
-                pool_rows = sorted(shuffled[n_val:], key=lambda r: r["stem"])
+                n_block = max(n_val, min(self.val_reserve, len(shuffled) - 1))
+                pool_rows = sorted(shuffled[n_block:], key=lambda r: r["stem"])
             else:
                 val_rows, pool_rows = [], train_rows
             chosen = val_rows if split == "val" else pool_rows

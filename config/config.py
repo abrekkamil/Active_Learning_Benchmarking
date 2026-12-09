@@ -132,6 +132,7 @@ class ActiveLearningConfig:
     image_cache_dir: str = ""        # OmniCrack30k: optional folder of 256 px copies (<split>/<stem>.png)
     bn_recompute: bool = False       # addendum B: recompute BatchNorm stats on the labelled set after each cycle
     save_test_per_image: bool = False  # Group B: per-image [tp, fp, fn] on test at every curve point
+    val_reserve: int = 0             # Group B2: pool starts after max(val_count, val_reserve) of the R shuffle
 
     # =====================
     # Logging / Repro
