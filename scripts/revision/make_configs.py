@@ -38,11 +38,20 @@ DATASETS = {
                       val_count=50, pool=300 - 50, initial=45, query=6, full_epochs=100),
     "crackseg9k": dict(dataset_type="crackseg9k", data_dir=f"{HOME}/Datasets/crackseg9k_disk",
                        val_count=100, pool=7332 - 100, initial=0.05, query=0.02, full_epochs=50),
+    # photo-grouped split (addendum A, 9 Dec): pre-split folders; pool size from its split.json
+    "crackseg9k_pg": dict(dataset_type="crackseg9k", data_dir=f"{HOME}/Datasets/crackseg9k_photosplit_20261209",
+                          val_source="dir", val_count=0, pool=None, initial=0.05, query=0.02, full_epochs=50),
     "omnicrack30k": dict(dataset_type="omnicrack30k", data_dir="",
                          manifest_path=f"{HOME}/Code/Federated_Learning/manifests/omnicrack30k_9kformat.csv",
                          image_cache_dir=f"{HOME}/Datasets/OmniCrack30k_cache256",
                          val_count=100, pool=14063 - 100, initial=0.05, query=0.02, full_epochs=50),
 }
+_pg = os.path.join(DATASETS["crackseg9k_pg"]["data_dir"], "split.json")
+if os.path.exists(_pg):
+    import json as _json
+    DATASETS["crackseg9k_pg"]["pool"] = _json.load(open(_pg))["sizes"]["pool"]
+else:
+    del DATASETS["crackseg9k_pg"]   # not drawn yet
 AL_CYCLES = 8
 BATCH = 8
 
@@ -69,7 +78,7 @@ def base(ds, d, arm, seed, out_root):
         num_classes=2, img_size=256, task="segmentation", seed=seed, use_cuda=True,
         model_name="unet", lr=0.001, batch_size=8, num_workers=4,
         # split
-        val_source="train", val_fraction=0.0, val_count=d["val_count"], val_seed=12345,
+        val_source=d.get("val_source", "train"), val_fraction=0.0, val_count=d["val_count"], val_seed=12345,
         # AL schedule
         cold_start_strategy="simple_diversity", initial_labeled=d["initial"],
         al_cycles=AL_CYCLES, query_size=d["query"],

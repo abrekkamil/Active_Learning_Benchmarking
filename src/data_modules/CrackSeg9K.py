@@ -41,7 +41,7 @@ class CrackSeg9KDataset(Dataset):
         val_count: int = 0,          # >0: val = exactly this many images (overrides val_fraction)
     ):
         assert split in ["train", "test", "val"]
-        assert val_source in ["train", "test"]
+        assert val_source in ["train", "test", "dir"]
 
         self.root_dir = root_dir
         self.split = split
@@ -51,7 +51,10 @@ class CrackSeg9KDataset(Dataset):
         self.val_seed = val_seed
         self.val_count = int(val_count or 0)
 
-        if val_source == "train":
+        if val_source == "dir":   # pre-split folders root/{train,val,test}/{images,masks}
+            self.image_dir = os.path.join(root_dir, split, "images")
+            self.mask_dir = os.path.join(root_dir, split, "masks")
+        elif val_source == "train":
             if split == "test":
                 self.image_dir = os.path.join(root_dir, "test/images")
                 self.mask_dir = os.path.join(root_dir, "test/masks")
@@ -114,6 +117,8 @@ class CrackSeg9KDataset(Dataset):
         return first, second
 
     def _apply_split(self):
+        if self.val_source == "dir":
+            return self.samples
         if self.val_fraction <= 0.0 and self.val_count <= 0:
             return self.samples
 
