@@ -1,0 +1,87 @@
+{
+ "CFD": {
+  "images": 118,
+  "photos": 118,
+  "photos_in_both": 0,
+  "test_images": 18,
+  "test_images_from_a_train_photo": 0,
+  "pct": 0.0
+ },
+ "Ceramic": {
+  "images": 100,
+  "photos": 100,
+  "photos_in_both": 0,
+  "test_images": 20,
+  "test_images_from_a_train_photo": 0,
+  "pct": 0.0
+ },
+ "Crack500": {
+  "images": 3126,
+  "photos": 442,
+  "photos_in_both": 333,
+  "test_images": 626,
+  "test_images_from_a_train_photo": 626,
+  "pct": 100.0
+ },
+ "CrackTree200": {
+  "images": 175,
+  "photos": 175,
+  "photos_in_both": 0,
+  "test_images": 35,
+  "test_images_from_a_train_photo": 0,
+  "pct": 0.0
+ },
+ "DeepCrack": {
+  "images": 443,
+  "photos": 143,
+  "photos_in_both": 41,
+  "test_images": 89,
+  "test_images_from_a_train_photo": 69,
+  "pct": 77.5
+ },
+ "GAPS384": {
+  "images": 383,
+  "photos": 239,
+  "photos_in_both": 40,
+  "test_images": 77,
+  "test_images_from_a_train_photo": 43,
+  "pct": 55.8
+ },
+ "Masonry": {
+  "images": 240,
+  "photos": 76,
+  "photos_in_both": 28,
+  "test_images": 48,
+  "test_images_from_a_train_photo": 43,
+  "pct": 89.6
+ },
+ "Rissbilder": {
+  "images": 2736,
+  "photos": 180,
+  "photos_in_both": 116,
+  "test_images": 547,
+  "test_images_from_a_train_photo": 380,
+  "pct": 69.5
+ },
+ "SDNET2018": {
+  "images": 1411,
+  "photos": 104,
+  "photos_in_both": 86,
+  "test_images": 282,
+  "test_images_from_a_train_photo": 282,
+  "pct": 100.0
+ },
+ "Volker": {
+  "images": 427,
+  "photos": 58,
+  "photos_in_both": 46,
+  "test_images": 85,
+  "test_images_from_a_train_photo": 85,
+  "pct": 100.0
+ },
+ "ALL": {
+  "test_images": 1827,
+  "test_images_from_a_train_photo": 1528,
+  "pct": 83.6
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "n_images": 16143,
+ "split": {
+  "pool": 13963,
+  "R": 100,
+  "test": 2080
+ },
+ "pairs_phash_le10": 3658,
+ "near_pairs": 304,
+ "exact_pairs": 17,
+ "near_by_split_pair": {
+  "pool-pool": 64,
+  "test-test": 235,
+  "pool-test": 5
+ },
+ "exact_by_split_pair": {
+  "pool-pool": 14,
+  "test-test": 3
+ },
+ "near_by_source_pair": {
+  "BCL-BCL": 8,
+  "CSSC-CSSC": 5,
+  "CrSpEE-CrSpEE": 19,
+  "LCW-LCW": 5,
+  "S2DS-S2DS": 2,
+  "Stone331-Stone331": 231,
+  "TopoDS-TopoDS": 21,
+  "BCL-TopoDS": 11,
+  "DIC-DIC": 1,
+  "CrSpEE-TopoDS": 1
+ },
+ "cross_split_near_by_source_pair": {
+  "TopoDS-TopoDS": 3,
+  "BCL-TopoDS": 2
+ },
+ "test_images_with_a_near_dup_in_pool_or_R": 3,
+ "by_band": {
+  "phash<=0": 37,
+  "phash<=2": 107,
+  "phash<=4": 349,
+  "phash<=6": 890,
+  "phash<=8": 1885,
+  "phash<=10": 3658
+ },
+ "photo_level": {
+  "AEL": {
+   "images": 29,
+   "parsed": false
+  },
+  "BCL": {
+   "images": 7103,
+   "parsed": false
+  },
+  "CRKWH100": {
+   "images": 50,
+   "parsed": false
+  },
+  "CSSC": {
+   "images": 112,
+   "parsed": false
+  },
+  "CrSpEE": {
+   "images": 1096,
+   "parsed": false
+  },
+  "CrackLS315": {
+   "images": 155,
+   "parsed": true,
+   "photos": 98,
+   "photos_in_both": 0,
+   "test_images": 155,
+   "test_from_a_train_photo": 0
+  },
+  "DIC": {
+   "images": 401,
+   "parsed": false
+  },
+  "LCW": {
+   "images": 870,
+   "parsed": false
+  },
+  "S2DS": {
+   "images": 203,
+   "parsed": false
+  },
+  "Stone331": {
+   "images": 166,
+   "parsed": true,
+   "photos": 166,
+   "photos_in_both": 0,
+   "test_images": 166,
+   "test_from_a_train_photo": 0
+  },
+  "TopoDS": {
+   "images": 5893,
+   "parsed": true,
+   "photos": 132,
+   "photos_in_both": 0,
+   "test_images": 533,
+   "test_from_a_train_photo": 0
+  },
+  "UAV75": {
+   "images": 65,
+   "parsed": false
+  }
+ },
+ "test_per_source": {
+  "AEL": 29,
+  "BCL": 767,
+  "CRKWH100": 50,
+  "CSSC": 17,
+  "CrSpEE": 130,
+  "CrackLS315": 155,
+  "DIC": 100,
+  "LCW": 91,
+  "S2DS": 27,
+  "Stone331": 166,
+  "TopoDS": 533,
+  "UAV75": 15
+ }
+}

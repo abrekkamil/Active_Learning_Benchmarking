@@ -1,0 +1,92 @@
+{
+ "n_images": 9159,
+ "split": {
+  "pool": 7232,
+  "R": 100,
+  "test": 1827
+ },
+ "unmapped": 0,
+ "pairs_phash_le10": 768,
+ "near_pairs": 309,
+ "exact_pairs": 169,
+ "near_by_split_pair": {
+  "pool\u2013test": 108,
+  "test\u2013test": 9,
+  "pool\u2013pool": 190,
+  "R\u2013pool": 2
+ },
+ "exact_by_split_pair": {
+  "pool\u2013test": 61,
+  "test\u2013test": 7,
+  "pool\u2013pool": 101
+ },
+ "near_by_source_pair": {
+  "SDNET2018\u2013SDNET2018": 239,
+  "Rissbilder\u2013Rissbilder": 65,
+  "DeepCrack\u2013DeepCrack": 1,
+  "Volker\u2013Volker": 4
+ },
+ "near_mask_dice_lt_0_5": 64,
+ "test_images_with_a_near_dup_in_pool_or_R": 67,
+ "R_images_with_a_near_dup_in_pool": 2,
+ "by_band": {
+  "phash<=0": 170,
+  "phash<=2": 184,
+  "phash<=4": 230,
+  "phash<=6": 322,
+  "phash<=8": 480,
+  "phash<=10": 768
+ },
+ "source_allocation": {
+  "CFD": {
+   "test": 18,
+   "pool": 98,
+   "R": 2
+  },
+  "Ceramic": {
+   "test": 20,
+   "pool": 78,
+   "R": 2
+  },
+  "Crack500": {
+   "test": 626,
+   "pool": 2464,
+   "R": 36
+  },
+  "CrackTree200": {
+   "test": 35,
+   "pool": 139,
+   "R": 1
+  },
+  "DeepCrack": {
+   "test": 89,
+   "pool": 348,
+   "R": 6
+  },
+  "GAPS384": {
+   "test": 77,
+   "pool": 303,
+   "R": 3
+  },
+  "Masonry": {
+   "test": 48,
+   "pool": 191,
+   "R": 1
+  },
+  "Rissbilder": {
+   "test": 547,
+   "pool": 2165,
+   "R": 24
+  },
+  "SDNET2018": {
+   "test": 282,
+   "pool": 1110,
+   "R": 19
+  },
+  "Volker": {
+   "test": 85,
+   "pool": 336,
+   "R": 6
+  }
+ }
+}
