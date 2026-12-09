@@ -316,6 +316,15 @@ class ActiveLearningSystem:
             query_size = min(query_size, len(local_indices))
             selected_indices = rng.choice(len(local_indices), size=query_size, replace=False).tolist()
             uncertainties = [0.0] * len(local_indices)
+        elif self.config.query_strategy == "coreset":
+            # revision Group B3: k-centre greedy on the current model's bottleneck features, whole pool
+            from .revision_protocol import embed, kcenter_greedy
+            pool_f = embed(self.model, unlabeled_dataset, self.config)
+            lab_f = embed(self.model, self.get_labeled_dataset(), self.config)
+            selected_indices, dist = kcenter_greedy(pool_f, lab_f, query_size)
+            uncertainties = [0.0] * len(local_indices)
+            for i, dd in zip(selected_indices, dist):
+                uncertainties[i] = dd          # logged as the pick's distance to the covered set
         else:
             uncertainties = self.query_strategy.calculate_uncertainty(
                 model=self.model,

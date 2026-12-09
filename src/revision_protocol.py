@@ -106,3 +106,39 @@ def log_test_curve(system, model_wrapper, labeled_count, reward_set_size):
             system.cycle, labeled_count, reward_set_size,
             float(m.get("f1", 0.0)), float(m.get("mean_iou", 0.0))))
     return m
+
+
+def embed(model_wrapper, dataset, config):
+    """Mean-pooled U-Net bottleneck features of every image in `dataset`, in order (eval mode,
+    no gradients). Used by the core-set arm (Group B3)."""
+    net = model_wrapper.model
+    was_training = net.training
+    net.eval()
+    loader = DataLoader(dataset, batch_size=getattr(config, "batch_size", 8), shuffle=False,
+                        num_workers=getattr(config, "num_workers", 2), pin_memory=True)
+    out = []
+    with torch.no_grad():
+        for images, _ in loader:
+            out.append(net.get_bottleneck_features(images.to(model_wrapper.device)).float())
+    net.train(was_training)
+    return torch.cat(out)
+
+
+def kcenter_greedy(pool_feats, labelled_feats, k, chunk=4096):
+    """Core-set selection (Sener & Savarese 2018, k-centre greedy): repeatedly pick the pool point
+    farthest (Euclidean) from everything labelled or already picked. Deterministic (ties: lowest
+    index). Returns (picked pool positions, their distance at the time they were picked)."""
+    k = min(int(k), pool_feats.shape[0])
+    if labelled_feats.shape[0] > 0:
+        d = torch.full((pool_feats.shape[0],), float("inf"), device=pool_feats.device)
+        for i in range(0, labelled_feats.shape[0], chunk):
+            d = torch.minimum(d, torch.cdist(pool_feats, labelled_feats[i:i + chunk]).min(dim=1).values)
+    else:
+        d = torch.full((pool_feats.shape[0],), float("inf"), device=pool_feats.device)
+    picked, dist = [], []
+    for _ in range(k):
+        j = int(torch.argmax(d))
+        picked.append(j); dist.append(float(d[j]))
+        d = torch.minimum(d, torch.cdist(pool_feats, pool_feats[j:j + 1]).squeeze(1))
+        d[j] = -1.0
+    return picked, dist
