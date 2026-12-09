@@ -40,7 +40,7 @@ OmniCrack30k as the third dataset is still to be asked.
 
 - fixed_rl and dyn_rl with R = 25, 50, 100, 200 on CrackSeg9k and OmniCrack30k; DeepCrack 25 and 50 only (200 does not
   fit).
-- **Fixed pool across R sizes (changed 9 Dec ~21:30, before any run; my proposal, for Kamil to confirm).** If a smaller R
+- **Fixed pool across R sizes (changed 9 Dec ~21:30, before any run; Kamil approved ~22:00).** If a smaller R
   left more images in the pool, the pool and the initial set (k-means on the pool) would change with R, and the sweep
   would mix two effects. So in every B2 run the largest R block (200 images; DeepCrack 50) is kept out of the pool, and
   R = k is the first k images of that block. Images of the block not in R are unused. Pools: CrackSeg9k 7,126,
@@ -135,7 +135,7 @@ learning curves with seed bands.
 - **Q2 (answered, Kamil 9 Dec ~20:35):** 3 seeds (42, 123, 2026). With the BatchNorm fix the repeat spread is 0.04.
 - **Q3 (answered, Kamil 9 Dec ~20:40):** core-set on all three datasets.
 - **Q4:** approve B1 compute (≈ 21 H200-h) after the smoke passes?
-- **Q5:** the fixed pool for B2 (section 3), which adds 12 runs (≈ 5 H200-h)?
+- **Q5 (answered, Kamil 9 Dec ~22:00):** fixed pool for B2 (section 3), 12 more runs.
 
 ## 10. Code before launch (done 9 Dec, ~21:50; CPU tests in `scripts/revision/tests/`)
 
