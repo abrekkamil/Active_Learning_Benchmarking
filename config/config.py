@@ -114,6 +114,24 @@ class ActiveLearningConfig:
     match_static_budget: bool = False
     total_label_cap: Optional[int] = None
     # =====================
+    # CACAIE revision protocol (Dec 2026). Every default reproduces the
+    # old behaviour; the revision configs switch them on.
+    # =====================
+    val_count: int = 0               # >0: reward/selection set R = this many images
+                                     #     taken from train/ with val_seed (overrides val_fraction)
+    steps_per_cycle: int = 0         # >0: fixed optimiser steps per AL cycle, same for every arm
+    warmup_steps: int = 0            # >0: fixed steps for the initial training (cycle 0)
+    ckpt_rule: str = "best_overall"  # "best_overall" (old: best on R over the whole run)
+                                     # | "last" (the model at the end of each cycle; R picks nothing)
+    eval_test_each_cycle: bool = False  # score test once per cycle for the curves (reporting only)
+    save_cycle_ckpts: bool = False   # keep a checkpoint per cycle (for later inference-only analyses)
+    rl_selector: str = "policy"      # "policy" | "random_in_candidates" (RL entropy filter, then uniform pick)
+    budget_schedule: Optional[List[int]] = None  # per-cycle budgets replacing the policy's budget
+    schedule_source: str = ""        # where budget_schedule came from (record only)
+    manifest_path: str = ""          # OmniCrack30k: CSV manifest (stem,source,split,image_path,mask_path,...)
+    image_cache_dir: str = ""        # OmniCrack30k: optional folder of 256 px copies (<split>/<stem>.png)
+
+    # =====================
     # Logging / Repro
     # =====================
     seed: int = 42

@@ -38,6 +38,7 @@ class CrackSeg9KDataset(Dataset):
         val_source: str = "train",   # "train" | "test"
         val_fraction: float = 0.2,
         val_seed: int = 12345,
+        val_count: int = 0,          # >0: val = exactly this many images (overrides val_fraction)
     ):
         assert split in ["train", "test", "val"]
         assert val_source in ["train", "test"]
@@ -48,6 +49,7 @@ class CrackSeg9KDataset(Dataset):
         self.val_source = val_source
         self.val_fraction = val_fraction
         self.val_seed = val_seed
+        self.val_count = int(val_count or 0)
 
         if val_source == "train":
             if split == "test":
@@ -78,7 +80,7 @@ class CrackSeg9KDataset(Dataset):
 
         print(f"[CrackSeg9K] {len(self.samples)} samples for split='{split}' "
               f"(val_source={val_source}, val_fraction={val_fraction}, "
-              f"val_seed={val_seed})")
+              f"val_seed={val_seed}, val_count={self.val_count})")
 
     def _collect_pairs(self):
         image_files = []
@@ -103,13 +105,16 @@ class CrackSeg9KDataset(Dataset):
         rng = random.Random(self.val_seed)
         shuffled = ordered[:]
         rng.shuffle(shuffled)
-        n_first = max(1, int(round(len(shuffled) * fraction)))
+        if self.val_count > 0:
+            n_first = min(self.val_count, len(shuffled) - 1)
+        else:
+            n_first = max(1, int(round(len(shuffled) * fraction)))
         first = sorted(shuffled[:n_first], key=lambda p: p[0])
         second = sorted(shuffled[n_first:], key=lambda p: p[0])
         return first, second
 
     def _apply_split(self):
-        if self.val_fraction <= 0.0:
+        if self.val_fraction <= 0.0 and self.val_count <= 0:
             return self.samples
 
         if self.val_source == "train":

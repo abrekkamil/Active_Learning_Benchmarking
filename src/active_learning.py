@@ -10,7 +10,8 @@ from typing import List, Tuple, Dict, Any, Optional
 import datetime
 from .cold_start_strategies import ColdStartStrategies
 from .query_strategies import QueryStrategies
-from .utils import setup_logging, save_checkpoint, load_checkpoint
+from .utils import setup_logging, save_checkpoint, load_checkpoint, set_seed
+from .revision_protocol import train_steps, log_test_curve
 from .data_modules.factory import load_dataset
 from .models import build_model
 
@@ -47,6 +48,7 @@ class ActiveLearningSystem:
         self.system_start_time = datetime.datetime.now()
 
         self.config = config
+        set_seed(config.seed)   # revision: the classical path was not seeded before
         self.device = torch.device(
             "cuda" if torch.cuda.is_available() and config.use_cuda else "cpu"
         )
@@ -94,6 +96,11 @@ class ActiveLearningSystem:
         self.cycle = 0
         self.best_score = 0.0
         self.history = {}
+        self._last_test_metrics = None
+        if not skip_cold_start:
+            # revision: record the initial labelled set so every arm can be checked to share it
+            self.history["initial_labeled"] = [list(s) for s in self.labeled_indices]
+        self.history["reward_set_size"] = len(self.dataset_val)
         
         print(f"Active Learning System initialized with:")
         print(f"  Device: {self.device}")
@@ -200,7 +207,45 @@ class ActiveLearningSystem:
 
         return f"{source}_{idx}"
     
+    def _steps_for_cycle(self):
+        """Revision protocol: fixed optimiser steps for this cycle, or None (old epoch mode)."""
+        warm = int(getattr(self.config, "warmup_steps", 0) or 0)
+        per = int(getattr(self.config, "steps_per_cycle", 0) or 0)
+        if self.cycle == 0:
+            return warm if warm > 0 else (per if per > 0 else None)
+        return per if per > 0 else None
+
+    def _train_fixed_steps(self, n_steps):
+        labeled_dataset = self.get_labeled_dataset()
+        print(f"\nTraining cycle {self.cycle} with {len(self.labeled_indices)} samples, {n_steps} steps")
+        t0 = time.time()
+        train_metrics = train_steps(self.model, labeled_dataset, n_steps, self.config,
+                                    desc=f"cycle {self.cycle}")
+        eval_metrics = self.model.evaluate(self.dataset_val)   # R: logged; used only by best_overall
+        self._log_metrics(epoch=0, train_time=time.time() - t0,
+                          train_metrics=train_metrics, eval_metrics=eval_metrics)
+        self.history.setdefault("updates", []).append(train_metrics["updates"])
+        self.history["updates_total"] = int(sum(self.history["updates"]))
+        score = self.get_primary_metric(self.config.task, eval_metrics)
+        if getattr(self.config, "ckpt_rule", "best_overall") == "best_overall" and score > self.best_score:
+            self.best_score = score
+            self._save_ckpt("best", 0, score)
+        self._end_of_cycle(score)
+        self.cycle += 1
+        self.save_results()
+        return [eval_metrics]
+
+    def _end_of_cycle(self, score):
+        if getattr(self.config, "eval_test_each_cycle", False):
+            self._last_test_metrics = log_test_curve(
+                self, self.model, len(self.labeled_indices), len(self.dataset_val))
+        if getattr(self.config, "save_cycle_ckpts", False):
+            self._save_ckpt(f"cycle{self.cycle:02d}", 0, score)
+
     def train(self, epochs: Optional[int] = None):
+        n_steps = self._steps_for_cycle()
+        if n_steps:
+            return self._train_fixed_steps(n_steps)
         if epochs is None:
             epochs = self.config.epochs_per_cycle
 
@@ -250,9 +295,11 @@ class ActiveLearningSystem:
         self.logger.info(f"GPU memory allocated: {torch.cuda.memory_allocated()/1e9:.2f} GB before querying")
         if query_size is None:
             if self.config.query_size <= 1:
-                query_size = int(self.config.query_size * len(self.unlabeled_indices))
+                query_size = int(self.config.query_size * len(self.dataset_train))
             else:
                 query_size = self.config.query_size
+                
+            query_size = max(1, min(query_size, len(self.unlabeled_indices)))
 
         if len(self.unlabeled_indices) == 0:
             self.logger.warning("No unlabeled samples left!")
@@ -261,24 +308,31 @@ class ActiveLearningSystem:
         unlabeled_dataset = self.get_unlabeled_dataset()
         local_indices = list(range(len(unlabeled_dataset)))
         self.logger.info(f"unlabeled pool size: {len(unlabeled_dataset)} samples, querying {query_size} samples")
-        uncertainties = self.query_strategy.calculate_uncertainty(
-            model=self.model,
-            dataset=unlabeled_dataset,
-            indices=local_indices,
-            device=self.device
-        )
-        self.logger.info(f"GPU memory allocated: {torch.cuda.memory_allocated()/1e9:.2f} GB after uncertainty calculation")
-        selected_indices = self.query_strategy.select_samples(
-            strategy_name=self.config.query_strategy,
-            uncertainties=uncertainties,
-            dataset=unlabeled_dataset,
-            indices=local_indices,
-            query_size=query_size,
-            model=self.model,
-            device=self.device,
-            cycle=self.cycle,
-            history=self.history,
-        )
+        if self.config.query_strategy == "random":
+            # revision: uniform random pick from the whole unlabelled pool, seeded per run and cycle
+            rng = np.random.RandomState(int(self.config.seed) * 1000 + int(self.cycle))
+            query_size = min(query_size, len(local_indices))
+            selected_indices = rng.choice(len(local_indices), size=query_size, replace=False).tolist()
+            uncertainties = [0.0] * len(local_indices)
+        else:
+            uncertainties = self.query_strategy.calculate_uncertainty(
+                model=self.model,
+                dataset=unlabeled_dataset,
+                indices=local_indices,
+                device=self.device
+            )
+            self.logger.info(f"GPU memory allocated: {torch.cuda.memory_allocated()/1e9:.2f} GB after uncertainty calculation")
+            selected_indices = self.query_strategy.select_samples(
+                strategy_name=self.config.query_strategy,
+                uncertainties=uncertainties,
+                dataset=unlabeled_dataset,
+                indices=local_indices,
+                query_size=query_size,
+                model=self.model,
+                device=self.device,
+                cycle=self.cycle,
+                history=self.history,
+            )
         if hasattr(self.query_strategy, "last_damage_debug"):
             self.history.setdefault("damage_adaptive_debug", []).append(
                 self.query_strategy.last_damage_debug
@@ -309,10 +363,12 @@ class ActiveLearningSystem:
                 "uncertainty": score
             })
         self.labeled_indices.extend(selected_global_indices)
+        _sel = set(selected_indices)
         self.unlabeled_indices = [
             idx for i, idx in enumerate(self.unlabeled_indices)
-            if i not in selected_indices
+            if i not in _sel
         ]
+        self.history.setdefault("cycle_budget", []).append(len(selected_global_indices))
 
         n_train = sum(1 for s, _ in selected_global_indices if s == "train")
         n_pool = sum(1 for s, _ in selected_global_indices if s == "pool")
@@ -362,13 +418,23 @@ class ActiveLearningSystem:
         self.history["system_time"] = system_time
         # Leakage-safe final test evaluation (mirror of the RL class).
         # dataset_test is never used for selection or model choice.
-        try:
-            self._load_ckpt("best")
-            self.logger.info("Loaded best-on-val checkpoint for final test evaluation.")
-        except Exception as e:
-            self.logger.info(f"No best checkpoint to load ({e}); "
-                             f"evaluating current model on test.")
-        test_metrics = self.model.evaluate(self.dataset_test)
+        if getattr(self.config, "ckpt_rule", "best_overall") == "last":
+            # revision: the reported model is the one at the end of the last cycle;
+            # R chose nothing. Reuse the last curve point when it was scored.
+            self.history["final_model"] = "last"
+            self._save_ckpt("last", 0, float("nan"))
+            if self._last_test_metrics is not None:
+                test_metrics = self._last_test_metrics
+            else:
+                test_metrics = self.model.evaluate(self.dataset_test)
+        else:
+            try:
+                self._load_ckpt("best")
+                self.logger.info("Loaded best-on-val checkpoint for final test evaluation.")
+            except Exception as e:
+                self.logger.info(f"No best checkpoint to load ({e}); "
+                                 f"evaluating current model on test.")
+            test_metrics = self.model.evaluate(self.dataset_test)
         self.history["final_test_metrics"] = test_metrics
         for k, v in test_metrics.items():
             if isinstance(v, (int, float)):

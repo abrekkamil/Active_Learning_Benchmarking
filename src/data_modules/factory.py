@@ -7,12 +7,14 @@ def load_dataset(config, split):
     val_source = getattr(config, "val_source", "train")
     val_fraction = getattr(config, "val_fraction", 0.2)
     val_seed = getattr(config, "val_seed", 12345)
+    val_count = getattr(config, "val_count", 0)
 
     if config.dataset_type == "deepcrack":
         from .deepcrack import DeepCrackSegmentationDataset
         return DeepCrackSegmentationDataset(
             config.data_dir, split, config.img_size,
             val_source=val_source, val_fraction=val_fraction, val_seed=val_seed,
+            val_count=val_count,
         )
 
     if config.dataset_type == "coco_instance":
@@ -31,6 +33,14 @@ def load_dataset(config, split):
         return CrackSeg9KDataset(
             config.data_dir, split, img_size=config.img_size,
             val_source=val_source, val_fraction=val_fraction, val_seed=val_seed,
+            val_count=val_count,
+        )
+    if config.dataset_type == "omnicrack30k":
+        from .omnicrack30k import OmniCrack30kDataset
+        return OmniCrack30kDataset(
+            config.manifest_path, split, img_size=config.img_size,
+            val_count=val_count, val_seed=val_seed,
+            cache_dir=getattr(config, "image_cache_dir", ""),
         )
     if config.dataset_type == "sewerml":
         print(f"Loading Sewerml dataset with split: {split}")

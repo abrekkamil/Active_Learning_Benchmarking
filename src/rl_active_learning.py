@@ -15,6 +15,7 @@ from .data_modules.factory import load_dataset
 from .cold_start_strategies import ColdStartStrategies
 from .models import build_model
 from .models.utils import _ensure_rgb
+from .revision_protocol import train_steps, log_test_curve
 
 import wandb
 
@@ -194,6 +195,12 @@ class ActiveLearningSystemRL:
         self.logger.info(f"Reward mode: {self.reward_mode}")
 
         self.history = {}
+        self._last_test_metrics = None
+        # revision: record the initial labelled set and the size of R
+        self.history["initial_labeled"] = [list(s) for s in self.labeled_indices]
+        self.history["reward_set_size"] = len(self.dataset_val)
+        self.history["rl_selector"] = getattr(config, "rl_selector", "policy")
+        self.history["budget_schedule"] = getattr(config, "budget_schedule", None)
 
         self.logger.info(
             f"RL AL initialized with {len(self.labeled_indices)} labeled samples"
@@ -212,6 +219,10 @@ class ActiveLearningSystemRL:
             self.oracle_model.train_epoch(
                 oracle_dataset, ep, self.config.oracle_epochs
             )
+        # revision: log the oracle's own updates (the non-RL arms have no oracle)
+        bs = getattr(self.config, "batch_size", 8)
+        self.history["oracle_updates"] = int(
+            self.config.oracle_epochs * ((len(self.labeled_indices) + bs - 1) // bs))
 
         self.oracle_model.eval()
         for p in self.oracle_model.model.parameters():
@@ -434,7 +445,15 @@ class ActiveLearningSystemRL:
 #         log_prob_budget = torch.tensor(0.0, device=self.device)
 #         entropy_budget  = torch.tensor(0.0, device=self.device)
 
-        if getattr(self.config, "dynamic_query_size", False):
+        schedule = getattr(self.config, "budget_schedule", None)
+        if schedule:
+            # revision (scheduled selector): budget taken from a fixed list, cycle 1 = first entry
+            k = self.cycle - 1
+            budget = int(schedule[k]) if 0 <= k < len(schedule) else 0
+            log_prob_budget = torch.tensor(0.0, device=self.device)
+            entropy_budget = torch.tensor(0.0, device=self.device)
+
+        elif getattr(self.config, "dynamic_query_size", False):
 
             qs = self.config.query_size
             base = int(qs * self.total_samples) if qs <= 1 else int(qs)
@@ -471,26 +490,35 @@ class ActiveLearningSystemRL:
         # Image Sampling
         # ==========================================================
         budget = int(budget)
-        image_probs = F.softmax(
-            image_logits.squeeze() / self.policy_temp,
-            dim=0
-        )
+        selector = getattr(self.config, "rl_selector", "policy")
+        if selector == "random_in_candidates":
+            # revision control: same entropy filter, then a uniform pick (no learned policy)
+            g = torch.Generator().manual_seed(int(self.config.seed) * 1000 + int(self.cycle))
+            selected_pos = torch.randperm(len(candidate_pool), generator=g)[:budget].to(self.device)
+            log_prob_sum, entropy = None, None
+        elif selector == "policy":
+            image_probs = F.softmax(
+                image_logits.squeeze() / self.policy_temp,
+                dim=0
+            )
 
-        image_probs = image_probs.clamp_min(1e-12)
+            image_probs = image_probs.clamp_min(1e-12)
 
-        selected_pos = torch.multinomial(
-            image_probs,
-            num_samples=budget,
-            replacement=False,
-        )
+            selected_pos = torch.multinomial(
+                image_probs,
+                num_samples=budget,
+                replacement=False,
+            )
 
-        log_prob_images = torch.log(image_probs[selected_pos]).sum()
+            log_prob_images = torch.log(image_probs[selected_pos]).sum()
 
-        log_prob_sum = log_prob_images + log_prob_budget
+            log_prob_sum = log_prob_images + log_prob_budget
 
-        entropy_images = -(image_probs * torch.log(image_probs)).sum()
+            entropy_images = -(image_probs * torch.log(image_probs)).sum()
 
-        entropy = entropy_images + entropy_budget
+            entropy = entropy_images + entropy_budget
+        else:
+            raise ValueError(f"Unknown rl_selector={selector!r}")
 
         selected_indices = [
             candidate_pool[i] for i in selected_pos.tolist()
@@ -597,7 +625,11 @@ class ActiveLearningSystemRL:
                 self.labeled_indices
             )            
 
-        for ep in range(self.config.epochs_per_cycle):
+        n_steps = self._steps_for_cycle()
+        if n_steps:
+            eval_metrics = self._train_fixed_steps(labeled_dataset, n_steps)
+        else:
+          for ep in range(self.config.epochs_per_cycle):
             epoch_start = time.time()
             train_metrics = self.main_model.train_epoch(labeled_dataset, ep, self.config.epochs_per_cycle)
             eval_metrics = self.main_model.evaluate(self.dataset_val)
@@ -615,8 +647,8 @@ class ActiveLearningSystemRL:
             if current_score > self.best_score:
                 self.best_score = current_score
                 self._save_ckpt("best", ep, current_score)
-                
-                
+
+
         reward = self.compute_reward(eval_metrics, budget)
 
         cost_penalty = 0.0
@@ -672,7 +704,11 @@ class ActiveLearningSystemRL:
             self.dataset_pool,
             self.labeled_indices
         )
-        for ep in range(self.config.initial_training_epoch):
+        n_steps = self._steps_for_cycle()
+        if n_steps:
+            eval_metrics = self._train_fixed_steps(labeled_dataset, n_steps)
+        else:
+          for ep in range(self.config.initial_training_epoch):
             epoch_start = time.time()
             train_metrics = self.main_model.train_epoch(labeled_dataset, ep, self.config.initial_training_epoch)
 
@@ -700,14 +736,23 @@ class ActiveLearningSystemRL:
         system_time = str(datetime.datetime.now() - self.system_start_time)
         self.logger.info(f"Total system time: {system_time}")
         self.history["system_time"] = system_time
-        try:
-            self._load_ckpt("best")
-            self.logger.info("Loaded best-on-val checkpoint for final test evaluation.")
-        except Exception as e:
-            self.logger.info(f"No best checkpoint to load ({e}); "
-                             f"evaluating current model on test.")
+        if getattr(self.config, "ckpt_rule", "best_overall") == "last":
+            # revision: the reported model is the one at the end of the last cycle
+            self.history["final_model"] = "last"
+            self._save_ckpt("last", 0, float("nan"))
+            if self._last_test_metrics is not None:
+                test_metrics = self._last_test_metrics
+            else:
+                test_metrics = self.main_model.evaluate(self.dataset_test)
+        else:
+            try:
+                self._load_ckpt("best")
+                self.logger.info("Loaded best-on-val checkpoint for final test evaluation.")
+            except Exception as e:
+                self.logger.info(f"No best checkpoint to load ({e}); "
+                                 f"evaluating current model on test.")
 
-        test_metrics = self.main_model.evaluate(self.dataset_test)
+            test_metrics = self.main_model.evaluate(self.dataset_test)
         self.history["final_test_metrics"] = test_metrics
         for k, v in test_metrics.items():
             if isinstance(v, (int, float)):
@@ -723,6 +768,37 @@ class ActiveLearningSystemRL:
         self.save_results()
         return self.history
 
+
+    # ==========================================================
+    # Revision protocol helpers (fixed steps, per-cycle test curve)
+    # ==========================================================
+    def _steps_for_cycle(self):
+        warm = int(getattr(self.config, "warmup_steps", 0) or 0)
+        per = int(getattr(self.config, "steps_per_cycle", 0) or 0)
+        if self.cycle == 0:
+            return warm if warm > 0 else (per if per > 0 else None)
+        return per if per > 0 else None
+
+    def _train_fixed_steps(self, labeled_dataset, n_steps):
+        t0 = time.time()
+        train_metrics = train_steps(self.main_model, labeled_dataset, n_steps, self.config,
+                                    desc=f"cycle {self.cycle}")
+        eval_metrics = self.main_model.evaluate(self.dataset_val)   # R: the reward reads this
+        self._log_metrics(epoch=0, train_metrics=train_metrics,
+                          eval_metrics=eval_metrics, epoch_time=time.time() - t0)
+        self.history.setdefault("updates", []).append(train_metrics["updates"])
+        self.history["updates_total"] = int(sum(self.history["updates"]))
+        score = self.get_primary_metric(self.config.task, eval_metrics)
+        if getattr(self.config, "ckpt_rule", "best_overall") == "best_overall" and score > self.best_score:
+            self.best_score = score
+            self._save_ckpt("best", 0, score)
+        if getattr(self.config, "eval_test_each_cycle", False):
+            self._last_test_metrics = log_test_curve(
+                self, self.main_model, len(self.labeled_indices), len(self.dataset_val))
+        if getattr(self.config, "save_cycle_ckpts", False):
+            self._save_ckpt(f"cycle{self.cycle:02d}", 0, score)
+        self.save_results()
+        return eval_metrics
 
     def _log_reward(self, reward=None):
         self.history.setdefault("Reward", []).append(reward)
