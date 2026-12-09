@@ -47,7 +47,7 @@ OmniCrack30k as the third dataset is still to be asked.
 ## 4. B3 · core-set (answers R1.5)
 
 - New arm `coreset`: k-centre greedy on the current model's bottleneck features (mean-pooled), whole pool, fixed budget.
-- CrackSeg9k, 3 seeds → 3 runs (Q3: all three datasets would add 6 runs, about 6 Turing-h).
+- All three datasets, 3 seeds → 9 runs (Q3, Kamil 9 Dec).
 - **Code to write and smoke-test before launch.**
 
 ## 5. B4 · oracle epochs (answers R1 minor 8)
@@ -70,9 +70,9 @@ H200 ≈ Turing ÷ 3.5.
 |---|---|---|---|
 | B1 (7 arms) | 63 | 74 | 21 |
 | B2 | 42 | 50 | 14 |
-| B3 (CrackSeg9k) | 3 | 4 | 1 |
+| B3 (3 datasets) | 9 | 9 | 3 |
 | B4 | 12 | 13 | 4 |
-| **total without B5** | 120 | ≈ 141 | ≈ 40 |
+| **total without B5** | 126 | ≈ 146 | ≈ 42 |
 
 Order: B1 first (it carries the main claims), then B3 and B4 (small), then B2. NCC has no GPU before 17 Dec (forecast
 9 Dec), so Hamilton8 (2 H200 at a time) carries most of it: B1 alone is about 11 h of wall time if both GPUs run.
@@ -116,7 +116,7 @@ learning curves with seed bands.
 
 - **Q1 (answered, Kamil 9 Dec ~20:30):** keep `sched` and test it against `rand_filt` for comparison (contrast P5).
 - **Q2 (answered, Kamil 9 Dec ~20:35):** 3 seeds (42, 123, 2026). With the BatchNorm fix the repeat spread is 0.04.
-- **Q3:** core-set on CrackSeg9k only, or on all three datasets?
+- **Q3 (answered, Kamil 9 Dec ~20:40):** core-set on all three datasets.
 - **Q4:** approve B1 compute (≈ 21 H200-h) after the smoke passes?
 
 ## 10. Code still to do before launch
