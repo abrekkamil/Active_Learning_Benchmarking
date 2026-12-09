@@ -8,6 +8,8 @@
 #   B4:oe2_fixed_rl ... B4:oe15_dyn_rl                                         (prefix rvB4)
 # B1:sched first writes its config from this seed's finished B1 dyn_rl (make_sched_config.py --group B).
 # A lock per run (results/revision_B/locks/<name>) stops a second copy from running it.
+#   A job killed by its time limit leaves a lock whose owner file has no 'done'/'failed' line: check its log,
+#   move the half-written result aside (never delete), then remove that lock before resubmitting the run.
 # DRY=1: map configs and print what would run, no training (safe on a login node).
 # Usage: sbatch --time=HH:MM:SS -J B_<ds>_s<seed> run_B_ham.sbatch <dataset> <seed> <stage:arm> [...]
 #   (no -c/--mem on Hamilton8's cuda partition; 1 GPU)

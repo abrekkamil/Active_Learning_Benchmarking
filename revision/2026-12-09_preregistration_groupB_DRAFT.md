@@ -148,8 +148,15 @@ learning curves with seed bands.
    by `make_sched_config.py --group B` after each dyn_rl). All load with no ignored keys.
 5. `check_runs.py --group B` (V6–V8; `--stage B2`); tested on made-up runs (catches all five planted faults).
 
-Code at 2364af6 and later, synced to Hamilton8. Still to do: a Hamilton8 job script for Group B (like `run_arms_ham.sbatch`,
-reading `config/revision_B/<stage>/`), after the smoke passes.
+6. Hamilton8 job script `scripts/revision/run_B_ham.sbatch` (9 Dec ~22:45): one job per dataset × seed, so every arm of
+   a dataset × seed runs on one cluster (V8); arms in order dyn_rl → sched (config written from that seed's dyn_rl) →
+   the rest → coreset → full; a lock per run; `DRY=1` maps and lists without training (dry-run on the Hamilton8 login node
+   passed for B1–B4 on all datasets). Submit plan `submit_B_ham.sh <B1B3|B2|B4>` prints the sbatch lines (submits only
+   with `--submit`): 9 B1+B3 jobs (time limits DeepCrack 1 h, CrackSeg9k 3.5 h, OmniCrack30k 7.5 h, from Group A's H200
+   times + ~50 %), 9 B2 jobs, 3 B4 jobs. Fetch: `fetch_ham_B.sh` → NCC `results/revision_B_ham/` (add-only; checkpoints
+   stay on Hamilton8).
+
+Code synced to Hamilton8. Nothing of Group B is submitted; it waits for the smoke and Kamil's approval (Q4).
 
 ## 11. Noted, not part of Group B
 
