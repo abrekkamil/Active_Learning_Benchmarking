@@ -64,3 +64,8 @@ For the Group B pre-registration:
 - dyn_rl runs unchanged; record per cycle the budget, the scale (back-solvable from the budget) and the reward, as now.
 - `sched` stays as defined (replays dyn_rl's budgets); expect it to be an even schedule. Keep it only if Professor Jelena wants the arm; otherwise it can be dropped in the pre-registration with this note as the reason.
 - Paper wording (draft): "In our protocol the budget head stayed near its initial even split (scale 1.01–1.04 of the static budget on all datasets), so dyn_rl's results reflect its learned image selection with an effectively static budget."
+
+## Correction (9 Dec 2026, ~21:00)
+
+The runs import `PolicyNet` from the package `src/models/rl_models.py`, not from `src/models.py`
+(the package shadows the file). The two classes are identical line for line, so the toy check stands.

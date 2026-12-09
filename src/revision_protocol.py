@@ -87,8 +87,14 @@ def train_steps(model_wrapper, dataset, n_steps, config, desc="steps"):
 def log_test_curve(system, model_wrapper, labeled_count, reward_set_size):
     """Score the test set once for the learning curve (reporting only: nothing in the
     run reads it). Stores test_curve_<metric> lists in system.history."""
-    m = model_wrapper.evaluate(system.dataset_test)
+    if getattr(system.config, "save_test_per_image", False):
+        m = model_wrapper.evaluate(system.dataset_test, per_image=True)
+    else:
+        m = model_wrapper.evaluate(system.dataset_test)
     h = system.history
+    pi = m.pop("per_image_counts", None)   # Group B: per-image [tp, fp, fn] on test, every cycle
+    if pi is not None:
+        h.setdefault("test_curve_per_image", []).append(pi)
     h.setdefault("test_curve_cycle", []).append(int(system.cycle))
     h.setdefault("test_curve_labeled", []).append(int(labeled_count))
     h.setdefault("test_curve_labeled_incl_R", []).append(int(labeled_count + reward_set_size))

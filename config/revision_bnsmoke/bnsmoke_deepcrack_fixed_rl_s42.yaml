@@ -40,3 +40,4 @@ candidate_ratio: 0.4
 rl_selector: policy
 dynamic_query_size: false
 bn_recompute: true
+save_test_per_image: true

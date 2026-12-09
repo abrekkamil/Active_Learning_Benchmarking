@@ -130,6 +130,8 @@ class ActiveLearningConfig:
     schedule_source: str = ""        # where budget_schedule came from (record only)
     manifest_path: str = ""          # OmniCrack30k: CSV manifest (stem,source,split,image_path,mask_path,...)
     image_cache_dir: str = ""        # OmniCrack30k: optional folder of 256 px copies (<split>/<stem>.png)
+    bn_recompute: bool = False       # addendum B: recompute BatchNorm stats on the labelled set after each cycle
+    save_test_per_image: bool = False  # Group B: per-image [tp, fp, fn] on test at every curve point
 
     # =====================
     # Logging / Repro

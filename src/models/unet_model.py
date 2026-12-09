@@ -136,7 +136,9 @@ class UNetModel(BaseModel):
     # Evaluation
     # -------------------------------------------------------
 
-    def evaluate(self, dataset) -> Dict[str, float]:
+    def evaluate(self, dataset, per_image=False) -> Dict[str, float]:
+        """per_image=True (revision, Group B, test only) also returns per_image_counts:
+        [tp, fp, fn] crack pixels per image, in dataset order."""
 
         self.model.eval()
 
@@ -150,6 +152,7 @@ class UNetModel(BaseModel):
 
         ious, dices, pixel_accs = [], [], []
         all_preds, all_targets = [], []
+        per_image_list = []
 
         with torch.no_grad():
 
@@ -180,6 +183,7 @@ class UNetModel(BaseModel):
                 tp += tp_i
                 fp += fp_i
                 fn += fn_i
+                per_image_list.append([int(tp_i), int(fp_i), int(fn_i)])
 
                 f1_running = (2 * tp) / (2 * tp + fp + fn + 1e-8)
 
@@ -210,6 +214,7 @@ class UNetModel(BaseModel):
             "iou_pixel": float(iou_px),
             "accuracy": float(acc),
             "pixel_acc": float(np.mean(pixel_accs)),
+            **({"per_image_counts": per_image_list} if per_image else {}),
         }
 
     # -------------------------------------------------------

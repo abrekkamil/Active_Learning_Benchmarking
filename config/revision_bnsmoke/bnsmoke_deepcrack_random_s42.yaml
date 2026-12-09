@@ -32,3 +32,4 @@ use_wandb: false
 use_rl: false
 query_strategy: random
 bn_recompute: true
+save_test_per_image: true
