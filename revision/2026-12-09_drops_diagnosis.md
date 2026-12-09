@@ -28,3 +28,33 @@ and restored around every measurement, so training and picks follow the normal p
 - Any fix for Group B goes in a dated addendum before Group B runs; Group A stays as run.
 
 Output: `results/revision_diag/` (NCC, fetched add-only from Hamilton8).
+
+## Results (read 9 Dec 2026, 18:15; exploratory)
+
+Jobs Hamilton8 19701911–13 (10, 10, 6 min). Output `results/revision_diag/diag_*.json`, logs `dg_r*_*.out`, chart
+`diag_drops.png` (`scripts/revision/diag_chart.py`). The images picked were the same as the Group A run in every cycle
+of all 3 repeats, so the measurements did not change the path.
+
+| cycles 1–8, 3 repeats (24 points) | mean test F1 | lowest | spread (sd) | final F1 of the 3 repeats | mean R F1 | sd on R |
+|---|---|---|---|---|---|---|
+| as reported now (weights after the last step) | 0.651 | 0.064 | 0.169 | 0.760, 0.709, 0.622 | 0.699 | 0.187 |
+| moving average of weights + BatchNorm buffers | 0.709 | 0.594 | 0.042 | 0.720, 0.705, 0.696 | 0.767 | 0.026 |
+| same weights, BatchNorm statistics recomputed on the labelled set | 0.734 | 0.682 | 0.025 | 0.741, 0.750, 0.710 | 0.777 | 0.018 |
+
+- **The last-step model is fragile.** Within the last 10 steps of a cycle, test F1 spans 0.09 (median) and more than
+  0.2 in 3 of 24 cycles. Worst: repeat 1, cycle 4: 0.75 at step 87, 0.25 at step 89, 0.06 at step 90.
+- **The cause is the BatchNorm running statistics, not the weights.** The same weights with statistics recomputed
+  on the labelled set (one pass, no gradient) give 0.69 at that point, and no cycle falls below 0.68. In train mode
+  BatchNorm uses each batch's own statistics, so the training loss looks fine; at evaluation it uses running averages
+  that lag behind weights moving at Adam lr 1e-3. R shows the same (sd 0.187 → 0.018).
+- Short last batches (`drop_last=False`) are not the main trigger: the worst fall came on full batches. A batch of one
+  image two steps before the end may add a smaller fall (cycle 2: 0.74 → 0.57–0.62 in two repeats); not tested.
+- **Run-to-run spread of the final F1 falls from 0.139 to 0.040** with recomputed statistics, so Group B arms would
+  be far easier to tell apart.
+- Limits: DeepCrack only (45–93 labelled images), `random` only, one seed, 3 repeats. OmniCrack30k and CrackSeg9k swing
+  by about 0.1 between cycles; not tested whether it is the same cause.
+
+**Proposal for Group B (Kamil decides; needs a dated addendum before Group B runs).** At the end of each cycle,
+recompute the BatchNorm statistics on that cycle's labelled set before R or test sees the model. It uses only
+images the method already has, adds one forward pass, and is the same for every arm. Check it first in Group B's
+smoke test on all three datasets. Group A stays as run and is reported as run.
