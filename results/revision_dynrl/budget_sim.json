@@ -1,0 +1,74 @@
+{
+ "deepcrack_in0.1": {
+  "start_scale_p05_p50_p95": [
+   0.989,
+   0.998,
+   1.012
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0026,
+   0.0039,
+   0.0044
+  ]
+ },
+ "deepcrack_in1.0": {
+  "start_scale_p05_p50_p95": [
+   0.968,
+   1.005,
+   1.036
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0201,
+   0.0256,
+   0.0283
+  ]
+ },
+ "crackseg9k_pg_in0.1": {
+  "start_scale_p05_p50_p95": [
+   0.989,
+   0.998,
+   1.013
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0025,
+   0.0033,
+   0.0045
+  ]
+ },
+ "crackseg9k_pg_in1.0": {
+  "start_scale_p05_p50_p95": [
+   0.97,
+   1.005,
+   1.035
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0133,
+   0.0253,
+   0.0317
+  ]
+ },
+ "omnicrack30k_in0.1": {
+  "start_scale_p05_p50_p95": [
+   0.989,
+   0.998,
+   1.013
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0019,
+   0.0031,
+   0.0044
+  ]
+ },
+ "omnicrack30k_in1.0": {
+  "start_scale_p05_p50_p95": [
+   0.97,
+   1.005,
+   1.035
+  ],
+  "range_over_run_p50_p95_max": [
+   0.0099,
+   0.0234,
+   0.0235
+  ]
+ }
+}
