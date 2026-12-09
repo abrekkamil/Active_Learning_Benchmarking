@@ -39,16 +39,28 @@ OmniCrack30k as the third dataset is still to be asked.
 ## 3. B2 · size of the reward set R (answers R2.4, R1.1)
 
 - fixed_rl and dyn_rl with R = 25, 50, 100, 200 on CrackSeg9k and OmniCrack30k; DeepCrack 25 and 50 only (200 does not
-  fit). The default size is already in B1.
-- 3 seeds → 42 new runs. R is drawn with seed 12345 as a nested series (the 25 are inside the 50, and so on) so sizes
-  differ only in the extra images. **Code check before launch:** the current draw is nested or must be made so.
+  fit).
+- **Fixed pool across R sizes (changed 9 Dec ~21:30, before any run; my proposal, for Kamil to confirm).** If a smaller R
+  left more images in the pool, the pool and the initial set (k-means on the pool) would change with R, and the sweep
+  would mix two effects. So in every B2 run the largest R block (200 images; DeepCrack 50) is kept out of the pool, and
+  R = k is the first k images of that block. Images of the block not in R are unused. Pools: CrackSeg9k 7,126,
+  OmniCrack30k 13,863, DeepCrack 250 (= B1).
+- So the sizes are nested (the 25 are inside the 50, and so on) and differ only in R. Built and checked
+  (`scripts/revision/tests/test_rsizes.py`): DeepCrack and OmniCrack30k by the loaders' seeded shuffle with `val_reserve`;
+  CrackSeg9k by folders `~/Datasets/crackseg9k_photosplit_20261209_R{25,50,100,200}` (`make_cs_rsizes.py`: same group
+  order as addendum A, exact sizes; R and pool never share a photo group).
+- Because the pool differs from B1's, R = 100 is run inside B2 on CrackSeg9k and OmniCrack30k (12 more runs than
+  first planned). DeepCrack's largest R is its default, so its R = 50 runs are B1's.
+- 3 seeds → 54 runs. The step counts follow the pool as in Group A (CrackSeg9k 135 + 1,250 per cycle; OmniCrack30k 261 +
+  2,430), the same for every R size.
 - Labels reported include R, so a bigger R costs more labels.
 
 ## 4. B3 · core-set (answers R1.5)
 
 - New arm `coreset`: k-centre greedy on the current model's bottleneck features (mean-pooled), whole pool, fixed budget.
 - All three datasets, 3 seeds → 9 runs (Q3, Kamil 9 Dec).
-- **Code to write and smoke-test before launch.**
+- Code written (`kcenter_greedy`, `embed` in `src/revision_protocol.py`; CPU test matches a brute-force k-centre greedy).
+  Distances are Euclidean on the raw pooled features. GPU smoke: Hamilton8 job 19702626 (DeepCrack, seed 42).
 
 ## 5. B4 · oracle epochs (answers R1 minor 8)
 
@@ -69,20 +81,25 @@ H200 ≈ Turing ÷ 3.5.
 | stage | runs | Turing-h | ≈ H200-h |
 |---|---|---|---|
 | B1 (7 arms) | 63 | 74 | 21 |
-| B2 | 42 | 50 | 14 |
+| B2 | 54 | 67 | 19 |
 | B3 (3 datasets) | 9 | 9 | 3 |
 | B4 | 12 | 13 | 4 |
-| **total without B5** | 126 | ≈ 146 | ≈ 42 |
+| **total without B5** | 138 | ≈ 163 | ≈ 47 |
 
 Order: B1 first (it carries the main claims), then B3 and B4 (small), then B2. NCC has no GPU before 17 Dec (forecast
 9 Dec), so Hamilton8 (2 H200 at a time) carries most of it: B1 alone is about 11 h of wall time if both GPUs run.
+
+Disk: B1 and B3 save a checkpoint per cycle (B6). At about 67 MB per checkpoint and 9 per run, that is about 43 GB for
+72 runs. This fits on Hamilton8's /nobackup (600 GB), not in the NCC home (about 50 GB free): B1/B3 runs that go to NCC
+must keep `save_cycle_ckpts` off, or move their checkpoints out as they finish.
 
 ## 8. Reading rule
 
 **Validity checks first** (`check_runs.py`, extended): V1–V5 as in Group A, plus
 - V6: `bn_recompute` is on and `bn_recompute_time` is logged for every cycle;
 - V7: per-image test counts exist for the final model and sum to the logged test F1;
-- V8: all arms of a dataset × seed ran on the same cluster.
+- V8: all arms of a dataset × seed ran on the same cluster (read from each run's `results_dir`; runs also log host and GPU).
+- B2 only: V5 allows different R sizes but each must equal the size in the run's name.
 
 A run that fails is reported and rerun, not read.
 
@@ -98,7 +115,7 @@ A run that fails is reported and rerun, not read.
 | P5 | sched − rand_filt | does replaying dyn_rl's budgets differ from the fixed budget? (expected ≈ 0, same reason) |
 | P4 | fixed_rl − entropy, fixed_rl − random, dyn_rl − entropy, dyn_rl − random | the paper's main comparisons |
 | B3 | coreset − random, fixed_rl − coreset | R1.5 |
-| B2 | (R = 25) − (R = 100) and (R = 200) − (R = 100), for fixed_rl and dyn_rl | does the RL need a large R? |
+| B2 | (R = 25) − (R = 100) and (R = 200) − (R = 100), for fixed_rl and dyn_rl, B2 runs only (DeepCrack: (R = 25) − (R = 50), with B1's R = 50) | does the RL need a large R? |
 | B4 | (2 epochs) − (5), (15) − (5), for fixed_rl and dyn_rl | sensitivity to oracle epochs |
 
 **Words** (as in the Group A pre-registration):
@@ -118,11 +135,24 @@ learning curves with seed bands.
 - **Q2 (answered, Kamil 9 Dec ~20:35):** 3 seeds (42, 123, 2026). With the BatchNorm fix the repeat spread is 0.04.
 - **Q3 (answered, Kamil 9 Dec ~20:40):** core-set on all three datasets.
 - **Q4:** approve B1 compute (≈ 21 H200-h) after the smoke passes?
+- **Q5:** the fixed pool for B2 (section 3), which adds 12 runs (≈ 5 H200-h)?
 
-## 10. Code still to do before launch
+## 10. Code before launch (done 9 Dec, ~21:50; CPU tests in `scripts/revision/tests/`)
 
-1. Per-image test counts for the final model (V7).
-2. Nested R draw for B2 (check, maybe change).
-3. `coreset` strategy + smoke.
-4. `make_configs.py` for Group B (`bn_recompute`, `save_cycle_ckpts`, seeds, B2/B4 variants) → `config/revision_B/`.
-5. `check_runs.py` V6–V8.
+1. Per-image test counts at every curve point (`save_test_per_image`; `test_per_image.py`). The config fields
+   `bn_recompute`, `save_test_per_image` and `val_reserve` were added to `config/config.py`: the loader silently ignores
+   unknown keys, so without them the settings would have had no effect.
+2. Nested R sizes with a fixed pool (`val_reserve`; CrackSeg9k folders; `test_rsizes.py`).
+3. `coreset` arm (`test_coreset.py`); GPU smoke 19702626 pending.
+4. `scripts/revision/make_configs_B.py` → `config/revision_B/{B1,B2,B3,B4}` (54 + 54 + 9 + 12 configs; B1 sched written
+   by `make_sched_config.py --group B` after each dyn_rl). All load with no ignored keys.
+5. `check_runs.py --group B` (V6–V8; `--stage B2`); tested on made-up runs (catches all five planted faults).
+
+Code at 2364af6 and later, synced to Hamilton8. Still to do: a Hamilton8 job script for Group B (like `run_arms_ham.sbatch`,
+reading `config/revision_B/<stage>/`), after the smoke passes.
+
+## 11. Noted, not part of Group B
+
+- DeepCrack's official split has train and test images whose names suggest crops of the same photo (e.g. `11289-1…3` in
+  train, `11289-4…9` in test; 10 names occur in both folders with different bytes). Not checked further; a photo-level
+  check of DeepCrack could be a later addendum, as for CrackSeg9k.
