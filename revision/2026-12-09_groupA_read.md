@@ -35,3 +35,13 @@ arms on the two clusters agree on V1, V2 and V5.
 - "All labels" with the same number of optimiser steps is not above the active-learning arms (below most on
   CrackSeg9k). With fixed steps it sees each image fewer times, so in this protocol it is a same-compute reference,
   not an upper bound. The paper must say so.
+
+## Correction (10 Dec 2026, 23:45; written after Group A and the first Group B DeepCrack seed were read, before any Group B reading)
+
+The row label "all labels (same number of steps)" and the bullet calling it a same-compute reference are **wrong**. As the
+pre-registration (section 4) says, `full` trains for 100 epochs (DeepCrack) or 50 epochs (CrackSeg9k, OmniCrack30k) of the
+pool, as in the paper. Logged updates: DeepCrack 3,200 vs 738 for every AL arm; CrackSeg9k 45,150 vs 10,298; OmniCrack30k
+87,300 vs 19,864 (about 4.3–4.4×). So "all labels" got more optimiser steps than the AL arms, not the same, and it still
+scored below most of them in Group A (one seed). Read the row as "all labels (the paper's full-supervision schedule)". Why
+it scores lower is not diagnosed (BatchNorm was not recomputed in Group A; Group B's `full` has the fix). The numbers above
+are unchanged.
