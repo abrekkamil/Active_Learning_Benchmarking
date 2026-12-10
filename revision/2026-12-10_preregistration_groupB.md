@@ -3,7 +3,8 @@
 **Status: PRE-REGISTERED.** Kamil approved it on 10 Dec ~16:15 ("Yes, submit B1+B3"). It is committed before any
 Group B job is submitted. The text is the draft's (`2026-12-09_preregistration_groupB_DRAFT.md`, last 95de046 +
 2aedd31) with only this header, the "seen" list, Q4 and section 10's last line updated. Compute is approved stage by
-stage: **B1 + B3 approved** (9 jobs, ≈ 24 H200-h); B2 and B4 still need Kamil's approval; B5 and B6 their own addenda.
+stage: **B1 + B3 approved** (9 jobs, ≈ 24 H200-h); **B2 and B4 approved 10 Dec ~16:45** ("Approve B2 and B4 too"; 12 jobs,
+≈ 23 H200-h; nothing of Group B had run or been read then); B5 and B6 their own addenda.
 
 **What had been seen when this was written:**
 - Group A (seed 42, all 7 arms × 3 datasets, without the BatchNorm fix), read descriptively (`2026-12-09_groupA_read.md`);
@@ -141,6 +142,8 @@ learning curves with seed bands.
 - **Q2 (answered, Kamil 9 Dec ~20:35):** 3 seeds (42, 123, 2026). With the BatchNorm fix the repeat spread is 0.04.
 - **Q3 (answered, Kamil 9 Dec ~20:40):** core-set on all three datasets.
 - **Q4 (answered, Kamil 10 Dec ~16:15):** B1 + B3 approved after the smoke read (9 Hamilton8 jobs, ≈ 24 H200-h).
+- **Q6 (answered, Kamil 10 Dec ~16:45):** B2 + B4 approved (9 + 3 Hamilton8 jobs, ≈ 23 H200-h), before any Group B
+  job had started.
 - **Q5 (answered, Kamil 9 Dec ~22:00):** fixed pool for B2 (section 3), 12 more runs.
 
 ## 10. Code before launch (done 9 Dec, ~21:50; CPU tests in `scripts/revision/tests/`)
