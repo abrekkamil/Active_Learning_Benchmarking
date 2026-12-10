@@ -36,7 +36,7 @@ arms on the two clusters agree on V1, V2 and V5.
   CrackSeg9k). With fixed steps it sees each image fewer times, so in this protocol it is a same-compute reference,
   not an upper bound. The paper must say so.
 
-## Correction (10 Dec 2026, 23:45; written after Group A and the first Group B DeepCrack seed were read, before any Group B reading)
+## Correction (10 Dec 2026, 20:42 by the commit time; first written as "23:45" by a wrong clock guess; written after Group A and the first Group B DeepCrack seed were read, before any Group B reading)
 
 The row label "all labels (same number of steps)" and the bullet calling it a same-compute reference are **wrong**. As the
 pre-registration (section 4) says, `full` trains for 100 epochs (DeepCrack) or 50 epochs (CrackSeg9k, OmniCrack30k) of the
