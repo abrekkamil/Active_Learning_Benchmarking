@@ -28,7 +28,7 @@ for SEED in 42 123 2026; do
           items=""; for A in random entropy fixed_rl rand_filt coreset full; do items="$items B5:m${M}_$A"; done
           run --time=01:30:00 -J B5_m${M}_s$SEED scripts/revision/run_B_ham.sbatch crackseg9k_pg $SEED $items
         done ;;
-    B5smoke) [ $SEED = 42 ] && run --time=00:15:00 -J B5smoke scripts/revision/run_B_ham.sbatch crackseg9k_pg 42 \
+    B5smoke) [ $SEED != 42 ] || run --time=00:15:00 -J B5smoke scripts/revision/run_B_ham.sbatch crackseg9k_pg 42 \
                B5smoke:m8_random B5smoke:m8_coreset ;;
     *) echo "plan: B1B3 | B2 | B4 | B5 | B5smoke"; exit 1 ;;
   esac
