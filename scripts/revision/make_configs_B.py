@@ -12,6 +12,9 @@ Stages:
       DeepCrack's largest R is its default (50), so its R = 50 runs are B1's and are not written.
   B3  coreset x 3 datasets x 3 seeds (B1 settings), save_cycle_ckpts: true.
   B4  CrackSeg9k photo split, oracle_epochs 2 and 15, fixed_rl dyn_rl x 3 seeds.
+  B5  (addendum C) controlled redundancy: CrackSeg9k pools of 1,288 images with m = 1/2/4/8 versions per
+      original (make_cs_redundancy.py), arms random entropy fixed_rl rand_filt coreset full x 3 seeds.
+  B5smoke  L8, seed 42, random + coreset, 2 cycles x 5 steps (results/revision_B/B5smoke).
 Results go to results/revision_B/<stage>/<dataset>/. Never overwrites a config.
 
 Usage: python scripts/revision/make_configs_B.py [--stages B1 B2 B3 B4]
@@ -29,6 +32,7 @@ from make_configs import DATA, DATASETS, ROOT, base, steps  # noqa: E402
 SEEDS = [42, 123, 2026]
 B_DATASETS = ["deepcrack", "crackseg9k_pg", "omnicrack30k"]
 B1_ARMS = ["dyn_rl", "fixed_rl", "entropy", "random", "rand_filt", "full"]   # sched: make_sched_config.py
+B5_ARMS = ["random", "entropy", "fixed_rl", "rand_filt", "coreset", "full"]
 OUT_CFG = os.path.join(ROOT, "config/revision_B")
 OUT_RES = os.path.join(ROOT, "results/revision_B")
 
@@ -77,7 +81,7 @@ def write(c, stage):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stages", nargs="+", default=["B1", "B2", "B3", "B4"])
+    ap.add_argument("--stages", nargs="+", default=["B1", "B2", "B3", "B4"])   # B5, B5smoke: name them
     args = ap.parse_args()
     n = {}
     if "B1" in args.stages:
@@ -112,6 +116,26 @@ def main():
                     c["oracle_epochs"] = oe
                     write(groupB(c, "B4", f"rvB4_{ds}_oe{oe}_{arm}_s{seed}", ckpts=False), "B4")
                     n["B4"] = n.get("B4", 0) + 1
+    for st in ("B5", "B5smoke"):
+        if st not in args.stages:
+            continue
+        ds = "crackseg9k_pg"
+        for m in (1, 2, 4, 8) if st == "B5" else (8,):
+            d = copy.deepcopy(DATASETS[ds])
+            d["data_dir"] = f"{DATA}/crackseg9k_redund_20261210_m{m}"
+            d["pool"] = 1288
+            for seed in SEEDS if st == "B5" else (42,):
+                for arm in B5_ARMS if st == "B5" else ("random", "coreset"):
+                    c = base(ds, d, "random" if arm == "coreset" else arm, seed, OUT_RES)
+                    if arm == "coreset":
+                        c["query_strategy"] = "coreset"
+                    if st == "B5smoke":
+                        c.update(al_cycles=2, warmup_steps=5, steps_per_cycle=5)
+                    pfx = "rvB5" if st == "B5" else "rvB5smoke"
+                    write(groupB(c, st, f"{pfx}_{ds}_m{m}_{arm}_s{seed}", ckpts=False), st)
+                    n[st] = n.get(st, 0) + 1
+        warm, per, full, n0, q = steps(d)
+        print(f"{st}: pool {d['pool']}, initial {n0}, +{q}/cycle, {warm}/{per}/{full} steps")
     for ds in B_DATASETS:
         warm, per, full, n0, q = steps(DATASETS[ds])
         print(f"{ds}: B1 pool {DATASETS[ds]['pool']}, initial {n0}, +{q}/cycle, {warm}/{per}/{full} steps")

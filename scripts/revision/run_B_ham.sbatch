@@ -6,6 +6,8 @@
 #   B3:coreset                                                                 (prefix rvB)
 #   B2:R25_fixed_rl ... B2:R200_dyn_rl                                         (prefix rvB2)
 #   B4:oe2_fixed_rl ... B4:oe15_dyn_rl                                         (prefix rvB4)
+#   B5:m8_random ... B5:m1_full (addendum C; dataset crackseg9k_pg)            (prefix rvB5)
+#   B5smoke:m8_random B5smoke:m8_coreset                                       (prefix rvB5smoke)
 # B1:sched first writes its config from this seed's finished B1 dyn_rl (make_sched_config.py --group B).
 # A lock per run (results/revision_B/locks/<name>) stops a second copy from running it.
 #   A job killed by its time limit leaves a lock whose owner file has no 'done'/'failed' line: check its log,
@@ -32,7 +34,7 @@ map() { sed -e "s#/home3/vzcl68/Code/Active_Learning_Benchmarking#$R#g" \
 echo "node $HOSTNAME | $(date) | job ${SLURM_JOB_ID:-dry} | code $(cat COMMIT_ON_HAMILTON) | $(nvidia-smi -L 2>/dev/null | head -1)"
 for ITEM in "$@"; do
   ST=${ITEM%%:*}; ARM=${ITEM#*:}
-  case $ST in B1|B3) PFX=rvB ;; B2) PFX=rvB2 ;; B4) PFX=rvB4 ;; *) echo "bad stage in $ITEM"; exit 1 ;; esac
+  case $ST in B1|B3) PFX=rvB ;; B2) PFX=rvB2 ;; B4) PFX=rvB4 ;; B5) PFX=rvB5 ;; B5smoke) PFX=rvB5smoke ;; *) echo "bad stage in $ITEM"; exit 1 ;; esac
   EXP=${PFX}_${DS}_${ARM}_s${SEED}
   SRC=config/revision_B/$ST/$EXP.yaml; DST=config/revision_B_ham/$ST/$EXP.yaml
   mkdir -p config/revision_B_ham/$ST

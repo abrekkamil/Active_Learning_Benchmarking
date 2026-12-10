@@ -10,9 +10,12 @@
   V6 bn_recompute is on and bn_recompute_time is logged for every training call
   V7 per-image test counts at every curve point; pooled counts give the logged final F1
   V8 every arm of a dataset+seed ran on one cluster (from results_dir: /nobackup = Hamilton8)
-Usage: python scripts/revision/check_runs.py <results root> [--prefix rv_] [--group B] [--stage B2]
+  --stage B5 (addendum C): runs are grouped by dataset+seed+level (arm names m<k>_<arm>), and
+  V5 R = 103, pool 1,288 (initial 64, every cycle 25, full labels 1,288)
+  V9 data_dir is the level in the name; its manifest.csv md5 equals the one in the build record
+Usage: python scripts/revision/check_runs.py <results root> [--prefix rv_] [--group B] [--stage B2|B5]
 """
-import argparse, glob, json, os, collections
+import argparse, glob, hashlib, json, os, collections
 
 ap = argparse.ArgumentParser()
 ap.add_argument("root"); ap.add_argument("--prefix", default="rv_")
@@ -23,6 +26,8 @@ for p in sorted(glob.glob(os.path.join(a.root, "**", a.prefix + "*.json"), recur
     d = json.load(open(p)); c, h = d["config"], d["history"]
     key = (c["dataset"], c["seed"])
     arm = c["experiment_name"][len(a.prefix):].split(f"{c['dataset']}_", 1)[1].rsplit("_s", 1)[0]
+    if a.stage == "B5":
+        lvl, arm = arm.split("_", 1); key = key + (lvl,)
     runs.setdefault(key, {})[arm] = (p, c, h)
 ok = True
 def bad(msg):
@@ -55,6 +60,22 @@ for key, arms in sorted(runs.items()):
         wrong = {k: r for k, r in Rs.items() if not k.startswith(f"R{r}_")}
         if wrong: bad(f"V5 R size does not match the name: {wrong}")
         else: print(f"  V5 ok (B2): R sizes {sorted(set(Rs.values()))} match their names")
+    elif a.stage == "B5":
+        lvl = key[2]; m = int(lvl[1:])
+        if set(Rs.values()) != {103}: bad(f"V5 R sizes {Rs}, want 103")
+        for k, (p, c, h) in arms.items():
+            if k == "full":
+                if (h.get("labeled_count") or [None])[-1] != 1288: bad(f"V5 full labels {h.get('labeled_count')}")
+            elif len(h.get("initial_labeled", [])) != 64 or set(h.get("cycle_budget", [])) != {25}:
+                bad(f"V5 {k}: initial {len(h.get('initial_labeled', []))}, budgets {h.get('cycle_budget')}")
+            dd = c["data_dir"].rstrip("/")
+            if not dd.endswith(f"crackseg9k_redund_20261210_{lvl}"): bad(f"V9 {k}: data_dir {dd} not level {lvl}")
+            base = os.path.expanduser("~/Datasets")
+            loc = os.path.join(base, os.path.basename(dd))
+            build = json.load(open(os.path.join(base, "crackseg9k_redund_20261210_build.json")))
+            md5 = hashlib.md5(open(os.path.join(loc, "manifest.csv"), "rb").read()).hexdigest()
+            if md5 != build["levels"][str(m)]["manifest_md5"]: bad(f"V9 {k}: manifest md5 differs from the build")
+        print(f"  V5 ok (B5): R = 103, pool 1,288; V9 checked against the build record")
     elif len(set(Rs.values())) != 1: bad(f"V5 R sizes differ: {Rs}")
     else: print(f"  V5 ok: R = {next(iter(Rs.values()))}")
     if a.group == "B":
