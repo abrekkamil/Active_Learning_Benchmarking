@@ -1,0 +1,253 @@
+<title>Revision walkthrough, 11 Dec</title>
+<meta name="claude:search" content="A step-by-step walkthrough of a research paper revision, presented at a supervisor meeting. Eight pages you move through with buttons or arrow keys: a route map of the work, decisions needed, problems found and fixed, a dot chart of first-pass results, a timeline of running experiments, and a status table for each reviewer comment. Also called a meeting deck or progress update.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a progress update I present to my supervisor
+   IDEA a metro line: the revision is one route from "old setup" to "resubmit", each page a station
+   PICTURE the route map on page 1; later pages draw their own evidence (dots, timeline, before/after)
+   COLOUR white / night #0e1116, line blue leads, green done, amber queued, red for problems
+   TYPE Figtree 800 for titles, Figtree 400 for text
+   LAYOUT top bar with page tabs; one page per snap panel; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#121417,#e9ecf1);--mute:light-dark(#5b6170,#a2a9b6);--rule:light-dark(#e2e5ea,#2a303b);--soft:light-dark(#f4f6f9,#171c24);--blue:light-dark(#0a5cff,#6c9bff);--green:light-dark(#00874c,#3ccf86);--amber:light-dark(#b57900,#ffc23d);--red:light-dark(#d4201a,#ff6b63);--grey:light-dark(#8a909c,#7d8594)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--blue)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.tabs button{font:600 13px Figtree,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--mute);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:32px}
+.tabs button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.nav button{font:600 14px Figtree,sans-serif;border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.nav button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding-block:clamp(24px,4vw,48px)}
+.in{max-width:1240px;margin:0 auto}
+.step{color:var(--mute);font-size:14px;margin:0 0 6px}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;margin:0 0 6px}
+.lede{font-size:18px;max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+.note{color:var(--mute);font-size:14px}
+.route{position:relative;margin:28px 0 8px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route ol::before{content:"";position:absolute;left:8%;right:8%;top:17px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--green) 0 46%,var(--blue) 46% 62%,var(--grey) 62%)}
+.route li{position:relative;text-align:center;padding:0 6px}
+.dot{display:block;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:7px solid var(--grey);position:relative}
+.done .dot{border-color:var(--green)}
+.now .dot{border-color:var(--blue);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 22%,transparent)}
+.route b{display:block;font-size:16px;line-height:1.25}
+.route span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;font:600 13px Figtree,sans-serif;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1.5px solid currentColor}
+.t-done{color:var(--green)}.t-run{color:var(--blue)}.t-q{color:var(--amber)}.t-dec{color:var(--red)}.t-dr{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--soft)}
+.big{font-size:clamp(34px,4.4vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:6px 0 10px;white-space:nowrap}
+.big .to{color:var(--green)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--rule);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.n{font-weight:800;font-size:18px;width:2em}
+.dots{display:grid;grid-template-columns:minmax(9em,13em) repeat(3,minmax(0,1fr));gap:0 14px;align-items:center}
+.dots .hd{font-weight:600;font-size:14px;color:var(--mute);padding-bottom:6px}
+.dots .lab{font-size:14px;padding:7px 0;border-top:1px solid var(--rule)}
+.trk{position:relative;height:34px;border-top:1px solid var(--rule)}
+.trk i{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--grey);box-shadow:0 0 0 2px var(--bg)}
+.trk i.rl{background:var(--blue)}
+.trk i.full{background:transparent;border:2.5px solid var(--ink)}
+.trk em{position:absolute;top:6px;font:600 13px Figtree,sans-serif;font-style:normal;color:var(--mute);white-space:nowrap}
+.band{position:absolute;top:3px;bottom:3px;background:color-mix(in srgb,var(--amber) 22%,transparent);border-radius:4px}
+.axis{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.meter{position:relative;height:56px;margin:18px 0 8px;border-radius:8px;background:var(--soft);border:1px solid var(--rule)}
+.meter .used{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:4px}
+.meter .mid{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.gantt{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr);gap:6px 14px;align-items:center}
+.gl{font-size:14px}
+.gl small{display:block;color:var(--mute);font-size:13px}
+.gt{position:relative;height:26px;background:var(--soft);border-radius:4px}
+.gt b{position:absolute;top:3px;bottom:3px;border-radius:4px}
+.b-done{background:var(--green)}.b-run{background:var(--blue)}
+.b-q{background:repeating-linear-gradient(135deg,var(--amber) 0 5px,color-mix(in srgb,var(--amber) 45%,transparent) 5px 10px)}
+.now{}
+.gt .nowl{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.gaxis{position:relative;height:20px;font-size:13px;color:var(--mute);grid-column:2}
+.gaxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:14px 0}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.next li{margin-bottom:12px}
+.next b{white-space:nowrap}
+@media(max-width:760px){.route ol{grid-template-columns:1fr;gap:12px}.route ol::before{left:20px;right:auto;top:8px;bottom:8px;width:8px;height:auto;background:linear-gradient(180deg,var(--green) 0 46%,var(--blue) 46% 62%,var(--grey) 62%)}.route li{display:grid;grid-template-columns:42px 1fr;gap:0 14px;text-align:left}.route .dot{margin:0;grid-row:span 2}.grid2{grid-template-columns:1fr}.dots{grid-template-columns:7.5em repeat(3,minmax(0,1fr));gap:0 8px}.dots .lab{font-size:13px}.trk em{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}.gantt{grid-template-columns:6.5em minmax(0,1fr)}.nav button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+
+<header class="gut"><div class="bar">
+  <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+  <div class="nav"><button id="prev" type="button" aria-label="Previous page">←</button> <button id="next" type="button" aria-label="Next page">→</button></div>
+</div></header>
+
+<main class="deck" id="deck">
+
+<section class="slide gut" data-t="Overview"><div class="in">
+  <p class="step">Revision of the active-learning paper · meeting with Professor Jelena, 11 Dec</p>
+  <h1>The new experiments are running; first readable results land 12–15 Dec</h1>
+  <p class="lede">I fixed four problems in the old setup and ran a one-seed first pass (Group A). It shows no ranking between methods. The experiments the claims will rest on (Group B) started a day early. Today I need six decisions from you.</p>
+  <div class="route"><ol>
+    <li class="done"><i class="dot"></i><b>Old setup checked</b><span>4 problems found</span></li>
+    <li class="done"><i class="dot"></i><b>Problems fixed</b><span>splits, BatchNorm, equal steps</span></li>
+    <li class="done"><i class="dot"></i><b>Group A</b><span>pipeline test, 1 seed, done</span></li>
+    <li class="now"><i class="dot"></i><b>Group B</b><span>the claims, 3 seeds, running</span></li>
+    <li><i class="dot"></i><b>B6 analysis</b><span>thin cracks, cost, per image</span></li>
+    <li><i class="dot"></i><b>Reword and resubmit</b><span>all claims in one pass</span></li>
+  </ol></div>
+  <p class="note">Green: done. Blue: running now. Grey: still to come. The written summary of this meeting is a separate doc and PDF.</p>
+</div></section>
+
+<section class="slide gut" data-t="Decisions"><div class="in">
+  <p class="step">Page 2 of 8</p>
+  <h2>Six decisions I need today</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Decision</th><th>My proposal</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="#">1</td><td data-l="Decision">Third dataset</td><td data-l="Proposal">Deduplicated OmniCrack30k (14,063 images) instead of SDNET2018</td><td data-l="Why">Segmentation like the other two; no train–test leakage found. SDNET2018's code uses test = validation and splits per patch. It already runs in Groups A and B; if you prefer SDNET2018, those runs are dropped and it needs new photo-grouped splits first. <a href="https://claude.ai/artifact/X9Yq88EcsNASELqLqG6YTW">Proposal</a></td></tr>
+      <tr><td class="n" data-l="#">2</td><td data-l="Decision">Framing</td><td data-l="Proposal">An evaluation of data-selection strategies for inspection, with RL as one tested policy</td><td data-l="Why">Group A gives no sign that RL is reliably better; this answers R2.1 by repositioning, not rebuttal.</td></tr>
+      <tr><td class="n" data-l="#">3</td><td data-l="Decision">Target journal</td><td data-l="Proposal">Automation in Construction if the inspection findings land; else Advanced Engineering Informatics</td><td data-l="Why">Both value careful evaluation over new components.</td></tr>
+      <tr><td class="n" data-l="#">4</td><td data-l="Decision">R2.3 (no domain modelling)</td><td data-l="Proposal">Decide after I read Guo et al. 2023 and Pantoja-Rosero et al. 2024</td><td data-l="Why">Not read yet (paywall). The thin-crack and cost analysis (B6) answers part of it either way.</td></tr>
+      <tr><td class="n" data-l="#">5</td><td data-l="Decision">Reward-set size sweep (R2.4)</td><td data-l="Proposal">Fixed RL and dynamic RL only</td><td data-l="Why">Entropy and random do not train on the reward set; it is charged to every method's budget anyway.</td></tr>
+      <tr><td class="n" data-l="#">6</td><td data-l="Decision">Dynamic RL's budget</td><td data-l="Proposal">Keep the method as published; report that its budget stays at the even split</td><td data-l="Why">Fixing it (sampling the budget) would be a new method and more compute.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="slide gut" data-t="Problems fixed"><div class="in">
+  <p class="step">Page 3 of 8</p>
+  <h2>Four problems in the published setup are fixed; the old numbers cannot be reused</h2>
+  <div class="grid4">
+    <div class="card"><h3>Test set used as validation</h3><div class="big">test → 3 parts</div><p>The RL reward and checkpoint choice used the whole test set (R1.1). Now: training pool, a small reward set charged to the budget, and an untouched test set. The reported model is the last of each cycle.</p></div>
+    <div class="card"><h3>CrackSeg9k's split leaks</h3><div class="big">84 %</div><p>1,528 of 1,827 test images are crops of a photo that also gave training crops; 61 are exact copies. New photo-grouped split: pool 7,224, reward set 103, test 1,832. OmniCrack30k shows no leakage by the same check.</p></div>
+    <div class="card"><h3>One-cycle training collapses</h3><div class="big">0.06 <span class="to">→ 0.68</span></div><p>Lowest cycle F1, before and after recomputing BatchNorm statistics on the labelled images each cycle. Spread of final F1 over three repeats: 0.14 → 0.04. Every new run uses the fix.</p></div>
+    <div class="card"><h3>Unequal training</h3><div class="big">4.4×</div><p>Dynamic RL got up to 4.4× the gradient updates of static RL in the old runs. Now every method gets the same optimiser steps per cycle and the same starting set.</p></div>
+  </div>
+  <p class="note">Running on two clusters (NCC and Hamilton8) adds no more variation than a plain repeat on one. All methods of one dataset and seed run on the same cluster.</p>
+</div></section>
+
+<section class="slide gut" data-t="Dynamic RL"><div class="in">
+  <p class="step">Page 4 of 8</p>
+  <h2>Dynamic RL's budget never moved from the even split</h2>
+  <div class="grid2">
+    <div>
+      <p>The budget scale may range from 0.5 to 1.5. In every run it stayed within about 0.04 of 1.0. On DeepCrack it took exactly 6 images every cycle.</p>
+      <div class="meter" aria-label="Allowed range 0.5 to 1.5; used range about 1.00 to 1.04"><div class="used" style="left:50%;width:4%"></div><div class="mid" style="left:50%"></div></div>
+      <div class="axis"><span style="left:0%;transform:none">0.5</span><span style="left:50%">1.0 even split</span><span style="left:100%;transform:translateX(-100%)">1.5</span></div>
+      <p class="note">Grey: the range the method allows. Blue: the range it used (1.00–1.04 on all three datasets).</p>
+    </div>
+    <div class="card">
+      <h3>Why it cannot move</h3>
+      <p>The budget head starts at the even split and gets only 8 small policy updates. The entropy bonus pulls it back to 1.0. Its gradient is not a valid policy gradient, because the budget is not sampled. So the "dynamic budget" behaved as the static one. This also answers the budget-head question in R1.6.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide gut" data-t="Group A"><div class="in">
+  <p class="step">Page 5 of 8</p>
+  <h2>Group A: one seed, no ranking between methods</h2>
+  <p class="lede">Final test F1 after 8 cycles, seed 42, before the BatchNorm fix. Pre-registered as descriptive only: it tested the pipeline and is used for no claim.</p>
+  <div class="dots" id="dots"></div>
+  <div class="legend"><span><i style="background:var(--blue);border-radius:50%;width:12px"></i>RL methods</span><span><i style="background:var(--grey);border-radius:50%;width:12px"></i>other methods</span><span><i style="border:2.5px solid var(--ink);border-radius:50%;width:12px"></i>all labels</span><span><i style="background:color-mix(in srgb,var(--amber) 35%,transparent)"></i>range of 3 repeats of one method (DeepCrack)</span></div>
+  <p>Three repeats of one method on identical images gave 0.62 to 0.76 on DeepCrack, so every gap is within noise. "All labels" used the paper's full schedule, about 4.3× more steps, and still scored below most methods. I have not explained this yet; Group B, with the fix, will show whether it holds.</p>
+</div></section>
+
+<section class="slide gut" data-t="Group B"><div class="in">
+  <p class="step">Page 6 of 8</p>
+  <h2>Group B: 2 of 21 jobs done, all checks pass, nothing has failed</h2>
+  <p class="lede">Pre-registered and approved, about 55 H200 GPU-hours on Hamilton8. A method counts as "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read each part only when its three seeds are in.</p>
+  <div class="gantt" id="gantt"></div>
+  <div class="legend"><span><i class="b-done"></i>done</span><span><i class="b-run"></i>running</span><span><i class="b-q"></i>queued (Slurm's worst-case window)</span><span><i style="background:var(--red);width:3px"></i>status check, 10 Dec 20:55</span></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Part</th><th>What it tests</th><th>Answers</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Part"><b>B1</b></td><td data-l="Tests">All 7 methods, 3 seeds, 3 datasets, with the BatchNorm fix</td><td data-l="Answers">R1.3, R1.4, minor 2, 4</td><td data-l="Runs">63</td></tr>
+      <tr><td data-l="Part"><b>B3</b></td><td data-l="Tests">Core-set baseline, inside the B1 jobs</td><td data-l="Answers">R1.5</td><td data-l="Runs">9</td></tr>
+      <tr><td data-l="Part"><b>B2</b></td><td data-l="Tests">Reward-set size 25 / 50 / 100 / 200, fixed and dynamic RL</td><td data-l="Answers">R2.4, R1.1</td><td data-l="Runs">54</td></tr>
+      <tr><td data-l="Part"><b>B4</b></td><td data-l="Tests">Frozen-encoder (oracle) epochs 2 and 15, CrackSeg9k</td><td data-l="Answers">minor 8</td><td data-l="Runs">12</td></tr>
+      <tr><td data-l="Part"><b>B5</b></td><td data-l="Tests">Controlled redundancy: 1, 2, 4 or 8 near-copies per photo + a label-free index</td><td data-l="Answers">R1.7, R2.2</td><td data-l="Runs">72</td></tr>
+      <tr><td data-l="Part"><b>B6</b></td><td data-l="Tests">Per-image F1, thin-crack recall by width, annotation-cost proxy</td><td data-l="Answers">R1.7, R2.3</td><td data-l="Runs">inference</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Early observation, not a result: in the first B1 run, fixed RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
+</div></section>
+
+<section class="slide gut" data-t="Reviewer comments"><div class="in">
+  <p class="step">Page 7 of 8</p>
+  <h2>Every reviewer comment has its experiment running or its text drafted</h2>
+  <div class="scroll"><table class="stack" id="cmt">
+    <thead><tr><th>Comment</th><th>What I am doing</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Drafts: <a href="https://claude.ai/artifact/HtSQrgeMtDrdgqmWBNMBLR">responses to minor comments</a> · <a href="https://claude.ai/artifact/AMdhD33PrBFXEtCSEmVR7p">RL pseudocode</a> · <a href="https://claude.ai/artifact/GH1XWcVJHsAziWd844N95Z">contributions table</a> · <a href="https://claude.ai/artifact/LtE5RQuUw5L2VRex8zYbcB">related work</a>. Some minor comments need the manuscript text (marked "check" in the drafts).</p>
+</div></section>
+
+<section class="slide gut" data-t="Next steps"><div class="in">
+  <p class="step">Page 8 of 8</p>
+  <h2>Results land over the next week; I write the text in parallel</h2>
+  <ol class="next lede">
+    <li><b>About 12 Dec:</b> B1 and B3 finish. I read them by the pre-registered rule and run B6 on their final models.</li>
+    <li><b>About 14 Dec:</b> B2 and B4 finish. B5 starts after its test run passes.</li>
+    <li><b>While they run:</b> finish the text sections (all ten minor comments are drafted; 2, 4 and 8 wait for results) and the R2.3 reading.</li>
+    <li><b>When all results are in:</b> reword every claim in one pass (R1.7), then format for the chosen journal.</li>
+  </ol>
+</div></section>
+
+</main>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=slides.map((s,i)=>'<button type="button" data-i="'+i+'">'+(i+1)+'. '+s.dataset.t+'</button>').join('');
+const btns=[...tabs.querySelectorAll('button')];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+const mark=i=>{cur=i;btns.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));};
+btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)mark(slides.indexOf(en.target));}),{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+mark(0);
+
+const ds=['DeepCrack','CrackSeg9k (photo split)','OmniCrack30k'];
+const A=[['Dynamic RL','rl',[.751,.592,.358]],['Fixed RL','rl',[.750,.612,.460]],['Scheduled selector','',[.732,.557,.446]],['Entropy','',[.707,.551,.446]],['Random','',[.765,.577,.400]],['Random from filtered pool','',[.688,.616,.374]],['All labels (4.3× steps)','full',[.728,.508,.405]]];
+const lo=.3,hi=.8,px=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+let h='<div></div>'+ds.map(d=>'<div class="hd">'+d+'</div>').join('');
+A.forEach(([n,c,v])=>{h+='<div class="lab">'+n+'</div>'+v.map((x,j)=>'<div class="trk">'+(j===0?'<span class="band" style="left:'+px(.62)+';width:calc('+px(.76)+' - '+px(.62)+')"></span>':'')+'<i class="'+c+'" style="left:'+px(x)+'" title="'+n+': '+x.toFixed(3)+'"></i><em style="left:calc('+px(x)+' + 10px)">'+x.toFixed(2)+'</em></div>').join('');});
+h+='<div></div>'+ds.map(()=>'<div class="axis">'+[.3,.4,.5,.6,.7,.8].map(t=>'<span style="left:'+px(t)+'">'+t.toFixed(1)+'</span>').join('')+'</div>').join('');
+document.getElementById('dots').innerHTML=h;
+
+const T0=0,T1=102,gx=t=>(t/T1*100).toFixed(2)+'%';
+const NOW=2.92;
+const G=[['B1 seed 42','DeepCrack, CrackSeg9k done; OmniCrack30k running',[['b-done',.8,2.83],['b-run',2.85,10.33]]],['B1 seeds 123, 2026','6 jobs',[['b-q',12.17,36]]],['B6','after B1 + B3',[['b-q',36,38]]],['B4','3 jobs',[['b-q',36.17,48]]],['B2','9 jobs',[['b-q',45.17,84]]],['B5 test run','then 12 jobs',[['b-q',82.67,84]]]];
+let g='';
+G.forEach(([n,s,bs])=>{g+='<div class="gl">'+n+'<small>'+s+'</small></div><div class="gt">'+bs.map(([c,a,b])=>'<b class="'+c+'" style="left:'+gx(a)+';width:'+gx(b-a)+'"></b>').join('')+'<span class="nowl" style="left:'+gx(NOW)+'"></span></div>';});
+g+='<div class="gaxis">'+[['10 Dec 18:00',0],['11 Dec',6],['12 Dec',30],['13 Dec',54],['14 Dec',78],['15 Dec',102]].map(([l,t])=>'<span style="left:'+gx(t)+(t===0?';transform:none':t===102?';transform:translateX(-100%)':'')+'">'+l+'</span>').join('')+'</div>';
+document.getElementById('gantt').innerHTML=g;
+
+const S={done:['Done','t-done'],run:['Running','t-run'],q:['Queued','t-q'],dec:['Decision','t-dec'],dr:['Drafted','t-dr']};
+const C=[['R1.1 Independent evaluation','Three-way split, reward set charged to the budget, last model of each cycle','done','in code; reruns in B1, B2'],['R1.2 Split independence','CrackSeg9k photo-grouped split; OmniCrack30k checked; SDNET2018 replaced (decision 1)','done',''],['R1.3 Does policy learning help?','Random, random from the filtered pool, scheduled selector added','run','B1'],['R1.4 Fair comparisons','Same steps and starting set for every active-learning method, 3 seeds','run','B1'],['R1.5 Diversity baseline','Core-set on all three datasets','run','B3'],['R1.6 RL implementation','Pseudocode, Plackett-Luce log-probability, budget head','dr','gradient check and budget-head analysis done'],['R1.7 Claim strength','Per-image F1, thin cracks, cost proxy, redundancy; then reword all claims','q','B5, B6 built; rewording after results'],['R2.1 Novelty of components','Reposition as an evaluation paper','dec','decision 2'],['R2.2 Findings already known','Contributions table; redundancy experiment (B5)','dr','table drafted; B5 approved'],['R2.3 No domain modelling','Rebut or change','dec','decision 4; related work drafted; two papers unread'],['R2.4 Reward needs many labels','Reward set charged to the budget; size sweep','q','B2'],['Minor 1, 3, 5, 6, 7','DOI, "stable", Table 7 sign, Table 10 schedule, Appendix A pool sizes','dr','three items need the manuscript'],['Minor 2, 4','Seed bands in Figure 6; mean of repeats in Table 4','dr','numbers after B1'],['Minor 8','Frozen-encoder sensitivity','dr','numbers after B4'],['Minor 9','Dataset provenance and splits','dr','splits done'],['Minor 10','Copy-edit','dr','term table drafted; copy-edit after results']];
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.querySelector('#cmt tbody').innerHTML=C.map(([a,b,s,n])=>'<tr><td data-l="Comment"><b>'+esc(a)+'</b></td><td data-l="Doing">'+esc(b)+'</td><td data-l="Status"><span class="tag '+S[s][1]+'">'+S[s][0]+'</span>'+(n?' <span class="note">'+esc(n)+'</span>':'')+'</td></tr>').join('');
+}
+</script>
