@@ -109,7 +109,10 @@ def main():
         if os.path.exists(p):
             print(f"=== {exp}: exists, skipped"); continue
         t = time.time()
-        res = infer_run(r, a.masks, maps, device, gt_cache)
+        try:
+            res = infer_run(r, a.masks, maps, device, gt_cache)
+        except Exception as e:   # e.g. a run killed before its last.pth: report, write nothing, go on
+            print(f"=== {exp}: FAILED {type(e).__name__}: {e}", flush=True); n_bad += 1; continue
         json.dump(res, open(p, "w"))
         n_bad += not (res["W1"].startswith("ok") and res["W2"] == "ok")
         print(f"=== {exp}: W1 {res['W1']} | W2 {res['W2']} | thin recall {res['thin_recall']} | "

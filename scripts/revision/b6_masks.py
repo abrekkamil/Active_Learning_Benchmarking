@@ -48,9 +48,25 @@ def names(dataset):
     return None
 
 
+def cluster_cfg(path):
+    """The B1 config with NCC paths mapped to this cluster (ALB_DATASETS / ALB_MANIFESTS, as the job scripts set)."""
+    import yaml
+    c = yaml.safe_load(open(path))
+    maps = [("/home3/vzcl68/Datasets", os.environ.get("ALB_DATASETS")),
+            ("/home3/vzcl68/Code/Federated_Learning/manifests", os.environ.get("ALB_MANIFESTS"))]
+    for k, v in c.items():
+        for old, new in maps:
+            if new and isinstance(v, str) and v.startswith(old):
+                c[k] = new + v[len(old):]
+    return c
+
+
 def stats(ds, workers):
+    """NB: DeepCrack's test set and CrackSeg9k's pre-split folders are listed in directory order (os.listdir),
+    which differs between clusters; run this on the cluster where the runs ran, so indices match the logs."""
+    import socket
     from src.data_modules.factory import load_dataset
-    cfg = load_cfg(CFG.format(ds=ds))
+    cfg = load_cfg(cluster_cfg(CFG.format(ds=ds)))
     test = load_dataset(cfg, "test"); pool = load_dataset(cfg, "train")
     gt_px, widths, per_img_w = [], [], []
     for g in masks(test, workers):
@@ -62,7 +78,7 @@ def stats(ds, workers):
     tot = np.array(per_bin).sum(0)
     cost = [L.cost_stats(g) for g in masks(pool, workers)]
     return dict(rule="revision/2026-12-10_addendum_D_B6_perimage_thin_cost.md", dataset=ds,
-                config=CFG.format(ds=ds), data_dir=cfg.data_dir,
+                config=CFG.format(ds=ds), data_dir=cfg.data_dir, host=socket.gethostname(),
                 test=dict(n=len(gt_px), n_empty=sum(1 for x in gt_px if x == 0), gt_pixels=gt_px,
                           width_edges=edges, bin_totals=tot.tolist(), bin_share=(tot / tot.sum()).round(4).tolist(),
                           width_quantiles={str(q): float(np.quantile(allw, q)) for q in (0.05, 0.25, 0.5, 0.75, 0.95)},
