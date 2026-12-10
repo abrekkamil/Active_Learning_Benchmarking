@@ -228,7 +228,7 @@ def charts(out, d):
             for k, (b, col) in enumerate(zip(L.BINS, ("#c0392b", "#e69f00", "#3b6fb6"))):
                 a_.bar(x + (k - 1) * 0.27, [R[m][b] for m in arms], 0.27, label=b, color=col)
             a_.set_xticks(x); a_.set_xticklabels(arms, rotation=45); a_.set_ylim(0, 1)
-            a_.set_title(f"{ds}: skeleton recall by crack width"); a_.legend(fontsize=7)
+            a_.set_title(f"{ds}: skeleton recall by crack width"); a_.legend(fontsize=7, loc="lower right", framealpha=0.9)
         fig.tight_layout(); fig.savefig(f"{d}/b6_thin.png", dpi=150); plt.close(fig)
     dss = sorted(out["cost"])
     fig, ax = plt.subplots(1, len(dss), figsize=(4.2 * len(dss), 3.4), squeeze=False)
