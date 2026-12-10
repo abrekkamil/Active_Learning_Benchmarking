@@ -160,3 +160,20 @@ R is the same for every arm and is reported apart.
   with the caveat that they come from other images. No fit.
 - **Q4 · compute:** approved. ≈ 1 H200-h for part 4 (one Hamilton8 job after every B1 + B3 job has finished), plus a
   test of the inference script on the three smoke checkpoints (≤ 15 min GPU, or CPU on NCC).
+
+## Dated note, 10 Dec ~19:15 (implementation only; no rule changed; no B1/B3 file existed)
+
+- W3 caught that the DeepCrack loader lists its test set, and the CrackSeg9k loader lists its pre-split folders
+  (`val_source: dir`, i.e. the photo split, B2's and B5's folders), in directory order (`os.listdir`). That order
+  differs between NCC and Hamilton8: the first NCC mask statistics (NCC job 1221740) had the same ground-truth pixel
+  total as the smoke logs (672,172) but a different per-image order. They are kept in
+  `results/revision_B6/masks_ncc_order_not_for_B1/` and not used.
+- Pooled metrics do not depend on this order, and every arm of a dataset × seed runs on one cluster (V8). So no
+  Group A or Group B reading changes. On Hamilton8 (Lustre) the order follows the file names: B2's four CrackSeg9k
+  folders list their 7,126 pool images in the identical order (checked), so B2's fixed pool keeps its order too.
+- For B6, the mask statistics (width edges, per-image ground truth, pool index → cost) are therefore computed on
+  Hamilton8, where B1 and B3 run (`b6_masks_ham.sbatch`). W3 and W1 are checked there on the smoke runs before any
+  B1/B3 run is read.
+- The width tertiles cannot split exactly into thirds, because medial-axis widths take few distinct values
+  (e.g. DeepCrack 49 / 19 / 32 % of skeleton pixels). The bins are kept as pre-registered (edges at the 1/3 and 2/3
+  quantiles) and their shares are reported.
