@@ -7,7 +7,8 @@ Per run (a result JSON): load last.pth from the run's own checkpoint folder
 build its test set exactly as the run did (load_dataset on its own config), predict (argmax at 256 px, batch 1, as
 evaluate()), and store per test image: [tp, fp, fn], thin/medium/wide [skeleton pixels, hits within 2 px],
 clDice counts, predicted and ground-truth components.
-  W1  re-inference = the logged final per-image counts (pooled F1 within 1e-3, >= 99 % of images identical)
+  W1  re-inference = the logged final per-image counts: pooled F1 within 1e-3 and, on >= 99 % of images, every
+      count within 2 px of the log (dated change in addendum D, 10 Dec: CPU/GPU argmax rounding)
   W2  checkpoint config = run config (name, seed, data), checkpoint labelled count = the run's last
 Width-bin edges come from b6_masks.py (<masks>/<dataset>.json), computed from test masks only.
 Output <out>/<experiment>.json (never overwrites). --map OLD=NEW rewrites path prefixes in the run config (tests).
@@ -81,10 +82,11 @@ def infer_run(run_json, masks_dir, maps, device, gt_cache):
         res["W1"] = f"FAIL no or wrong-length logged counts ({None if logged is None else len(logged)} vs {len(pi)})"
     else:
         same = sum(1 for a, b in zip(pi, logged) if list(a) == list(b)) / len(pi)
+        close = sum(1 for a, b in zip(pi, logged) if max(abs(x - y) for x, y in zip(a, b)) <= 2) / len(pi)
         f = lambda cs: 2 * sum(x[0] for x in cs) / max(1, sum(2 * x[0] + x[1] + x[2] for x in cs))
         df1 = abs(f(pi) - f(logged))
-        res["W1"] = ("ok" if (df1 <= 1e-3 and same >= 0.99) else "FAIL") + \
-            f" (pooled F1 diff {df1:.2e}, identical images {same:.4f})"
+        res["W1"] = ("ok" if (df1 <= 1e-3 and close >= 0.99) else "FAIL") + \
+            f" (pooled F1 diff {df1:.2e}, within 2 px {close:.4f}, identical {same:.4f})"
         res["f1_reinfer"], res["f1_logged"] = f(pi), f(logged)
     t = np.array(thin).sum(0)
     res["thin_recall"] = {b: (float(t[k, 1] / t[k, 0]) if t[k, 0] else None) for k, b in enumerate(L.BINS)}

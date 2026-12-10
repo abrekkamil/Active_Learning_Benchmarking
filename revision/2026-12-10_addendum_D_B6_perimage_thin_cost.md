@@ -177,3 +177,14 @@ R is the same for every arm and is reported apart.
 - The width tertiles cannot split exactly into thirds, because medial-axis widths take few distinct values
   (e.g. DeepCrack 49 / 19 / 32 % of skeleton pixels). The bins are kept as pre-registered (edges at the 1/3 and 2/3
   quantiles) and their shares are reported.
+
+## Dated change, 10 Dec ~19:50: W1 tolerance (Kamil: "Yes, widen W1"; no B1/B3 file existed)
+
+**Seen when written:** only the test of `b6_infer.py` on the three BN-fix smoke checkpoints, run on Hamilton8 CPU
+(job 19707504). Pooled F1 matched the logs within 1.4e-5, but 85–92 % of images had identical [tp, fp, fn]. Every
+other image differed by at most 2 pixels per count (no image by more than 5 pixels in total; ~1,300 predicted crack
+pixels per image), which is argmax rounding between CPU and the logging GPU.
+
+**W1 now reads:** re-inference passes if the pooled F1 is within 1e-3 of the logged final F1 **and** on ≥ 99 % of
+test images every count (tp, fp, fn) is within 2 pixels of the logged count. A wrong model or a wrong image order
+still fails (they move counts by hundreds of pixels). Everything else in the addendum is unchanged.
