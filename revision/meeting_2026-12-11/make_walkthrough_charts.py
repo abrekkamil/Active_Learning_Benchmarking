@@ -77,7 +77,7 @@ save(fig, "2_dynamic_rl_budget.png")
 # 3. Group A dot chart ------------------------------------------------------
 ds = ["DeepCrack", "CrackSeg9k (photo split)", "OmniCrack30k"]
 A = [("Dynamic RL", "rl", [.751, .592, .358]),
-     ("Fixed RL", "rl", [.750, .612, .460]),
+     ("Static RL", "rl", [.750, .612, .460]),
      ("Scheduled selector", "", [.732, .557, .446]),
      ("Entropy", "", [.707, .551, .446]),
      ("Random", "", [.765, .577, .400]),

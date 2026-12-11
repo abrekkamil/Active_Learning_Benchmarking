@@ -51,7 +51,7 @@ p{max-width:70ch}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
 .card{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--soft)}
-.big{font-size:clamp(34px,4.4vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:6px 0 10px;white-space:nowrap}
+.big{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:6px 0 10px;overflow-wrap:anywhere}
 .big .to{color:var(--green)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -151,7 +151,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
       <tr><td class="n" data-l="#">2</td><td data-l="Decision">Framing</td><td data-l="Proposal">An evaluation of data-selection strategies for inspection, with RL as one tested policy</td><td data-l="Why">Group A gives no sign that RL is reliably better; this answers R2.1 by repositioning, not rebuttal.</td></tr>
       <tr><td class="n" data-l="#">3</td><td data-l="Decision">Target journal</td><td data-l="Proposal">Automation in Construction if the inspection findings land; else Advanced Engineering Informatics</td><td data-l="Why">Both value careful evaluation over new components.</td></tr>
       <tr><td class="n" data-l="#">4</td><td data-l="Decision">R2.3 (no domain modelling)</td><td data-l="Proposal">Decide after I read Guo et al. 2023 and Pantoja-Rosero et al. 2024</td><td data-l="Why">Not read yet (paywall). The thin-crack and cost analysis (B6) answers part of it either way.</td></tr>
-      <tr><td class="n" data-l="#">5</td><td data-l="Decision">Reward-set size sweep (R2.4)</td><td data-l="Proposal">Fixed RL and dynamic RL only</td><td data-l="Why">Entropy and random do not train on the reward set; it is charged to every method's budget anyway.</td></tr>
+      <tr><td class="n" data-l="#">5</td><td data-l="Decision">Reward-set size sweep (R2.4)</td><td data-l="Proposal">Static RL and dynamic RL only</td><td data-l="Why">Entropy and random do not train on the reward set; it is charged to every method's budget anyway.</td></tr>
       <tr><td class="n" data-l="#">6</td><td data-l="Decision">Dynamic RL's budget</td><td data-l="Proposal">Keep the method as published; report that its budget stays at the even split</td><td data-l="Why">Fixing it (sampling the budget) would be a new method and more compute.</td></tr>
     </tbody>
   </table></div>
@@ -161,7 +161,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="step">Page 5 of 9</p>
   <h2>Four problems in the published setup are fixed; the old numbers cannot be reused</h2>
   <div class="grid4">
-    <div class="card"><h3>Test set used as validation</h3><div class="big">test → 3 parts</div><p>The RL reward and checkpoint choice used the whole test set (R1.1). Now: training pool, a small reward set charged to the budget, and an untouched test set. The reported model is the last of each cycle.</p></div>
+    <div class="card"><h3>Test set used as validation</h3><div class="big">3 parts</div><p>The RL reward and checkpoint choice used the whole test set (R1.1). Now: training pool, a small reward set charged to the budget, and an untouched test set. The reported model is the last of each cycle.</p></div>
     <div class="card"><h3>CrackSeg9k's split leaks</h3><div class="big">84 %</div><p>1,528 of 1,827 test images are crops of a photo that also gave training crops; 61 are exact copies. New photo-grouped split: pool 7,224, reward set 103, test 1,832. OmniCrack30k shows no leakage by the same check.</p></div>
     <div class="card"><h3>One-cycle training collapses</h3><div class="big">0.06 <span class="to">→ 0.68</span></div><p>Lowest cycle F1, before and after recomputing BatchNorm statistics on the labelled images each cycle. Spread of final F1 over three repeats: 0.14 → 0.04. Every new run uses the fix.</p></div>
     <div class="card"><h3>Unequal training</h3><div class="big">4.4×</div><p>Dynamic RL got up to 4.4× the gradient updates of static RL in the old runs. Now every method gets the same optimiser steps per cycle and the same starting set.</p></div>
@@ -193,7 +193,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <div class="dots" id="dots"></div>
   <div class="legend"><span><i style="background:var(--blue);border-radius:50%;width:12px"></i>RL methods</span><span><i style="background:var(--grey);border-radius:50%;width:12px"></i>other methods</span><span><i style="border:2.5px solid var(--ink);border-radius:50%;width:12px"></i>all labels</span><span><i style="background:color-mix(in srgb,var(--amber) 35%,transparent)"></i>range of 3 repeats of one method (DeepCrack)</span></div>
   <p>Three repeats of one method on identical images gave 0.62 to 0.76 on DeepCrack, so every gap is within noise. "All labels" used the paper's full schedule, about 4.3× more steps, and still scored below most methods. I have not explained this yet; Group B, with the fix, will show whether it holds.</p>
-  <p><b>Why is dynamic RL lowest on OmniCrack30k (0.36)?</b> Not because it is worse. It picked about as many images as fixed RL every cycle (283 vs 279), so in practice it ran as fixed RL. Its curve was 0.41 one cycle before the end; every method on OmniCrack30k jumps by 0.1–0.2 between cycles (fixed RL: 0.43, 0.24, 0.46). All models miss most cracks there (recall 0.24–0.35), and even all 13,963 labels reached only 0.41. A larger pool does not give RL more to learn from: the policy gets 8 updates per run, rewarded on the same 100-image reward set, whatever the pool size. Group B's three seeds will show whether any gap is real.</p>
+  <p><b>Is dynamic RL's 0.36 vs static RL's 0.46 on OmniCrack30k a real gap?</b> Not on this evidence. One cycle earlier the order was reversed: dynamic 0.41, static 0.24. Averaged over the last three cycles both score 0.38. Every method there jumps by 0.1–0.2 between cycles, and three repeats of one method on DeepCrack spread over 0.14. Dynamic RL was lower in cycles 2–5 (0.20–0.28 vs 0.28–0.42); Group B's three seeds will test that. It also ran as static RL in practice: its budget stayed at 283 images per cycle vs 279. More images do not give RL more to learn from: the policy gets 8 updates per run, rewarded on the same 100-image reward set, whatever the pool size. Even all 13,963 labels reached only 0.41.</p>
 </div></section>
 
 <section class="slide gut" data-t="Group B"><div class="in">
@@ -203,18 +203,19 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <div class="gantt" id="gantt"></div>
   <div class="legend"><span><i class="b-done"></i>done</span><span><i class="b-run"></i>running</span><span><i class="b-q"></i>queued (Slurm's worst-case window)</span><span><i style="background:var(--red);width:3px"></i>status check, 11 Dec 09:20</span></div>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Part</th><th>What it tests</th><th>Answers</th><th>Runs</th></tr></thead>
+    <thead><tr><th>Part</th><th>Question</th><th>How</th><th>Answers comments</th><th>Runs</th></tr></thead>
     <tbody>
-      <tr><td data-l="Part"><b>B1</b></td><td data-l="Tests">All 7 methods, 3 seeds, 3 datasets, with the BatchNorm fix</td><td data-l="Answers">R1.3, R1.4, minor 2, 4</td><td data-l="Runs">63</td></tr>
-      <tr><td data-l="Part"><b>B3</b></td><td data-l="Tests">Core-set baseline, inside the B1 jobs</td><td data-l="Answers">R1.5</td><td data-l="Runs">9</td></tr>
-      <tr><td data-l="Part"><b>B2</b></td><td data-l="Tests">Reward-set size 25 / 50 / 100 / 200, fixed and dynamic RL</td><td data-l="Answers">R2.4, R1.1</td><td data-l="Runs">54</td></tr>
-      <tr><td data-l="Part"><b>B4</b></td><td data-l="Tests">Frozen-encoder (oracle) epochs 2 and 15, CrackSeg9k</td><td data-l="Answers">minor 8</td><td data-l="Runs">12</td></tr>
-      <tr><td data-l="Part"><b>B5</b></td><td data-l="Tests">Controlled redundancy: 1, 2, 4 or 8 near-copies per photo + a label-free index</td><td data-l="Answers">R1.7, R2.2</td><td data-l="Runs">72</td></tr>
-      <tr><td data-l="Part"><b>B6</b></td><td data-l="Tests">Per-image F1, thin-crack recall by width, annotation-cost proxy</td><td data-l="Answers">R1.7, R2.3</td><td data-l="Runs">inference</td></tr>
+      <tr><td data-l="Part"><b>B1</b></td><td data-l="Question">Does learning a selection policy beat simple methods?</td><td data-l="How">All 7 methods (random, entropy, static RL, dynamic RL, scheduled selector, random from the filtered pool, all labels) on 3 datasets × 3 seeds; same steps and same first labelled set for each; BatchNorm fix</td><td data-l="Comments">R1.3 policy learning, R1.4 fair comparison, minor 2 seed bands, minor 4 mean of repeats</td><td data-l="Runs">63</td></tr>
+      <tr><td data-l="Part"><b>B3</b></td><td data-l="Question">Does a standard diversity method do as well?</td><td data-l="How">Core-set (k-centre greedy) added inside the B1 jobs</td><td data-l="Comments">R1.5 diversity baseline</td><td data-l="Runs">9</td></tr>
+      <tr><td data-l="Part"><b>B4</b></td><td data-l="Question">Do the RL results depend on the frozen encoder?</td><td data-l="How">The encoder the RL state uses, trained for 2 or 15 epochs instead of the default; CrackSeg9k, static and dynamic RL</td><td data-l="Comments">minor 8 encoder sensitivity</td><td data-l="Runs">12</td></tr>
+      <tr><td data-l="Part"><b>B2</b></td><td data-l="Question">How many labelled images does the RL reward need?</td><td data-l="How">Reward set of 25, 50, 100 or 200 images, charged to the labelling budget; static and dynamic RL, 3 datasets</td><td data-l="Comments">R2.4 reward needs labels, R1.1 independent evaluation</td><td data-l="Runs">54</td></tr>
+      <tr><td data-l="Part"><b>B5</b></td><td data-l="Question">Does active learning help more when the pool is full of near-copies?</td><td data-l="How">CrackSeg9k pools with 1, 2, 4 or 8 versions of each photo, same size; random, entropy, static RL, core-set, random from the filtered pool; plus a redundancy index that needs no labels</td><td data-l="Comments">R1.7 claim strength, R2.2 findings already known</td><td data-l="Runs">72</td></tr>
+      <tr><td data-l="Part"><b>B6</b></td><td data-l="Question">Where do the methods differ, and at what labelling cost?</td><td data-l="How">Re-score the final B1 and B3 models: F1 per image, recall of thin vs wide cracks, traced crack length as a labelling-cost proxy</td><td data-l="Comments">R1.7 claim strength, R2.3 domain modelling</td><td data-l="Runs">inference only</td></tr>
     </tbody>
   </table></div>
+  <p class="note">Order on the cluster: B1 + B3 first (from 12 Dec), then B4, B2 and the B5 test run; B6 needs no training, only the B1 and B3 models.</p>
   <p><b>One check failed; the cause is found and fixed.</b> On OmniCrack30k seed 42, dynamic RL and random-from-filtered-pool started from a first labelled set that differed in 5 of 698 images from the other methods' set. The clustering step that picks the first set is not exactly repeatable between runs (38 repeats: 31 gave one set, 7 the other). Fix, written as a dated addendum before any Group B result was read: the first set is made once per dataset and seed, and every method loads it; runs are bit-identical to before. The two runs are not used and are rerunning (forecast 14 Dec). Seeds 123 and 2026 already use the fix.</p>
-  <p class="note">Early observation, not a result: in the first B1 run, fixed RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
+  <p class="note">Early observation, not a result: in the first B1 run, static RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
 </div></section>
 
 <section class="slide gut" data-t="Next steps"><div class="in">
@@ -249,7 +250,7 @@ slides.forEach(s=>io.observe(s));
 mark(0);
 
 const ds=['DeepCrack','CrackSeg9k (photo split)','OmniCrack30k'];
-const A=[['Dynamic RL','rl',[.751,.592,.358]],['Fixed RL','rl',[.750,.612,.460]],['Scheduled selector','',[.732,.557,.446]],['Entropy','',[.707,.551,.446]],['Random','',[.765,.577,.400]],['Random from filtered pool','',[.688,.616,.374]],['All labels (4.3× steps)','full',[.728,.508,.405]]];
+const A=[['Dynamic RL','rl',[.751,.592,.358]],['Static RL','rl',[.750,.612,.460]],['Scheduled selector','',[.732,.557,.446]],['Entropy','',[.707,.551,.446]],['Random','',[.765,.577,.400]],['Random from filtered pool','',[.688,.616,.374]],['All labels (4.3× steps)','full',[.728,.508,.405]]];
 const lo=.3,hi=.8,px=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
 let h='<div></div>'+ds.map(d=>'<div class="hd">'+d+'</div>').join('');
 A.forEach(([n,c,v])=>{h+='<div class="lab">'+n+'</div>'+v.map((x,j)=>'<div class="trk">'+(j===0?'<span class="band" style="left:'+px(.62)+';width:calc('+px(.76)+' - '+px(.62)+')"></span>':'')+'<i class="'+c+'" style="left:'+px(x)+'" title="'+n+': '+x.toFixed(3)+'"></i><em style="left:calc('+px(x)+' + 10px)">'+x.toFixed(2)+'</em></div>').join('');});
