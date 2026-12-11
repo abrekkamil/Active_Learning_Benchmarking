@@ -31,3 +31,46 @@ Why stopping wins here: in the simulator the whole budget (8 × b0 = 48 labels) 
 and λ = 0.1 prices the whole budget at 0.1 F1. So labelling to the end is worth about nothing under this λ, and
 stopping after the steep early part pays. This is what λ = 0.1 says; it is not a change to the plan. Whether the
 same holds in the real loop is what stage 0 (stop room from the B1 curves) and stage 3 test.
+
+## CrackSeg9k (job 19713774, 4 h 12 min) and OmniCrack30k (job 19713775, 4 h 26 min); fetched 20:40 / 20:53, md5 match
+
+| dataset | arm | return | F1 on R at the end | labels used of the cap | stopped before the cap |
+|---|---|---|---|---|---|
+| CrackSeg9k | EF even + filter | +0.075 | 0.541 | 100 % | 0 % |
+| | ES even + learned choice | +0.075 | 0.541 | 100 % | 0 % |
+| | BF learned budget/stop + filter | +0.043 | 0.488 | 79 % | 84 % |
+| | BS both learned | +0.070 | 0.515 | 79 % | 75 % |
+| OmniCrack30k | EF | +0.143 | 0.288 | 100 % | 0 % |
+| | ES | +0.147 | 0.292 | 100 % | 0 % |
+| | BF | +0.122 | 0.257 | 90 % | 50 % |
+| | BS | +0.116 | 0.245 | 84 % | 59 % |
+
+Paired differences in return (32 episodes):
+- CrackSeg9k: BF − EF −0.032 [−0.051, −0.013] (9/32); ES − EF +0.000 [−0.017, +0.020]; BS − EF −0.005 [−0.029, +0.019];
+  BS − BF +0.027 [+0.001, +0.055].
+- OmniCrack30k: BF − EF −0.022 [−0.053, +0.008]; ES − EF +0.003 [−0.027, +0.034]; BS − EF −0.027 [−0.058, +0.001];
+  BS − BF −0.005 [−0.040, +0.031].
+
+What the budget policy learned: here the even budget gains more F1 than λ charges (0.17 and 0.24 vs 0.10),
+so labelling more pays. The policy moved that way: share of the cap used rose from 42 % to 82 % (CrackSeg9k) and
+from 52 % to 79 % (OmniCrack30k); "stop" fell from about 20 % of decisions to about 5 %. After 20 updates it has
+not caught up with the even budget: it still stops early in most episodes (often at cycle 7 or 8) and still picks
+0.5× often. Training return was still rising on both.
+
+## Across the three datasets (simulator, descriptive)
+
+- The budget/stop policy learned the direction λ points to: stop early where the whole budget gains about λ
+  (DeepCrack), label more where it gains more (CrackSeg9k, OmniCrack30k).
+- It beat the even budget only on DeepCrack. On CrackSeg9k it was lower; on OmniCrack30k no clear difference
+  (lower point estimate). With 20 updates it is not converged where the answer is "use everything".
+- The learned image choice did not differ from the entropy filter on any dataset (ES − EF +0.000 to +0.003).
+- These are simulator numbers. The pre-registered gate for stage 3 is stage 0 (stop room in the B1 curves) and
+  stage 1 (schedule room); stage 3 GPU runs still need Kamil's approval after that gate.
+
+Questions this raises for Kamil (not decided; any change needs a dated addendum before stage 3):
+1. The evaluation and the stage 3 hook sample from the policy. A greedy policy (most likely action) would avoid the
+   random early stops seen on CrackSeg9k/OmniCrack30k. The pre-registration fixed sampling.
+2. 20 updates was the fixed number; the return was still rising. More updates would be a change to the plan.
+3. The image-choice policy shows no gain in the simulator; stage 3 arms ES/BS may add little.
+
+Chart: `results/revision_C/S2_ham/summary.png` (`scripts/revision/groupc_s2_summary.py`).
