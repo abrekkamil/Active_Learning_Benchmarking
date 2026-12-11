@@ -5,8 +5,8 @@
 #   sbatch -J rvC_train_<ds> --time=<hh:mm:ss> scripts/revision/run_groupc_train_ham.sbatch <dataset> <warmup> <steps>
 #SBATCH -p shared
 #SBATCH -N 1
-#SBATCH -c 64
-#SBATCH --mem=64G
+#SBATCH -c 32
+#SBATCH --mem=32G
 #SBATCH -o /nobackup/vzcl68/alb/Active_Learning_Benchmarking/results/revision_C/slurm/%x_%j.out
 set -eo pipefail
 module load python/3.10.8 2>/dev/null || true
@@ -16,5 +16,5 @@ export PYTHONPATH="$PWD" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 DS=$1; W=$2; S=$3
 echo "node $HOSTNAME | $(date) | job $SLURM_JOB_ID | commit $(cat COMMIT_ON_HAMILTON 2>/dev/null)"
 python -u scripts/revision/groupc_train.py --cache /nobackup/vzcl68/alb/Datasets/groupc_cache64_20261211/${DS}_64.npz \
-  --dataset $DS --out results/revision_C/S2/${DS} --workers 32 --threads 2 --warmup $W --steps $S
+  --dataset $DS --out results/revision_C/S2/${DS} --workers $((SLURM_CPUS_PER_TASK / 2)) --threads 2 --warmup $W --steps $S
 echo "end $(date)"
