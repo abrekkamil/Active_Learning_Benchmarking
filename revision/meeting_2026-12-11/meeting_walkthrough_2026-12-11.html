@@ -1,5 +1,5 @@
 <title>Revision walkthrough, 11 Dec</title>
-<meta name="claude:search" content="A step-by-step walkthrough of a research paper revision, presented at a supervisor meeting. Nine pages you move through with buttons or arrow keys: a route map of the work, decisions needed, problems found and fixed, a dot chart of first-pass results, a timeline of running experiments, and a status table for each reviewer comment. Also called a meeting deck or progress update.">
+<meta name="claude:search" content="A step-by-step walkthrough of a research paper revision, presented at a supervisor meeting. Ten pages you move through with buttons or arrow keys: a route map of the work, decisions needed, problems found and fixed, a dot chart of first-pass results, a timeline of running experiments, and a status table for each reviewer comment. Also called a meeting deck or progress update.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 <section class="slide gut" data-t="Overview"><div class="in">
   <p class="step">Revision of the active-learning paper · meeting with Professor Jelena, 11 Dec</p>
   <h1>The new experiments are running; first readable results land 12–15 Dec</h1>
-  <p class="lede">I fixed four problems in the old setup and ran a one-seed first pass (Group A). It shows no ranking between methods. The experiments the claims will rest on (Group B) started a day early. Today I need six decisions from you.</p>
+  <p class="lede">I fixed four problems in the old setup and ran a one-seed first pass (Group A). It shows no ranking between methods. The experiments the claims will rest on (Group B) started a day early. Today I need seven decisions from you.</p>
   <div class="route"><ol>
     <li class="done"><i class="dot"></i><b>Old setup checked</b><span>4 problems found</span></li>
     <li class="done"><i class="dot"></i><b>Problems fixed</b><span>splits, BatchNorm, equal steps, shared first set</span></li>
@@ -115,7 +115,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Reviewer comments"><div class="in">
-  <p class="step">Page 2 of 9</p>
+  <p class="step">Page 2 of 10</p>
   <h2>Every reviewer comment has its experiment running or its text drafted</h2>
   <div class="scroll"><table class="stack" id="cmt">
     <thead><tr><th>Comment</th><th>What I am doing</th><th>Status</th></tr></thead>
@@ -125,7 +125,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Groups A and B"><div class="in">
-  <p class="step">Page 3 of 9</p>
+  <p class="step">Page 3 of 10</p>
   <h2>Two groups of experiments: a test run, then the real one</h2>
   <div class="grid2">
     <div class="card"><h3>Group A: the test run (done)</h3>
@@ -143,8 +143,8 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Decisions"><div class="in">
-  <p class="step">Page 4 of 9</p>
-  <h2>Six decisions I need today</h2>
+  <p class="step">Page 4 of 10</p>
+  <h2>Seven decisions I need today</h2>
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Decision</th><th>My proposal</th><th>Why</th></tr></thead>
     <tbody>
@@ -153,13 +153,14 @@ td.n{font-weight:800;font-size:18px;width:2em}
       <tr><td class="n" data-l="#">3</td><td data-l="Decision">Target journal</td><td data-l="Proposal">Automation in Construction if the inspection findings land; else Advanced Engineering Informatics</td><td data-l="Why">Both value careful evaluation over new components.</td></tr>
       <tr><td class="n" data-l="#">4</td><td data-l="Decision">R2.3 (no domain modelling)</td><td data-l="Proposal">Decide after I read Guo et al. 2023 and Pantoja-Rosero et al. 2024</td><td data-l="Why">Not read yet (paywall). The thin-crack and cost analysis (B6) answers part of it either way.</td></tr>
       <tr><td class="n" data-l="#">5</td><td data-l="Decision">Reward-set size sweep (R2.4)</td><td data-l="Proposal">Static RL and dynamic RL only</td><td data-l="Why">Entropy and random do not train on the reward set; it is charged to every method's budget anyway.</td></tr>
-      <tr><td class="n" data-l="#">6</td><td data-l="Decision">Dynamic RL's budget</td><td data-l="Proposal">Keep the method as published; report that its budget stays at the even split</td><td data-l="Why">Fixing it (sampling the budget) would be a new method and more compute.</td></tr>
+      <tr><td class="n" data-l="#">6</td><td data-l="Decision">Dynamic RL's budget</td><td data-l="Proposal">Keep the method as published; report that its budget stays at the even split</td><td data-l="Why">Fixing it (sampling the budget) is a new method; I propose testing that separately as Group C (decision 7).</td></tr>
+      <tr><td class="n" data-l="#">7</td><td data-l="Decision">Group C: a dynamic budget that really moves</td><td data-l="Proposal">A learned controller that decides how many images to label each round and when to stop; room check first, then the method</td><td data-l="Why">The likely novel contribution: in our literature search no published method learns both. Needs its own pre-registration and about 10 H200-hours for the room check.</td></tr>
     </tbody>
   </table></div>
 </div></section>
 
 <section class="slide gut" data-t="Problems fixed"><div class="in">
-  <p class="step">Page 5 of 9</p>
+  <p class="step">Page 5 of 10</p>
   <h2>Four problems in the published setup are fixed; the old numbers cannot be reused</h2>
   <div class="grid4">
     <div class="card"><h3>Test set used as validation</h3><div class="big">3 parts</div><p>The RL reward and checkpoint choice used the whole test set (R1.1). Now: training pool, a small reward set charged to the budget, and an untouched test set. The reported model is the last of each cycle.</p></div>
@@ -172,7 +173,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Dynamic RL"><div class="in">
-  <p class="step">Page 6 of 9</p>
+  <p class="step">Page 6 of 10</p>
   <h2>Dynamic RL's budget never moved from the even split</h2>
   <div class="grid2">
     <div>
@@ -189,7 +190,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Group A"><div class="in">
-  <p class="step">Page 7 of 9</p>
+  <p class="step">Page 7 of 10</p>
   <h2>Group A: one seed, no ranking between methods</h2>
   <p class="lede">Final test F1 after 8 cycles, seed 42, before the BatchNorm fix. Pre-registered as descriptive only: it tested the pipeline and is used for no claim.</p>
   <div class="dots" id="dots"></div>
@@ -200,7 +201,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Group B"><div class="in">
-  <p class="step">Page 8 of 9</p>
+  <p class="step">Page 8 of 10</p>
   <h2>Group B: seed 42 done on all three datasets; one check failed, and the cause is fixed</h2>
   <p class="lede">Pre-registered and approved, about 55 H200 GPU-hours on Hamilton8. A method counts as "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read each part only when its three seeds are in.</p>
   <div class="gantt" id="gantt"></div>
@@ -221,12 +222,37 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="note">Early observation, not a result: in the first B1 run, static RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
 </div></section>
 
+<section class="slide gut" data-t="Group C proposal"><div class="in">
+  <p class="step">Page 9 of 10</p>
+  <h2>Proposed Group C: a dynamic budget that really moves</h2>
+  <p class="lede">The published dynamic budget never moved. A version that does could be the paper's new method: a learned controller that decides how many images to label each round and when to stop, paid in labelling cost.</p>
+  <div class="grid2">
+    <div class="card"><h3>Why it could be novel</h3>
+      <p>In my literature search (learned selection, stopping rules, adaptive batch sizes, cost-aware and crack active learning), no published method learns both the per-round budget and the stop point, and none does it for segmentation or cracks. The pieces exist apart:</p>
+      <ul>
+        <li>RL picks which images to label, but always under a fixed budget (e.g. Casanova et al. 2020, segmentation).</li>
+        <li>Learned stop / continue exists only for document screening (RLStop 2024, GRLStop 2025).</li>
+        <li>Adaptive batch sizes exist, but set by a rule (AdaBatAL 2024).</li>
+        <li>Cost-based stopping exists, but as fixed rules ("Hitting the Target" 2024).</li>
+      </ul>
+      <p class="note">Still to check: one workshop paper (ABAS-RAL) reportedly uses RL for batch size on CIFAR and MNIST. "Not found" is not proof; any claim says "to our knowledge".</p></div>
+    <div class="card"><h3>How I would test it</h3>
+      <ol>
+        <li><b>Room check first.</b> Fixed schedules (front-loaded, back-loaded, early stop) vs the even split, 3 datasets × 3 seeds, about 27 runs, about 10 H200-hours. If no schedule beats the even split by more than the noise, a learned one cannot either, and I stop there.</li>
+        <li><b>The method.</b> The budget is sampled from a few options (stop, small, medium, large), so its gradient is valid. A small controller is trained over many cheap simulated runs, not 8 updates in one real run. Reward = crack F1 gained minus a cost per label (traced crack length, from B6).</li>
+        <li><b>Compared with:</b> the even split, a hand-set schedule and a standard stopping rule; scored on quality per unit of labelling cost and where it stops.</li>
+      </ol>
+      <p class="note">Risk: in my other project a similar room check found almost no room (mostly "stop after one or two rounds", which a fixed rule does). Answers R2.1 (novelty) and R1.6 (budget head).</p></div>
+  </div>
+</div></section>
+
 <section class="slide gut" data-t="Next steps"><div class="in">
-  <p class="step">Page 9 of 9</p>
+  <p class="step">Page 10 of 10</p>
   <h2>Results land over the next week; I write the text in parallel</h2>
   <ol class="next lede">
     <li><b>About 12 Dec:</b> B1 and B3 finish (the OmniCrack30k seed-42 rerun about 14 Dec). I read them by the pre-registered rule and run B6 on their final models.</li>
     <li><b>About 14 Dec:</b> B2 and B4 finish. B5 starts after its test run passes.</li>
+    <li><b>If you agree to Group C:</b> I finish the literature check, pre-register the room check, and run it after Group B (from about 15 Dec).</li>
     <li><b>While they run:</b> finish the text sections (all ten minor comments are drafted; 2, 4 and 8 wait for results) and the R2.3 reading.</li>
     <li><b>When all results are in:</b> reword every claim in one pass (R1.7), then format for the chosen journal.</li>
   </ol>
