@@ -32,6 +32,14 @@ class ColdStartStrategies:
             raise ValueError(f"Unknown cold start strategy: {strategy_name}")
         
         print(f"Applying cold start strategy: {strategy_name}")
+        if strategy_name == "simple_diversity" and getattr(self.config, "initial_set_dir", ""):
+            # addendum E: compute once per training pool, share across runs
+            from .shared_first_set import shared_set
+            sel, src = shared_set(self.dataset_train, self.config, strategy_name, n_samples, all_indices,
+                                  strategy_map[strategy_name])
+            print(f"  first set {src['how']}: {src['file']}")
+            self.config._initial_set_source = src
+            return sel
         return strategy_map[strategy_name](all_indices, n_samples)
     
     def random_sampling(self, all_indices, n_samples):

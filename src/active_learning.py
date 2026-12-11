@@ -100,6 +100,8 @@ class ActiveLearningSystem:
         if not skip_cold_start:
             # revision: record the initial labelled set so every arm can be checked to share it
             self.history["initial_labeled"] = [list(s) for s in self.labeled_indices]
+            if getattr(self.config, "_initial_set_source", None):   # addendum E
+                self.history["initial_set_source"] = self.config._initial_set_source
         self.history["reward_set_size"] = len(self.dataset_val)
         
         print(f"Active Learning System initialized with:")

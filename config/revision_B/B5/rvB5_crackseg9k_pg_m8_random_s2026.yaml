@@ -33,3 +33,4 @@ use_rl: false
 query_strategy: random
 bn_recompute: true
 save_test_per_image: true
+initial_set_dir: results/revision_B/initial_sets   # addendum E (11 Dec)

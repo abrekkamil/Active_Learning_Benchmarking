@@ -133,6 +133,7 @@ class ActiveLearningConfig:
     bn_recompute: bool = False       # addendum B: recompute BatchNorm stats on the labelled set after each cycle
     save_test_per_image: bool = False  # Group B: per-image [tp, fp, fn] on test at every curve point
     val_reserve: int = 0             # Group B2: pool starts after max(val_count, val_reserve) of the R shuffle
+    initial_set_dir: str = ""        # addendum E: share the simple_diversity first set per training pool
 
     # =====================
     # Logging / Repro

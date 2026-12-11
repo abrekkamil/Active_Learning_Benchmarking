@@ -198,6 +198,8 @@ class ActiveLearningSystemRL:
         self._last_test_metrics = None
         # revision: record the initial labelled set and the size of R
         self.history["initial_labeled"] = [list(s) for s in self.labeled_indices]
+        if getattr(self.config, "_initial_set_source", None):   # addendum E
+            self.history["initial_set_source"] = self.config._initial_set_source
         self.history["reward_set_size"] = len(self.dataset_val)
         self.history["rl_selector"] = getattr(config, "rl_selector", "policy")
         self.history["budget_schedule"] = getattr(config, "budget_schedule", None)

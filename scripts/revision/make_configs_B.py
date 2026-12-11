@@ -43,6 +43,7 @@ def groupB(c, stage, name, ckpts):
     c["results_dir"] = f"{OUT_RES}/{stage}/{c['dataset']}/"
     c["checkpoint_dir"] = f"{OUT_RES}/{stage}/checkpoints"
     c.update(bn_recompute=True, save_test_per_image=True, save_cycle_ckpts=bool(ckpts))
+    c["initial_set_dir"] = "results/revision_B/initial_sets"   # addendum E (11 Dec): one shared first set per pool
     return c
 
 

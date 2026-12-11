@@ -41,3 +41,4 @@ rl_selector: random_in_candidates
 dynamic_query_size: false
 bn_recompute: true
 save_test_per_image: true
+initial_set_dir: results/revision_B/initial_sets   # addendum E (11 Dec)
