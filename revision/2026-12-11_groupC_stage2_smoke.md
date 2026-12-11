@@ -17,7 +17,7 @@ episodes. Not tuned on any result: this is the only setting tried.
 19712562 (code 02e998d), output `results/revision_C/S2/<dataset>/` on Hamilton8. Fetch add-only. (A first submission
 at 64 cores, 19712555–57, was cancelled before it started: it would have started 1.5 h later.)
 
-## 11 Dec 16:25: first stage 2 jobs cancelled (CPU pinning), fixed, resubmitted
+## 11 Dec 16:21: first stage 2 jobs cancelled (CPU pinning), fixed, resubmitted
 
 - Jobs 19712560–62 ran ~30× too slowly: one policy update took 7,143 s on DeepCrack (20 needed).
 - Cause, proved on the running job (`taskset -cp` on every process): all 16 workers were pinned to core 0.
