@@ -235,12 +235,12 @@ td.n{font-weight:800;font-size:18px;width:2em}
         <li>Adaptive batch sizes exist, but set by a rule (AdaBatAL 2024).</li>
         <li>Cost-based stopping exists, but as fixed rules ("Hitting the Target" 2024).</li>
       </ul>
-      <p class="note">Still to check: one workshop paper (ABAS-RAL) reportedly uses RL for batch size on CIFAR and MNIST. "Not found" is not proof; any claim says "to our knowledge".</p></div>
+      <p class="note">Closest: ABAS-RAL (ICIP 2026 workshop) — a DQN chooses the batch size, but it stops by a fixed rule, has no explicit labelling cost, and does classification only (CIFAR, MNIST). "Not found" is not proof; any claim says "to our knowledge".</p></div>
     <div class="card"><h3>How I would test it</h3>
       <ol>
         <li><b>Room check first.</b> Fixed schedules (front-loaded, back-loaded, early stop) vs the even split, 3 datasets × 3 seeds, about 27 runs, about 10 H200-hours. If no schedule beats the even split by more than the noise, a learned one cannot either, and I stop there.</li>
         <li><b>The method.</b> The budget is sampled from a few options (stop, small, medium, large), so its gradient is valid. A small controller is trained over many cheap simulated runs, not 8 updates in one real run. Reward = crack F1 gained minus a cost per label (traced crack length, from B6).</li>
-        <li><b>Compared with:</b> the even split, a hand-set schedule and a standard stopping rule; scored on quality per unit of labelling cost and where it stops.</li>
+        <li><b>Compared with:</b> the even split, a hand-set schedule, an ABAS-RAL-style learned batch size and a standard stopping rule; scored on quality per unit of labelling cost and where it stops.</li>
       </ol>
       <p class="note">Risk: in my other project a similar room check found almost no room (mostly "stop after one or two rounds", which a fixed rule does). Answers R2.1 (novelty) and R1.6 (budget head).</p></div>
   </div>
