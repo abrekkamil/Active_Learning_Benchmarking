@@ -1,7 +1,8 @@
 """Group C stage 3: the frozen policies inside the real AL loop (rl_selector: groupc).
 
 Config keys: groupc_dir (folder with pi_B.pt, pi_S.pt), groupc_budget ("learned" | "even"),
-groupc_choice ("learned" | "random"). The shortlist is the loop's own (oracle entropy, candidate_ratio), as Group B.
+groupc_choice ("learned" | "random"), groupc_act ("sample" | "greedy"; addendum B: greedy = pi_B argmax,
+pi_S top-k without noise). The shortlist is the loop's own (oracle entropy, candidate_ratio), as Group B.
 The policies' inputs are computed from the current model, as in the simulator (addendum A1, A2).
 Nothing here is trained: the policies are frozen.
 """
@@ -50,7 +51,8 @@ def query(al, candidate_pool):
         b0 = max(1, int(qs * al.total_samples) if qs <= 1 else int(qs))
         al._gc = dict(pb=pb, ps=ps, b0=b0, cap=sim.N_CYCLES * b0, used=0, stopped=False,
                       f1=[float(al.prev_score)])
-        h["groupc"] = dict(dir=c.groupc_dir, budget=c.groupc_budget, choice=c.groupc_choice, b0=b0,
+        h["groupc"] = dict(dir=c.groupc_dir, budget=c.groupc_budget, choice=c.groupc_choice,
+                           act=getattr(c, "groupc_act", "sample"), b0=b0,
                            cap=sim.N_CYCLES * b0, lam=0.1, cycles=[])
     g = al._gc
     if len(g["f1"]) < al.cycle:                     # F1 on R after the last cycle's training
@@ -73,7 +75,10 @@ def query(al, candidate_pool):
     if c.groupc_budget == "learned":
         with torch.no_grad():
             probs = torch.softmax(g["pb"](sB), -1)
-        a = int(torch.multinomial(probs, 1, generator=gen).item())
+        if getattr(c, "groupc_act", "sample") == "greedy":
+            a = int(probs.argmax().item())
+        else:
+            a = int(torch.multinomial(probs, 1, generator=gen).item())
         rec["probs_B"] = [round(float(v), 4) for v in probs]
     else:
         a = sim.ACTIONS.index(1.0)
@@ -91,7 +96,10 @@ def query(al, candidate_pool):
         lab_fts = _stats(al, al.labeled_indices)[1]
         fS = sim.s_features(stats, fts, lab_fts)
         with torch.no_grad():
-            order = sim.gumbel_topk(g["ps"](fS), k, gen)
+            if getattr(c, "groupc_act", "sample") == "greedy":
+                order = torch.topk(g["ps"](fS), k).indices.tolist()
+            else:
+                order = sim.gumbel_topk(g["ps"](fS), k, gen)
     else:
         order = torch.randperm(len(candidate_pool), generator=gen)[:k].tolist()
     g["used"] += k

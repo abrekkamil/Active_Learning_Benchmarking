@@ -131,6 +131,7 @@ class ActiveLearningConfig:
     groupc_dir: str = ""             # Group C stage 3: folder with frozen pi_B.pt, pi_S.pt (rl_selector: groupc)
     groupc_budget: str = "learned"   # "learned" (pi_B: budget and stop) | "even"
     groupc_choice: str = "learned"   # "learned" (pi_S) | "random" (uniform in the shortlist)
+    groupc_act: str = "sample"       # "sample" | "greedy" (Group C addendum B)
     manifest_path: str = ""          # OmniCrack30k: CSV manifest (stem,source,split,image_path,mask_path,...)
     image_cache_dir: str = ""        # OmniCrack30k: optional folder of 256 px copies (<split>/<stem>.png)
     bn_recompute: bool = False       # addendum B: recompute BatchNorm stats on the labelled set after each cycle

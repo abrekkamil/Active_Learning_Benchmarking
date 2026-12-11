@@ -152,8 +152,9 @@ def gumbel_topk(scores, k, gen):
 
 
 # ---------------------------------------------------------------- one episode
-def episode(data, pb, ps, cfg, seed, mode="BS"):
+def episode(data, pb, ps, cfg, seed, mode="BS", act="sample"):
     """Run one simulated AL run. mode: B/E (learned or even budget) + S/F (learned or random choice in shortlist).
+    act: "sample" (as in training) or "greedy" (pi_B argmax, pi_S top-k without noise; addendum B).
     Returns a record with per-cycle states, actions and rewards (no gradients; the learner recomputes log-probs)."""
     gen = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
@@ -188,7 +189,11 @@ def episode(data, pb, ps, cfg, seed, mode="BS"):
                            stats[top, 3].mean().item()], dtype=torch.float32)
         if mode[0] == "B":
             with torch.no_grad():
-                a = int(torch.multinomial(F.softmax(pb(sB), -1), 1, generator=gen).item())
+                pr = F.softmax(pb(sB), -1)
+                if act == "greedy":
+                    a = int(pr.argmax().item())
+                else:
+                    a = int(torch.multinomial(pr, 1, generator=gen).item())
             mult = ACTIONS[a]
         else:
             a, mult = ACTIONS.index(1.0), 1.0
@@ -200,7 +205,10 @@ def episode(data, pb, ps, cfg, seed, mode="BS"):
         if mode[1] == "S":
             fS = s_features(stats[top], fts[top], image_stats(model, X[lab])[1])
             with torch.no_grad():
-                order = gumbel_topk(ps(fS), k, gen)
+                if act == "greedy":
+                    order = torch.topk(ps(fS).detach(), k).indices.tolist()
+                else:
+                    order = gumbel_topk(ps(fS), k, gen)
         else:
             fS = None
             order = torch.randperm(n_short, generator=gen)[:k].tolist()

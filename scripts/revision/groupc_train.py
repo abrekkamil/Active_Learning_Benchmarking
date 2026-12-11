@@ -46,13 +46,15 @@ def _init(path, threads):
 
 
 def _run(args):
-    pb_sd, ps_sd, cfg, seed, mode = args
+    pb_sd, ps_sd, cfg, seed, mode = args[:5]
+    act = args[5] if len(args) > 5 else "sample"      # addendum B
     pb, ps = sim.PolicyB(), sim.PolicyS()
     pb.load_state_dict(pb_sd); ps.load_state_dict(ps_sd)
     t0 = time.time()
-    rec = sim.episode(_DATA, pb, ps, cfg, seed, mode)
+    rec = sim.episode(_DATA, pb, ps, cfg, seed, mode, act=act)
     rec["secs"] = time.time() - t0
     rec["mode"] = mode
+    rec["act"] = act
     rec["ncpu"] = len(os.sched_getaffinity(0))
     return rec
 

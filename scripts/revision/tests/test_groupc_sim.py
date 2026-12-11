@@ -75,3 +75,26 @@ def test_episode_is_reproducible():
     a = sim.episode(d, L.pb, L.ps, CFG, seed=7, mode="BS")
     b = sim.episode(d, L.pb, L.ps, CFG, seed=7, mode="BS")
     assert a["aB"] == b["aB"] and a["ordS"] == b["ordS"] and a["f1R"] == b["f1R"]
+
+
+def test_default_act_is_sample():
+    """Addendum B: the default must reproduce the stage 2 behaviour exactly."""
+    d = fake_data()
+    L = sim.Learner()
+    a = sim.episode(d, L.pb, L.ps, CFG, seed=11, mode="BS")
+    b = sim.episode(d, L.pb, L.ps, CFG, seed=11, mode="BS", act="sample")
+    assert a["aB"] == b["aB"] and a["ordS"] == b["ordS"] and a["f1R"] == b["f1R"]
+
+
+def test_greedy_takes_argmax_and_topk():
+    d = fake_data()
+    torch.manual_seed(3)
+    L = sim.Learner()
+    r = sim.episode(d, L.pb, L.ps, CFG, seed=12, mode="BS", act="greedy")
+    for sB, a, fS, o in zip(r["sB"], r["aB"], r["sS"], r["ordS"]):
+        with torch.no_grad():
+            assert a == int(torch.softmax(L.pb(sB), -1).argmax())
+            if fS is not None:
+                assert o == torch.topk(L.ps(fS), len(o)).indices.tolist()
+    r2 = sim.episode(d, L.pb, L.ps, CFG, seed=12, mode="BS", act="greedy")
+    assert r["aB"] == r2["aB"] and r["f1R"] == r2["f1R"]
