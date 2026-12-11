@@ -16,6 +16,13 @@ import os
 import sys
 import time
 
+# Hamilton8 sets OMP_PROC_BIND/OMP_PLACES: the OpenMP runtime then pins the parent to one core and every forked
+# worker inherits that mask (11 Dec: all 16 workers ran on core 0). Record the job's CPUs before torch loads
+# and give them back to each worker.
+_ALLOWED = sorted(os.sched_getaffinity(0))
+for _v in ("OMP_PROC_BIND", "OMP_PLACES"):
+    os.environ.pop(_v, None)
+
 import numpy as np
 import torch
 import torch.multiprocessing as mp
@@ -32,6 +39,7 @@ _DATA = None
 
 def _init(path, threads):
     global _DATA
+    os.sched_setaffinity(0, _ALLOWED)
     torch.set_num_threads(threads)
     z = np.load(path)
     _DATA = {k: torch.from_numpy(z[k]) for k in ("pool_x", "pool_y", "r_x", "r_y")}
@@ -45,6 +53,7 @@ def _run(args):
     rec = sim.episode(_DATA, pb, ps, cfg, seed, mode)
     rec["secs"] = time.time() - t0
     rec["mode"] = mode
+    rec["ncpu"] = len(os.sched_getaffinity(0))
     return rec
 
 
@@ -59,6 +68,7 @@ def summary(recs):
         stop_cycles=[r["stop_cycle"] for r in recs],
         action_counts=[int(sum(1 for a in acts if a == i)) for i in range(len(sim.ACTIONS))],
         secs=float(np.mean([r["secs"] for r in recs])),
+        ncpu_min=int(min(r["ncpu"] for r in recs)),
     )
 
 
@@ -88,7 +98,9 @@ def main():
     n0, b0, n = FRAC[a.dataset]
     cfg = dict(subpool=a.subpool, init_frac=n0 / n, b0_frac=b0 / n, width=a.width, warmup=a.warmup,
                steps=a.steps, lam=a.lam)
-    json.dump(dict(vars(a), cfg=cfg, actions=sim.ACTIONS), open(os.path.join(a.out, "run.json"), "w"), indent=1)
+    if len(_ALLOWED) < a.workers * a.threads:
+        raise SystemExit(f"only {len(_ALLOWED)} CPUs allowed for {a.workers} workers x {a.threads} threads")
+    json.dump(dict(vars(a), cfg=cfg, actions=sim.ACTIONS, allowed_cpus=len(_ALLOWED)), open(os.path.join(a.out, "run.json"), "w"), indent=1)
     torch.manual_seed(a.seed)
     L = sim.Learner()
     ctx = mp.get_context("fork")

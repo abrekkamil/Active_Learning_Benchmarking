@@ -12,9 +12,12 @@ set -eo pipefail
 module load python/3.10.8 2>/dev/null || true
 source /nobackup/vzcl68/envs/alb/bin/activate
 cd /nobackup/vzcl68/alb/Active_Learning_Benchmarking
+# Hamilton8 sets OMP_PROC_BIND=spread / OMP_PLACES=cores: with forked workers this pinned all of them to core 0
+# (11 Dec, jobs 19712560-62). Unset, and the script restores each worker's CPU mask.
+unset OMP_PROC_BIND OMP_PLACES
 export PYTHONPATH="$PWD" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 DS=$1; W=$2; S=$3
-echo "node $HOSTNAME | $(date) | job $SLURM_JOB_ID | commit $(cat COMMIT_ON_HAMILTON 2>/dev/null)"
+echo "cpus $(nproc) | node $HOSTNAME | $(date) | job $SLURM_JOB_ID | commit $(cat COMMIT_ON_HAMILTON 2>/dev/null)"
 python -u scripts/revision/groupc_train.py --cache /nobackup/vzcl68/alb/Datasets/groupc_cache64_20261211/${DS}_64.npz \
   --dataset $DS --out results/revision_C/S2/${DS} --workers $((SLURM_CPUS_PER_TASK / 2)) --threads 2 --warmup $W --steps $S
 echo "end $(date)"
