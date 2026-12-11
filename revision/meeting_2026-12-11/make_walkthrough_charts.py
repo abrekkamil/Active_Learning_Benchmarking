@@ -1,6 +1,6 @@
 """PNG versions of the four charts in meeting_walkthrough_2026-12-11.html.
 
-Same numbers as the page (Group A read, dyn_rl budget check, Hamilton8 queue at 10 Dec 20:55).
+Same numbers as the page (Group A read, dyn_rl budget check, Hamilton8 queue at 11 Dec 09:20).
 Run: ~/flower-env/bin/python -I make_walkthrough_charts.py  -> charts/*.png
 """
 from pathlib import Path
@@ -119,13 +119,14 @@ save(fig, "3_groupA_dots.png")
 
 # 4. Group B timeline -------------------------------------------------------
 # hours from 10 Dec 18:00; queued bars are Slurm's worst-case windows
-G = [("B1 seed 42", "DeepCrack + CrackSeg9k done,\nOmniCrack30k running", [("done", .8, 2.83), ("run", 2.85, 10.33)]),
-     ("B1 seeds 123, 2026", "6 jobs", [("q", 12.17, 36)]),
-     ("B6", "after B1 + B3", [("q", 36, 38)]),
-     ("B4", "3 jobs", [("q", 36.17, 48)]),
-     ("B2", "9 jobs", [("q", 45.17, 84)]),
-     ("B5 test run", "then 12 jobs", [("q", 82.67, 84)])]
-fig, ax = plt.subplots(figsize=(13, 4.8))
+G = [("B1 seed 42", "all 3 datasets done", [("done", .8, 5.77)]),
+     ("B1 seeds 123, 2026", "6 jobs", [("q", 21.47, 45.5)]),
+     ("B4", "3 jobs", [("q", 45.5, 54.5)]),
+     ("B2", "9 jobs", [("q", 54.5, 92)]),
+     ("B5 test run", "then 12 jobs", [("q", 92, 92.25)]),
+     ("Rerun", "2 OmniCrack30k seed-42 runs", [("q", 92.33, 93.58)]),
+     ("B6", "after B1, B3 and the rerun", [("q", 93.58, 95.58)])]
+fig, ax = plt.subplots(figsize=(13, 5.4))
 for i, (name, sub, bars) in enumerate(G):
     y = len(G) - 1 - i
     ax.add_patch(Rectangle((0, y - 0.33), 102, 0.66, color="#f4f6f9", lw=0))
@@ -135,8 +136,8 @@ for i, (name, sub, bars) in enumerate(G):
                                    edgecolor=AMBER, hatch="////", lw=1.5))
         else:
             ax.add_patch(Rectangle((a, y - 0.25), b - a, 0.5, color=GREEN if kind == "done" else BLUE))
-ax.axvline(2.92, color=RED, lw=2)
-ax.text(11.5, len(G) - 1, "red line: status check, 10 Dec 20:55", color=RED, fontsize=11, va="center")
+ax.axvline(15.33, color=RED, lw=2)
+ax.text(16.5, len(G) - 1, "red line: status check, 11 Dec 09:20", color=RED, fontsize=11, va="center")
 ax.set_yticks([len(G) - 1 - i for i in range(len(G))])
 ax.set_yticklabels([f"{n}\n{s}" for n, s, _ in G], fontsize=11.5)
 ax.set_xticks([0, 6, 30, 54, 78, 102])
@@ -149,7 +150,7 @@ for s in ("left", "right", "top"):
     ax.spines[s].set_visible(False)
 ax.grid(axis="x", color=RULE, lw=0.8)
 ax.set_axisbelow(True)
-ax.set_title("Group B: 2 of 21 jobs done, all checks pass, nothing has failed", loc="left",
+ax.set_title("Group B: seed 42 done on all three datasets;\none check failed, and the cause is fixed", loc="left",
              fontsize=17, fontweight="bold", pad=26)
 ax.text(0, len(G) - 0.1, "green: done   blue: running   hatched amber: queued (Slurm's worst-case window; "
         "the queue has run ahead of it so far)", fontsize=11, color=MUTE)

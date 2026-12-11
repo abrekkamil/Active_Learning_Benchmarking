@@ -105,7 +105,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="lede">I fixed four problems in the old setup and ran a one-seed first pass (Group A). It shows no ranking between methods. The experiments the claims will rest on (Group B) started a day early. Today I need six decisions from you.</p>
   <div class="route"><ol>
     <li class="done"><i class="dot"></i><b>Old setup checked</b><span>4 problems found</span></li>
-    <li class="done"><i class="dot"></i><b>Problems fixed</b><span>splits, BatchNorm, equal steps</span></li>
+    <li class="done"><i class="dot"></i><b>Problems fixed</b><span>splits, BatchNorm, equal steps, shared first set</span></li>
     <li class="done"><i class="dot"></i><b>Group A</b><span>pipeline test, 1 seed, done</span></li>
     <li class="now"><i class="dot"></i><b>Group B</b><span>the claims, 3 seeds, running</span></li>
     <li><i class="dot"></i><b>B6 analysis</b><span>thin cracks, cost, per image</span></li>
@@ -170,10 +170,10 @@ td.n{font-weight:800;font-size:18px;width:2em}
 
 <section class="slide gut" data-t="Group B"><div class="in">
   <p class="step">Page 6 of 8</p>
-  <h2>Group B: 2 of 21 jobs done, all checks pass, nothing has failed</h2>
+  <h2>Group B: seed 42 done on all three datasets; one check failed, and the cause is fixed</h2>
   <p class="lede">Pre-registered and approved, about 55 H200 GPU-hours on Hamilton8. A method counts as "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read each part only when its three seeds are in.</p>
   <div class="gantt" id="gantt"></div>
-  <div class="legend"><span><i class="b-done"></i>done</span><span><i class="b-run"></i>running</span><span><i class="b-q"></i>queued (Slurm's worst-case window)</span><span><i style="background:var(--red);width:3px"></i>status check, 10 Dec 20:55</span></div>
+  <div class="legend"><span><i class="b-done"></i>done</span><span><i class="b-run"></i>running</span><span><i class="b-q"></i>queued (Slurm's worst-case window)</span><span><i style="background:var(--red);width:3px"></i>status check, 11 Dec 09:20</span></div>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Part</th><th>What it tests</th><th>Answers</th><th>Runs</th></tr></thead>
     <tbody>
@@ -185,6 +185,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
       <tr><td data-l="Part"><b>B6</b></td><td data-l="Tests">Per-image F1, thin-crack recall by width, annotation-cost proxy</td><td data-l="Answers">R1.7, R2.3</td><td data-l="Runs">inference</td></tr>
     </tbody>
   </table></div>
+  <p><b>One check failed; the cause is found and fixed.</b> On OmniCrack30k seed 42, dynamic RL and random-from-filtered-pool started from a first labelled set that differed in 5 of 698 images from the other methods' set. The clustering step that picks the first set is not exactly repeatable between runs (38 repeats: 31 gave one set, 7 the other). Fix, written as a dated addendum before any Group B result was read: the first set is made once per dataset and seed, and every method loads it; runs are bit-identical to before. The two runs are not used and are rerunning (forecast 14 Dec). Seeds 123 and 2026 already use the fix.</p>
   <p class="note">Early observation, not a result: in the first B1 run, fixed RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
 </div></section>
 
@@ -202,7 +203,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="step">Page 8 of 8</p>
   <h2>Results land over the next week; I write the text in parallel</h2>
   <ol class="next lede">
-    <li><b>About 12 Dec:</b> B1 and B3 finish. I read them by the pre-registered rule and run B6 on their final models.</li>
+    <li><b>About 12 Dec:</b> B1 and B3 finish (the OmniCrack30k seed-42 rerun about 14 Dec). I read them by the pre-registered rule and run B6 on their final models.</li>
     <li><b>About 14 Dec:</b> B2 and B4 finish. B5 starts after its test run passes.</li>
     <li><b>While they run:</b> finish the text sections (all ten minor comments are drafted; 2, 4 and 8 wait for results) and the R2.3 reading.</li>
     <li><b>When all results are in:</b> reword every claim in one pass (R1.7), then format for the chosen journal.</li>
@@ -238,8 +239,8 @@ h+='<div></div>'+ds.map(()=>'<div class="axis">'+[.3,.4,.5,.6,.7,.8].map(t=>'<sp
 document.getElementById('dots').innerHTML=h;
 
 const T0=0,T1=102,gx=t=>(t/T1*100).toFixed(2)+'%';
-const NOW=2.92;
-const G=[['B1 seed 42','DeepCrack, CrackSeg9k done; OmniCrack30k running',[['b-done',.8,2.83],['b-run',2.85,10.33]]],['B1 seeds 123, 2026','6 jobs',[['b-q',12.17,36]]],['B6','after B1 + B3',[['b-q',36,38]]],['B4','3 jobs',[['b-q',36.17,48]]],['B2','9 jobs',[['b-q',45.17,84]]],['B5 test run','then 12 jobs',[['b-q',82.67,84]]]];
+const NOW=15.33;
+const G=[['B1 seed 42','all 3 datasets done',[['b-done',.8,5.77]]],['B1 seeds 123, 2026','6 jobs',[['b-q',21.47,45.5]]],['B4','3 jobs',[['b-q',45.5,54.5]]],['B2','9 jobs',[['b-q',54.5,92]]],['B5 test run','then 12 jobs',[['b-q',92,92.25]]],['Rerun','2 OmniCrack30k seed-42 runs',[['b-q',92.33,93.58]]],['B6','after B1, B3 and the rerun',[['b-q',93.58,95.58]]]];
 let g='';
 G.forEach(([n,s,bs])=>{g+='<div class="gl">'+n+'<small>'+s+'</small></div><div class="gt">'+bs.map(([c,a,b])=>'<b class="'+c+'" style="left:'+gx(a)+';width:'+gx(b-a)+'"></b>').join('')+'<span class="nowl" style="left:'+gx(NOW)+'"></span></div>';});
 g+='<div class="gaxis">'+[['10 Dec 18:00',0],['11 Dec',6],['12 Dec',30],['13 Dec',54],['14 Dec',78],['15 Dec',102]].map(([l,t])=>'<span style="left:'+gx(t)+(t===0?';transform:none':t===102?';transform:translateX(-100%)':'')+'">'+l+'</span>').join('')+'</div>';
