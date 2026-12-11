@@ -1,5 +1,5 @@
 <title>Revision walkthrough, 11 Dec</title>
-<meta name="claude:search" content="A step-by-step walkthrough of a research paper revision, presented at a supervisor meeting. Eight pages you move through with buttons or arrow keys: a route map of the work, decisions needed, problems found and fixed, a dot chart of first-pass results, a timeline of running experiments, and a status table for each reviewer comment. Also called a meeting deck or progress update.">
+<meta name="claude:search" content="A step-by-step walkthrough of a research paper revision, presented at a supervisor meeting. Nine pages you move through with buttons or arrow keys: a route map of the work, decisions needed, problems found and fixed, a dot chart of first-pass results, a timeline of running experiments, and a status table for each reviewer comment. Also called a meeting deck or progress update.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -114,8 +114,35 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="note">Green: done. Blue: running now. Grey: still to come. The written summary of this meeting is a separate doc and PDF.</p>
 </div></section>
 
+<section class="slide gut" data-t="Reviewer comments"><div class="in">
+  <p class="step">Page 2 of 9</p>
+  <h2>Every reviewer comment has its experiment running or its text drafted</h2>
+  <div class="scroll"><table class="stack" id="cmt">
+    <thead><tr><th>Comment</th><th>What I am doing</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Drafts: <a href="https://claude.ai/artifact/HtSQrgeMtDrdgqmWBNMBLR">responses to minor comments</a> · <a href="https://claude.ai/artifact/AMdhD33PrBFXEtCSEmVR7p">RL pseudocode</a> · <a href="https://claude.ai/artifact/GH1XWcVJHsAziWd844N95Z">contributions table</a> · <a href="https://claude.ai/artifact/LtE5RQuUw5L2VRex8zYbcB">related work</a>. Some minor comments need the manuscript text (marked "check" in the drafts).</p>
+</div></section>
+
+<section class="slide gut" data-t="Groups A and B"><div class="in">
+  <p class="step">Page 3 of 9</p>
+  <h2>Two groups of experiments: a test run, then the real one</h2>
+  <div class="grid2">
+    <div class="card"><h3>Group A: the test run (done)</h3>
+      <p><b>What:</b> every method once (seed 42) on all three datasets, with the corrected splits and equal training steps.</p>
+      <p><b>Why:</b> to check that the new pipeline runs end to end and to see how large the run-to-run noise is.</p>
+      <p><b>Limits:</b> one seed, and it ran before I found the BatchNorm problem. It was pre-registered as descriptive only, so it supports no claim.</p>
+      <p><b>What it taught me:</b> the noise is large (0.62–0.76 for one method on DeepCrack), one-cycle collapses come from BatchNorm, and dynamic RL's budget never moves. All three fixes went into Group B.</p></div>
+    <div class="card"><h3>Group B: the experiments the claims rest on (running)</h3>
+      <p><b>What:</b> six parts, each answering named reviewer comments (B1 methods, B2 reward-set size, B3 core-set, B4 frozen encoder, B5 redundancy, B6 per-image, thin cracks and cost).</p>
+      <p><b>How:</b> three seeds, the BatchNorm fix, the same steps and the same first labelled set for every method.</p>
+      <p><b>Reading rule, fixed in advance:</b> a method is "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read a part only when all its seeds are in.</p>
+      <p><b>Where:</b> Hamilton8 H200s, about 55 GPU-hours; first results 12 Dec.</p></div>
+  </div>
+</div></section>
+
 <section class="slide gut" data-t="Decisions"><div class="in">
-  <p class="step">Page 2 of 8</p>
+  <p class="step">Page 4 of 9</p>
   <h2>Six decisions I need today</h2>
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>Decision</th><th>My proposal</th><th>Why</th></tr></thead>
@@ -131,7 +158,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Problems fixed"><div class="in">
-  <p class="step">Page 3 of 8</p>
+  <p class="step">Page 5 of 9</p>
   <h2>Four problems in the published setup are fixed; the old numbers cannot be reused</h2>
   <div class="grid4">
     <div class="card"><h3>Test set used as validation</h3><div class="big">test → 3 parts</div><p>The RL reward and checkpoint choice used the whole test set (R1.1). Now: training pool, a small reward set charged to the budget, and an untouched test set. The reported model is the last of each cycle.</p></div>
@@ -143,7 +170,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Dynamic RL"><div class="in">
-  <p class="step">Page 4 of 8</p>
+  <p class="step">Page 6 of 9</p>
   <h2>Dynamic RL's budget never moved from the even split</h2>
   <div class="grid2">
     <div>
@@ -160,16 +187,17 @@ td.n{font-weight:800;font-size:18px;width:2em}
 </div></section>
 
 <section class="slide gut" data-t="Group A"><div class="in">
-  <p class="step">Page 5 of 8</p>
+  <p class="step">Page 7 of 9</p>
   <h2>Group A: one seed, no ranking between methods</h2>
   <p class="lede">Final test F1 after 8 cycles, seed 42, before the BatchNorm fix. Pre-registered as descriptive only: it tested the pipeline and is used for no claim.</p>
   <div class="dots" id="dots"></div>
   <div class="legend"><span><i style="background:var(--blue);border-radius:50%;width:12px"></i>RL methods</span><span><i style="background:var(--grey);border-radius:50%;width:12px"></i>other methods</span><span><i style="border:2.5px solid var(--ink);border-radius:50%;width:12px"></i>all labels</span><span><i style="background:color-mix(in srgb,var(--amber) 35%,transparent)"></i>range of 3 repeats of one method (DeepCrack)</span></div>
   <p>Three repeats of one method on identical images gave 0.62 to 0.76 on DeepCrack, so every gap is within noise. "All labels" used the paper's full schedule, about 4.3× more steps, and still scored below most methods. I have not explained this yet; Group B, with the fix, will show whether it holds.</p>
+  <p><b>Why is dynamic RL lowest on OmniCrack30k (0.36)?</b> Not because it is worse. It picked about as many images as fixed RL every cycle (283 vs 279), so in practice it ran as fixed RL. Its curve was 0.41 one cycle before the end; every method on OmniCrack30k jumps by 0.1–0.2 between cycles (fixed RL: 0.43, 0.24, 0.46). All models miss most cracks there (recall 0.24–0.35), and even all 13,963 labels reached only 0.41. A larger pool does not give RL more to learn from: the policy gets 8 updates per run, rewarded on the same 100-image reward set, whatever the pool size. Group B's three seeds will show whether any gap is real.</p>
 </div></section>
 
 <section class="slide gut" data-t="Group B"><div class="in">
-  <p class="step">Page 6 of 8</p>
+  <p class="step">Page 8 of 9</p>
   <h2>Group B: seed 42 done on all three datasets; one check failed, and the cause is fixed</h2>
   <p class="lede">Pre-registered and approved, about 55 H200 GPU-hours on Hamilton8. A method counts as "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read each part only when its three seeds are in.</p>
   <div class="gantt" id="gantt"></div>
@@ -189,18 +217,8 @@ td.n{font-weight:800;font-size:18px;width:2em}
   <p class="note">Early observation, not a result: in the first B1 run, fixed RL still dips twice for one cycle (to 0.52 and 0.46) even with the fix. I will check the other seeds.</p>
 </div></section>
 
-<section class="slide gut" data-t="Reviewer comments"><div class="in">
-  <p class="step">Page 7 of 8</p>
-  <h2>Every reviewer comment has its experiment running or its text drafted</h2>
-  <div class="scroll"><table class="stack" id="cmt">
-    <thead><tr><th>Comment</th><th>What I am doing</th><th>Status</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
-  <p class="note">Drafts: <a href="https://claude.ai/artifact/HtSQrgeMtDrdgqmWBNMBLR">responses to minor comments</a> · <a href="https://claude.ai/artifact/AMdhD33PrBFXEtCSEmVR7p">RL pseudocode</a> · <a href="https://claude.ai/artifact/GH1XWcVJHsAziWd844N95Z">contributions table</a> · <a href="https://claude.ai/artifact/LtE5RQuUw5L2VRex8zYbcB">related work</a>. Some minor comments need the manuscript text (marked "check" in the drafts).</p>
-</div></section>
-
 <section class="slide gut" data-t="Next steps"><div class="in">
-  <p class="step">Page 8 of 8</p>
+  <p class="step">Page 9 of 9</p>
   <h2>Results land over the next week; I write the text in parallel</h2>
   <ol class="next lede">
     <li><b>About 12 Dec:</b> B1 and B3 finish (the OmniCrack30k seed-42 rerun about 14 Dec). I read them by the pre-registered rule and run B6 on their final models.</li>
