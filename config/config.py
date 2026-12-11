@@ -125,9 +125,12 @@ class ActiveLearningConfig:
                                      # | "last" (the model at the end of each cycle; R picks nothing)
     eval_test_each_cycle: bool = False  # score test once per cycle for the curves (reporting only)
     save_cycle_ckpts: bool = False   # keep a checkpoint per cycle (for later inference-only analyses)
-    rl_selector: str = "policy"      # "policy" | "random_in_candidates" (RL entropy filter, then uniform pick)
+    rl_selector: str = "policy"      # "policy" | "random_in_candidates" (RL entropy filter, then uniform pick) | "groupc"
     budget_schedule: Optional[List[int]] = None  # per-cycle budgets replacing the policy's budget
     schedule_source: str = ""        # where budget_schedule came from (record only)
+    groupc_dir: str = ""             # Group C stage 3: folder with frozen pi_B.pt, pi_S.pt (rl_selector: groupc)
+    groupc_budget: str = "learned"   # "learned" (pi_B: budget and stop) | "even"
+    groupc_choice: str = "learned"   # "learned" (pi_S) | "random" (uniform in the shortlist)
     manifest_path: str = ""          # OmniCrack30k: CSV manifest (stem,source,split,image_path,mask_path,...)
     image_cache_dir: str = ""        # OmniCrack30k: optional folder of 256 px copies (<split>/<stem>.png)
     bn_recompute: bool = False       # addendum B: recompute BatchNorm stats on the labelled set after each cycle

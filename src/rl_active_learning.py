@@ -435,6 +435,11 @@ class ActiveLearningSystemRL:
             self.unlabeled_indices[i] for i in candidate_idx.tolist()
         ]
 
+        if getattr(self.config, "rl_selector", "policy") == "groupc":
+            # revision Group C stage 3: frozen budget/stop and image-choice policies (src/groupc/hook.py)
+            from .groupc import hook as groupc_hook
+            return groupc_hook.query(self, candidate_pool)
+
         # ==========================================================
         # Policy Forward
         # ==========================================================
