@@ -139,6 +139,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
       <p><b>Reading rule, fixed in advance:</b> a method is "higher" only if all three seeds agree and the 95 % bootstrap interval over test images excludes zero. I read a part only when all its seeds are in.</p>
       <p><b>Where:</b> Hamilton8 H200s, about 55 GPU-hours; first results 12 Dec.</p></div>
   </div>
+  <div class="card" style="margin-top:18px"><h3>What "random from the filtered pool" is</h3><p>Both RL methods pick in two steps. <b>1. Filter:</b> a fixed, frozen model scores every unlabelled image by how unsure it is (entropy), and only the 40 % it is least sure about stay as candidates. <b>2. Choose:</b> the learned RL policy picks the cycle's images from those candidates. "Random from the filtered pool" keeps step 1 and picks at random in step 2. So random vs filtered random shows what the filter adds, and filtered random vs RL shows what the learned policy adds on top. If RL does not beat it, the gain comes from the filter, not from RL (R1.3). Like a shortlist: does RL choose from it better than drawing names from a hat?</p></div>
 </div></section>
 
 <section class="slide gut" data-t="Decisions"><div class="in">
@@ -166,6 +167,7 @@ td.n{font-weight:800;font-size:18px;width:2em}
     <div class="card"><h3>One-cycle training collapses</h3><div class="big">0.06 <span class="to">→ 0.68</span></div><p>Lowest cycle F1, before and after recomputing BatchNorm statistics on the labelled images each cycle. Spread of final F1 over three repeats: 0.14 → 0.04. Every new run uses the fix.</p></div>
     <div class="card"><h3>Unequal training</h3><div class="big">4.4×</div><p>Dynamic RL got up to 4.4× the gradient updates of static RL in the old runs. Now every method gets the same optimiser steps per cycle and the same starting set.</p></div>
   </div>
+  <div class="card" style="margin-top:18px"><h3>How the CrackSeg9k photo split works</h3><p>CrackSeg9k images are crops of larger photos. The official split put crops of the same photo on both sides, so the model had in effect seen most of the test set. Now every crop of a photo stays on one side. Crops form one group if they share a photo id in the file name, have identical pixels, or look almost the same (a small image-fingerprint distance, which catches shifted crops). Whole groups go to test until each source has about its official test size, then whole groups go to the reward set (at least 100 images); the rest is the training pool. No group spans two parts, and no image is dropped. Like never letting a student practise on a photo whose other half is in the exam.</p></div>
   <p class="note">Running on two clusters (NCC and Hamilton8) adds no more variation than a plain repeat on one. All methods of one dataset and seed run on the same cluster.</p>
 </div></section>
 
