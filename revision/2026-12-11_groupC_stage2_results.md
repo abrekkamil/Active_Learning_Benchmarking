@@ -69,7 +69,8 @@ not caught up with the even budget: it still stops early in most episodes (often
 
 Questions this raises for Kamil (not decided; any change needs a dated addendum before stage 3):
 1. The evaluation and the stage 3 hook sample from the policy. A greedy policy (most likely action) would avoid the
-   random early stops seen on CrackSeg9k/OmniCrack30k. The pre-registration fixed sampling.
+   random early stops seen on CrackSeg9k/OmniCrack30k. The pre-registration says the action is sampled in training
+   and does not say how the frozen policy acts in stage 3; the hook (`src/groupc/hook.py`) samples, as in training.
 2. 20 updates was the fixed number; the return was still rising. More updates would be a change to the plan.
 3. The image-choice policy shows no gain in the simulator; stage 3 arms ES/BS may add little.
 
