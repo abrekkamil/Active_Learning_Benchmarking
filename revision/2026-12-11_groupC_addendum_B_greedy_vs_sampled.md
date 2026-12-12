@@ -59,3 +59,14 @@ action is sampled in training. It does not say how the frozen policy acts in sta
 - Nothing in part 1 changes which arms run in stage 3. Part 1 is read and reported whatever it shows.
 - If greedy and sampled disagree across datasets, the paper reports both by dataset. It does not pick one after seeing
   the results.
+
+## B5. Decision, Sat 12 Dec 07:37 (Kamil)
+
+Seen when this was decided: part 1 results (`revision/2026-12-12_groupC_addendumB_part1_results.md`): the greedy
+budget policy collapses to one action (0.5× on DeepCrack and OmniCrack30k, 1× = even on CrackSeg9k). No stage 0,
+stage 1 or stage 3 result had been read.
+
+Kamil chose option (a): **Bg+F runs as written in B3, all 9 runs** (3 datasets × seeds 42, 123, 2026), contrasts C5
+and C6 as in B3. On CrackSeg9k, Bg+F is expected to act as the even budget; it is run anyway and reported as such.
+The optional Bg+Sg arm is not run (part 1: greedy image choice was lower or no different). Stage 3 GPU time,
+including these 9 runs, still needs Kamil's approval after the gate (pre-registration section 4).
