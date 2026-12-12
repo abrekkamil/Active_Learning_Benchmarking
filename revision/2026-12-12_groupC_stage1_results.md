@@ -1,6 +1,6 @@
 # Group C stage 1: schedule room (results)
 
-Pre-registration `revision/2026-12-11_preregistration_groupC.md` (af157fd), sections 2–3. Read Sat 12 Dec 07:50.
+Pre-registration `revision/2026-12-11_preregistration_groupC.md` (af157fd), sections 2–3. Read Sat 12 Dec 07:37.
 Jobs (NCC GPU, all COMPLETED 11 Dec 11:00 – 12 Dec 00:05): DeepCrack 1222593/96/99 (Turing, ~17 min each),
 CrackSeg9k 1222594/97/1222600 (Turing, 2.6–3.6 h), OmniCrack30k 1222595/98/1222601 (A100, ~2.2 h).
 27 runs: rand_filt with the even, front-loaded and back-loaded schedules, same total labels, seeds 42/123/2026.
