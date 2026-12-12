@@ -1,9 +1,9 @@
 # Group B (B1 + B3) and Group C stage 0: results
 
-Written Sat 12 Dec 2026, ~18:30, after all B1/B3 jobs on Hamilton8 finished (last 12 Dec 03:50).
+Written Sat 12 Dec 2026, 18:15, after all B1/B3 jobs on Hamilton8 finished (last 12 Dec 03:50).
 Reading rule: Group B pre-registration (`2026-12-10_preregistration_groupB.md`, section 8) and Group C pre-registration
-(`2026-12-11_preregistration_groupC.md`, stage 0). Reader `scripts/revision/groupB_read.py` (written now, before
-looking at any B1 number) → `results/revision_B_read/`; stage 0 `groupc_read.py stage0` → `results/revision_C/S0_read/stage0.json`.
+(`2026-12-11_preregistration_groupC.md`, stage 0). Reader `scripts/revision/groupB_read.py` (written today after the validity check,
+which prints each run's final F1, and before any contrast was computed; it follows section 8 as written) → `results/revision_B_read/`; stage 0 `groupc_read.py stage0` → `results/revision_C/S0_read/stage0.json`.
 
 ## Validity
 
