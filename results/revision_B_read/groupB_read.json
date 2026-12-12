@@ -1,0 +1,1083 @@
+{
+ "contrasts": {
+  "deepcrack|P1": {
+   "A": "fixed_rl",
+   "B": "rand_filt",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0385,
+    -0.0607,
+    0.0043
+   ],
+   "mean": -0.006,
+   "ci": [
+    -0.0265,
+    0.0119
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P2": {
+   "A": "rand_filt",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0362,
+    0.0168,
+    -0.0427
+   ],
+   "mean": 0.0035,
+   "ci": [
+    -0.0034,
+    0.0106
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P3": {
+   "A": "dyn_rl",
+   "B": "fixed_rl",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0154,
+    0.0405,
+    0.0114
+   ],
+   "mean": 0.0122,
+   "ci": [
+    -0.0068,
+    0.0347
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P5": {
+   "A": "sched",
+   "B": "rand_filt",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0132,
+    -0.0289,
+    0.0257
+   ],
+   "mean": 0.0033,
+   "ci": [
+    -0.0038,
+    0.0105
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P4a": {
+   "A": "fixed_rl",
+   "B": "entropy",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0657,
+    -0.0559,
+    -0.0235
+   ],
+   "mean": -0.0046,
+   "ci": [
+    -0.0266,
+    0.0146
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P4b": {
+   "A": "fixed_rl",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0747,
+    -0.0438,
+    -0.0384
+   ],
+   "mean": -0.0025,
+   "ci": [
+    -0.0255,
+    0.017
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P4c": {
+   "A": "dyn_rl",
+   "B": "entropy",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0503,
+    -0.0153,
+    -0.0121
+   ],
+   "mean": 0.0076,
+   "ci": [
+    -0.0004,
+    0.0165
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|P4d": {
+   "A": "dyn_rl",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0593,
+    -0.0033,
+    -0.0269
+   ],
+   "mean": 0.0097,
+   "ci": [
+    0.0054,
+    0.0143
+   ],
+   "word": "no clear difference"
+  },
+  "deepcrack|B3a": {
+   "A": "coreset",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0845,
+    -0.0206,
+    -0.0404
+   ],
+   "mean": -0.0485,
+   "ci": [
+    -0.0579,
+    -0.0398
+   ],
+   "word": "lower"
+  },
+  "deepcrack|B3b": {
+   "A": "fixed_rl",
+   "B": "coreset",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.1592,
+    -0.0232,
+    0.002
+   ],
+   "mean": 0.046,
+   "ci": [
+    0.0199,
+    0.0716
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P1": {
+   "A": "fixed_rl",
+   "B": "rand_filt",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0097,
+    0.0209,
+    0.0106
+   ],
+   "mean": 0.0137,
+   "ci": [
+    0.0084,
+    0.0191
+   ],
+   "word": "higher"
+  },
+  "crackseg9k_pg|P2": {
+   "A": "rand_filt",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0169,
+    0.0514,
+    -0.0498
+   ],
+   "mean": -0.0051,
+   "ci": [
+    -0.0151,
+    0.005
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P3": {
+   "A": "dyn_rl",
+   "B": "fixed_rl",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0002,
+    0.0064,
+    0.0066
+   ],
+   "mean": 0.0044,
+   "ci": [
+    -0.0103,
+    0.0178
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P5": {
+   "A": "sched",
+   "B": "rand_filt",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0671,
+    0.0155,
+    0.1068
+   ],
+   "mean": 0.0631,
+   "ci": [
+    0.0571,
+    0.0697
+   ],
+   "word": "higher"
+  },
+  "crackseg9k_pg|P4a": {
+   "A": "fixed_rl",
+   "B": "entropy",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0563,
+    0.0304,
+    -0.0394
+   ],
+   "mean": -0.0218,
+   "ci": [
+    -0.0302,
+    -0.0132
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P4b": {
+   "A": "fixed_rl",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0072,
+    0.0723,
+    -0.0392
+   ],
+   "mean": 0.0086,
+   "ci": [
+    0.0015,
+    0.0162
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P4c": {
+   "A": "dyn_rl",
+   "B": "entropy",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0561,
+    0.0368,
+    -0.0328
+   ],
+   "mean": -0.0174,
+   "ci": [
+    -0.0314,
+    -0.0038
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|P4d": {
+   "A": "dyn_rl",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.007,
+    0.0787,
+    -0.0325
+   ],
+   "mean": 0.013,
+   "ci": [
+    0.0012,
+    0.0239
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|B3a": {
+   "A": "coreset",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0257,
+    -0.092,
+    -0.0416
+   ],
+   "mean": -0.036,
+   "ci": [
+    -0.0471,
+    -0.0264
+   ],
+   "word": "no clear difference"
+  },
+  "crackseg9k_pg|B3b": {
+   "A": "fixed_rl",
+   "B": "coreset",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0329,
+    0.1644,
+    0.0024
+   ],
+   "mean": 0.0446,
+   "ci": [
+    0.032,
+    0.0587
+   ],
+   "word": "no clear difference"
+  },
+  "omnicrack30k|P1": {
+   "A": "fixed_rl",
+   "B": "rand_filt",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0939,
+    0.0854
+   ],
+   "mean": -0.0043,
+   "ci": [
+    -0.0121,
+    0.0038
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|P2": {
+   "A": "rand_filt",
+   "B": "random",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.1133,
+    0.0331
+   ],
+   "mean": 0.0732,
+   "ci": [
+    0.0627,
+    0.0842
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|P3": {
+   "A": "dyn_rl",
+   "B": "fixed_rl",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0448,
+    -0.0134
+   ],
+   "mean": -0.0291,
+   "ci": [
+    -0.0388,
+    -0.0201
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|P5": {
+   "A": "sched",
+   "B": "rand_filt",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.1381,
+    0.0867
+   ],
+   "mean": -0.0257,
+   "ci": [
+    -0.0345,
+    -0.0168
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|P4a": {
+   "A": "fixed_rl",
+   "B": "entropy",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.1101,
+    -0.0335,
+    0.1063
+   ],
+   "mean": -0.0125,
+   "ci": [
+    -0.0267,
+    0.0021
+   ],
+   "word": "no clear difference"
+  },
+  "omnicrack30k|P4b": {
+   "A": "fixed_rl",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.0321,
+    0.0194,
+    0.1185
+   ],
+   "mean": 0.0567,
+   "ci": [
+    0.0478,
+    0.0654
+   ],
+   "word": "higher"
+  },
+  "omnicrack30k|P4c": {
+   "A": "dyn_rl",
+   "B": "entropy",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0784,
+    0.0929
+   ],
+   "mean": 0.0073,
+   "ci": [
+    -0.0077,
+    0.0241
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|P4d": {
+   "A": "dyn_rl",
+   "B": "random",
+   "seeds": [
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0254,
+    0.1052
+   ],
+   "mean": 0.0399,
+   "ci": [
+    0.0291,
+    0.0515
+   ],
+   "word": "pending (2 of 3 seeds)"
+  },
+  "omnicrack30k|B3a": {
+   "A": "coreset",
+   "B": "random",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    0.034,
+    0.0602,
+    0.0576
+   ],
+   "mean": 0.0506,
+   "ci": [
+    0.0335,
+    0.0691
+   ],
+   "word": "higher"
+  },
+  "omnicrack30k|B3b": {
+   "A": "fixed_rl",
+   "B": "coreset",
+   "seeds": [
+    42,
+    123,
+    2026
+   ],
+   "per_seed": [
+    -0.0019,
+    -0.0408,
+    0.0609
+   ],
+   "mean": 0.0061,
+   "ci": [
+    -0.0075,
+    0.0182
+   ],
+   "word": "no clear difference"
+  }
+ },
+ "descriptive": {
+  "deepcrack|dyn_rl": {
+   "seeds": 3,
+   "final": [
+    0.7886,
+    0.7685,
+    0.7444
+   ],
+   "final_mean": 0.7672,
+   "mean_c1_8": 0.7273,
+   "budgets": [
+    [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   ]
+  },
+  "deepcrack|sched": {
+   "seeds": 3,
+   "final": [
+    0.7787,
+    0.7597,
+    0.7544
+   ],
+   "final_mean": 0.7643,
+   "mean_c1_8": 0.721,
+   "budgets": [
+    [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   ]
+  },
+  "deepcrack|fixed_rl": {
+   "seeds": 3,
+   "final": [
+    0.804,
+    0.728,
+    0.733
+   ],
+   "final_mean": 0.755,
+   "mean_c1_8": 0.6996
+  },
+  "deepcrack|entropy": {
+   "seeds": 3,
+   "final": [
+    0.7383,
+    0.7838,
+    0.7565
+   ],
+   "final_mean": 0.7595,
+   "mean_c1_8": 0.7227
+  },
+  "deepcrack|random": {
+   "seeds": 3,
+   "final": [
+    0.7293,
+    0.7718,
+    0.7714
+   ],
+   "final_mean": 0.7575,
+   "mean_c1_8": 0.7217
+  },
+  "deepcrack|rand_filt": {
+   "seeds": 3,
+   "final": [
+    0.7655,
+    0.7887,
+    0.7287
+   ],
+   "final_mean": 0.761,
+   "mean_c1_8": 0.7298
+  },
+  "deepcrack|coreset": {
+   "seeds": 3,
+   "final": [
+    0.6448,
+    0.7512,
+    0.731
+   ],
+   "final_mean": 0.709,
+   "mean_c1_8": 0.7195
+  },
+  "deepcrack|full": {
+   "seeds": 3,
+   "final": [
+    0.7689,
+    0.8021,
+    0.7986
+   ],
+   "final_mean": 0.7899
+  },
+  "crackseg9k_pg|dyn_rl": {
+   "seeds": 3,
+   "final": [
+    0.5583,
+    0.5748,
+    0.5591
+   ],
+   "final_mean": 0.564,
+   "mean_c1_8": 0.5123,
+   "budgets": [
+    [
+     146,
+     146,
+     146,
+     147,
+     147,
+     147,
+     147,
+     126
+    ],
+    [
+     144,
+     144,
+     145,
+     145,
+     145,
+     145,
+     145,
+     139
+    ],
+    [
+     140,
+     140,
+     141,
+     141,
+     141,
+     142,
+     142,
+     142
+    ]
+   ]
+  },
+  "crackseg9k_pg|sched": {
+   "seeds": 3,
+   "final": [
+    0.6155,
+    0.5629,
+    0.6486
+   ],
+   "final_mean": 0.609,
+   "mean_c1_8": 0.5111,
+   "budgets": [
+    [
+     146,
+     146,
+     146,
+     147,
+     147,
+     147,
+     147,
+     126
+    ],
+    [
+     144,
+     144,
+     145,
+     145,
+     145,
+     145,
+     145,
+     139
+    ],
+    [
+     140,
+     140,
+     141,
+     141,
+     141,
+     142,
+     142,
+     142
+    ]
+   ]
+  },
+  "crackseg9k_pg|fixed_rl": {
+   "seeds": 3,
+   "final": [
+    0.5581,
+    0.5684,
+    0.5524
+   ],
+   "final_mean": 0.5596,
+   "mean_c1_8": 0.5041
+  },
+  "crackseg9k_pg|entropy": {
+   "seeds": 3,
+   "final": [
+    0.6144,
+    0.538,
+    0.5919
+   ],
+   "final_mean": 0.5814,
+   "mean_c1_8": 0.4901
+  },
+  "crackseg9k_pg|random": {
+   "seeds": 3,
+   "final": [
+    0.5653,
+    0.4961,
+    0.5916
+   ],
+   "final_mean": 0.551,
+   "mean_c1_8": 0.4855
+  },
+  "crackseg9k_pg|rand_filt": {
+   "seeds": 3,
+   "final": [
+    0.5484,
+    0.5475,
+    0.5418
+   ],
+   "final_mean": 0.5459,
+   "mean_c1_8": 0.4987
+  },
+  "crackseg9k_pg|coreset": {
+   "seeds": 3,
+   "final": [
+    0.591,
+    0.404,
+    0.55
+   ],
+   "final_mean": 0.515,
+   "mean_c1_8": 0.4869
+  },
+  "crackseg9k_pg|full": {
+   "seeds": 3,
+   "final": [
+    0.4337,
+    0.5837,
+    0.5857
+   ],
+   "final_mean": 0.5344
+  },
+  "omnicrack30k|dyn_rl": {
+   "seeds": 2,
+   "final": [
+    0.3813,
+    0.5191
+   ],
+   "final_mean": 0.4502,
+   "mean_c1_8": 0.4256,
+   "budgets": [
+    [
+     280,
+     280,
+     281,
+     281,
+     281,
+     281,
+     282,
+     266
+    ],
+    [
+     272,
+     272,
+     273,
+     273,
+     273,
+     273,
+     273,
+     273
+    ]
+   ]
+  },
+  "omnicrack30k|sched": {
+   "seeds": 3,
+   "final": [
+    0.3885,
+    0.382,
+    0.5338
+   ],
+   "final_mean": 0.4348,
+   "mean_c1_8": 0.373,
+   "budgets": [
+    [
+     283,
+     283,
+     283,
+     283,
+     283,
+     283,
+     283,
+     251
+    ],
+    [
+     280,
+     280,
+     281,
+     281,
+     281,
+     281,
+     282,
+     266
+    ],
+    [
+     272,
+     272,
+     273,
+     273,
+     273,
+     273,
+     273,
+     273
+    ]
+   ]
+  },
+  "omnicrack30k|fixed_rl": {
+   "seeds": 3,
+   "final": [
+    0.3837,
+    0.4262,
+    0.5325
+   ],
+   "final_mean": 0.4475,
+   "mean_c1_8": 0.3621
+  },
+  "omnicrack30k|entropy": {
+   "seeds": 3,
+   "final": [
+    0.4938,
+    0.4597,
+    0.4262
+   ],
+   "final_mean": 0.4599,
+   "mean_c1_8": 0.3862
+  },
+  "omnicrack30k|random": {
+   "seeds": 3,
+   "final": [
+    0.3516,
+    0.4068,
+    0.414
+   ],
+   "final_mean": 0.3908,
+   "mean_c1_8": 0.3119
+  },
+  "omnicrack30k|rand_filt": {
+   "seeds": 2,
+   "final": [
+    0.5201,
+    0.4471
+   ],
+   "final_mean": 0.4836,
+   "mean_c1_8": 0.3854
+  },
+  "omnicrack30k|coreset": {
+   "seeds": 3,
+   "final": [
+    0.3856,
+    0.467,
+    0.4716
+   ],
+   "final_mean": 0.4414,
+   "mean_c1_8": 0.3353
+  },
+  "omnicrack30k|full": {
+   "seeds": 3,
+   "final": [
+    0.453,
+    0.4765,
+    0.4284
+   ],
+   "final_mean": 0.4527
+  }
+ },
+ "files": {
+  "crackseg9k_pg|entropy|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_entropy_s42_crackseg9k_simple_diversity_uncertainty_1954.json",
+  "crackseg9k_pg|dyn_rl|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_dyn_rl_s42_crackseg9k_simple_diversity_rl_policy_1901.json",
+  "crackseg9k_pg|fixed_rl|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_fixed_rl_s42_crackseg9k_simple_diversity_rl_policy_1928.json",
+  "crackseg9k_pg|full|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_full_s42_crackseg9k_random_random_2028.json",
+  "crackseg9k_pg|rand_filt|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_rand_filt_s42_crackseg9k_simple_diversity_rl_policy_1941.json",
+  "crackseg9k_pg|sched|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_sched_s42_crackseg9k_simple_diversity_rl_policy_1915.json",
+  "crackseg9k_pg|random|42": "results/revision_B_ham/B1/crackseg9k_pg/12_10/rvB_crackseg9k_pg_random_s42_crackseg9k_simple_diversity_random_2009.json",
+  "crackseg9k_pg|dyn_rl|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_dyn_rl_s123_crackseg9k_simple_diversity_rl_policy_2046.json",
+  "crackseg9k_pg|fixed_rl|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_fixed_rl_s2026_crackseg9k_simple_diversity_rl_policy_2325.json",
+  "crackseg9k_pg|rand_filt|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_rand_filt_s123_crackseg9k_simple_diversity_rl_policy_2127.json",
+  "crackseg9k_pg|fixed_rl|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_fixed_rl_s123_crackseg9k_simple_diversity_rl_policy_2115.json",
+  "crackseg9k_pg|full|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_full_s123_crackseg9k_random_random_2211.json",
+  "crackseg9k_pg|rand_filt|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_rand_filt_s2026_crackseg9k_simple_diversity_rl_policy_2339.json",
+  "crackseg9k_pg|random|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_random_s123_crackseg9k_simple_diversity_random_2153.json",
+  "crackseg9k_pg|sched|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_sched_s2026_crackseg9k_simple_diversity_rl_policy_2311.json",
+  "crackseg9k_pg|entropy|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_entropy_s2026_crackseg9k_simple_diversity_uncertainty_2353.json",
+  "crackseg9k_pg|dyn_rl|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_dyn_rl_s2026_crackseg9k_simple_diversity_rl_policy_2256.json",
+  "crackseg9k_pg|sched|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_sched_s123_crackseg9k_simple_diversity_rl_policy_2103.json",
+  "crackseg9k_pg|entropy|123": "results/revision_B_ham/B1/crackseg9k_pg/12_11/rvB_crackseg9k_pg_entropy_s123_crackseg9k_simple_diversity_uncertainty_2139.json",
+  "crackseg9k_pg|full|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_12/rvB_crackseg9k_pg_full_s2026_crackseg9k_random_random_0024.json",
+  "crackseg9k_pg|random|2026": "results/revision_B_ham/B1/crackseg9k_pg/12_12/rvB_crackseg9k_pg_random_s2026_crackseg9k_simple_diversity_random_0007.json",
+  "omnicrack30k|fixed_rl|123": "results/revision_B_ham/B1/omnicrack30k/12_11/rvB_omnicrack30k_fixed_rl_s123_omnicrack30k_simple_diversity_rl_policy_2320.json",
+  "omnicrack30k|rand_filt|123": "results/revision_B_ham/B1/omnicrack30k/12_11/rvB_omnicrack30k_rand_filt_s123_omnicrack30k_simple_diversity_rl_policy_2340.json",
+  "omnicrack30k|sched|123": "results/revision_B_ham/B1/omnicrack30k/12_11/rvB_omnicrack30k_sched_s123_omnicrack30k_simple_diversity_rl_policy_2300.json",
+  "omnicrack30k|dyn_rl|123": "results/revision_B_ham/B1/omnicrack30k/12_11/rvB_omnicrack30k_dyn_rl_s123_omnicrack30k_simple_diversity_rl_policy_2234.json",
+  "omnicrack30k|full|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_full_s2026_omnicrack30k_random_random_0306.json",
+  "omnicrack30k|entropy|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_entropy_s2026_omnicrack30k_simple_diversity_uncertainty_0220.json",
+  "omnicrack30k|sched|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_sched_s2026_omnicrack30k_simple_diversity_rl_policy_0111.json",
+  "omnicrack30k|full|123": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_full_s123_omnicrack30k_random_random_0048.json",
+  "omnicrack30k|entropy|123": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_entropy_s123_omnicrack30k_simple_diversity_uncertainty_0000.json",
+  "omnicrack30k|rand_filt|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_rand_filt_s2026_omnicrack30k_simple_diversity_rl_policy_0157.json",
+  "omnicrack30k|random|123": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_random_s123_omnicrack30k_simple_diversity_random_0020.json",
+  "omnicrack30k|fixed_rl|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_fixed_rl_s2026_omnicrack30k_simple_diversity_rl_policy_0134.json",
+  "omnicrack30k|dyn_rl|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_dyn_rl_s2026_omnicrack30k_simple_diversity_rl_policy_0047.json",
+  "omnicrack30k|random|2026": "results/revision_B_ham/B1/omnicrack30k/12_12/rvB_omnicrack30k_random_s2026_omnicrack30k_simple_diversity_random_0239.json",
+  "omnicrack30k|full|42": "results/revision_B_ham/B1/omnicrack30k/12_10/rvB_omnicrack30k_full_s42_omnicrack30k_random_random_2302.json",
+  "omnicrack30k|fixed_rl|42": "results/revision_B_ham/B1/omnicrack30k/12_10/rvB_omnicrack30k_fixed_rl_s42_omnicrack30k_simple_diversity_rl_policy_2134.json",
+  "omnicrack30k|random|42": "results/revision_B_ham/B1/omnicrack30k/12_10/rvB_omnicrack30k_random_s42_omnicrack30k_simple_diversity_random_2234.json",
+  "omnicrack30k|sched|42": "results/revision_B_ham/B1/omnicrack30k/12_10/rvB_omnicrack30k_sched_s42_omnicrack30k_simple_diversity_rl_policy_2115.json",
+  "omnicrack30k|entropy|42": "results/revision_B_ham/B1/omnicrack30k/12_10/rvB_omnicrack30k_entropy_s42_omnicrack30k_simple_diversity_uncertainty_2214.json",
+  "deepcrack|entropy|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_entropy_s42_deepcrack_simple_diversity_uncertainty_1856.json",
+  "deepcrack|fixed_rl|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_fixed_rl_s42_deepcrack_simple_diversity_rl_policy_1853.json",
+  "deepcrack|full|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_full_s42_deepcrack_random_random_1859.json",
+  "deepcrack|random|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_random_s42_deepcrack_simple_diversity_random_1857.json",
+  "deepcrack|dyn_rl|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_dyn_rl_s42_deepcrack_simple_diversity_rl_policy_1849.json",
+  "deepcrack|rand_filt|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_rand_filt_s42_deepcrack_simple_diversity_rl_policy_1854.json",
+  "deepcrack|sched|42": "results/revision_B_ham/B1/deepcrack/12_10/rvB_deepcrack_sched_s42_deepcrack_simple_diversity_rl_policy_1852.json",
+  "deepcrack|full|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_full_s123_deepcrack_random_random_2044.json",
+  "deepcrack|rand_filt|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_rand_filt_s2026_deepcrack_simple_diversity_rl_policy_2249.json",
+  "deepcrack|fixed_rl|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_fixed_rl_s123_deepcrack_simple_diversity_rl_policy_2038.json",
+  "deepcrack|sched|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_sched_s2026_deepcrack_simple_diversity_rl_policy_2247.json",
+  "deepcrack|sched|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_sched_s123_deepcrack_simple_diversity_rl_policy_2036.json",
+  "deepcrack|random|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_random_s123_deepcrack_simple_diversity_random_2041.json",
+  "deepcrack|dyn_rl|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_dyn_rl_s123_deepcrack_simple_diversity_rl_policy_2035.json",
+  "deepcrack|entropy|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_entropy_s123_deepcrack_simple_diversity_uncertainty_2040.json",
+  "deepcrack|entropy|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_entropy_s2026_deepcrack_simple_diversity_uncertainty_2251.json",
+  "deepcrack|random|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_random_s2026_deepcrack_simple_diversity_random_2252.json",
+  "deepcrack|rand_filt|123": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_rand_filt_s123_deepcrack_simple_diversity_rl_policy_2039.json",
+  "deepcrack|fixed_rl|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_fixed_rl_s2026_deepcrack_simple_diversity_rl_policy_2248.json",
+  "deepcrack|full|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_full_s2026_deepcrack_random_random_2254.json",
+  "deepcrack|dyn_rl|2026": "results/revision_B_ham/B1/deepcrack/12_11/rvB_deepcrack_dyn_rl_s2026_deepcrack_simple_diversity_rl_policy_2245.json",
+  "deepcrack|coreset|123": "results/revision_B_ham/B3/deepcrack/12_11/rvB_deepcrack_coreset_s123_deepcrack_simple_diversity_coreset_2043.json",
+  "deepcrack|coreset|2026": "results/revision_B_ham/B3/deepcrack/12_11/rvB_deepcrack_coreset_s2026_deepcrack_simple_diversity_coreset_2253.json",
+  "deepcrack|coreset|42": "results/revision_B_ham/B3/deepcrack/12_10/rvB_deepcrack_coreset_s42_deepcrack_simple_diversity_coreset_1858.json",
+  "omnicrack30k|coreset|42": "results/revision_B_ham/B3/omnicrack30k/12_10/rvB_omnicrack30k_coreset_s42_omnicrack30k_simple_diversity_coreset_2248.json",
+  "omnicrack30k|coreset|2026": "results/revision_B_ham/B3/omnicrack30k/12_12/rvB_omnicrack30k_coreset_s2026_omnicrack30k_simple_diversity_coreset_0252.json",
+  "omnicrack30k|coreset|123": "results/revision_B_ham/B3/omnicrack30k/12_12/rvB_omnicrack30k_coreset_s123_omnicrack30k_simple_diversity_coreset_0034.json",
+  "crackseg9k_pg|coreset|42": "results/revision_B_ham/B3/crackseg9k_pg/12_10/rvB_crackseg9k_pg_coreset_s42_crackseg9k_simple_diversity_coreset_2018.json",
+  "crackseg9k_pg|coreset|123": "results/revision_B_ham/B3/crackseg9k_pg/12_11/rvB_crackseg9k_pg_coreset_s123_crackseg9k_simple_diversity_coreset_2201.json",
+  "crackseg9k_pg|coreset|2026": "results/revision_B_ham/B3/crackseg9k_pg/12_12/rvB_crackseg9k_pg_coreset_s2026_crackseg9k_simple_diversity_coreset_0015.json"
+ }
+}
