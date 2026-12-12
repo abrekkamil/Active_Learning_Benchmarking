@@ -1,0 +1,12 @@
+node gpu7 | Sat Dec 12 11:22:10 AM GMT 2026 | commit 37ca6d6 | GPU 0: NVIDIA TITAN RTX (UUID: GPU-6e5df818-839a-5d03-426d-769c3d5f7d2c)
+=== BS 11:22:10
+2026-12-12 11:23:31,468 - rvC3smoke_deepcrack_BS_s42_RL - INFO - Group C: cycle 1 action x1.0 -> 6 images (learned choice)
+2026-12-12 11:24:01,300 - rvC3smoke_deepcrack_BS_s42_RL - INFO - Group C: cycle 2 action x0.5 -> 3 images (learned choice)
+2026-12-12 11:24:32,843 - rvC3smoke_deepcrack_BS_s42_RL - INFO - Group C: cycle 3 action x2.0 -> 12 images (learned choice)
+2026-12-12 11:24:53,818 - rvC3smoke_deepcrack_BS_s42_RL - INFO - FINAL TEST | F1 0.7347 | dice 0.6325 | mIoU 0.5193
+=== BgF 11:24:55
+2026-12-12 11:26:10,015 - rvC3smoke_deepcrack_BgF_s42_RL - INFO - Group C: cycle 1 action x0.5 -> 3 images (random choice)
+2026-12-12 11:26:26,585 - rvC3smoke_deepcrack_BgF_s42_RL - INFO - Group C: cycle 2 action x0.5 -> 3 images (random choice)
+2026-12-12 11:26:55,182 - rvC3smoke_deepcrack_BgF_s42_RL - INFO - Group C: cycle 3 action x0.5 -> 3 images (random choice)
+2026-12-12 11:27:19,189 - rvC3smoke_deepcrack_BgF_s42_RL - INFO - FINAL TEST | F1 0.6559 | dice 0.5574 | mIoU 0.4408
+end Sat Dec 12 11:27:20 AM GMT 2026

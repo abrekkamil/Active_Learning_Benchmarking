@@ -1,0 +1,9 @@
+deepcrack 42 1223781
+deepcrack 123 1223782
+deepcrack 2026 1223783
+crackseg9k_pg 42 1223784
+crackseg9k_pg 123 1223785
+crackseg9k_pg 2026 1223786
+omnicrack30k 42 1223787
+omnicrack30k 123 1223788
+omnicrack30k 2026 1223789

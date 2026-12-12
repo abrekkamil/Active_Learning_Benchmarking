@@ -36,3 +36,8 @@ Room for π_B exists if any S0 or S1 contrast is "higher". **S1: none is.** S0 (
 read yet: B1 seeds 123 and 2026 are still queued on Hamilton8. If S0 also shows none, the π_B arms (B+F, B+S, Bg+F)
 are still run if compute allows, and the paper may only say the learned budget "matched" fixed schedules, with the gate
 result reported first.
+
+## Stage 3 submitted (Sat 12 Dec 18:14)
+
+- Hook smoke on GPU passed (NCC 1223413, Turing, 11:22–11:27; DeepCrack s42, 3 short cycles; output `results/revision_C/S3_smoke/rvC3_smoke_1223413.out`). B+S sampled x1.0, x0.5, x2.0; Bg+F took x0.5 every cycle (as the greedy policy did in the simulator); `history.groupc` saved with `act`, budgets match `cycle_budget`. A stop was not reached in the smoke.
+- Kamil approved stage 3 ("submit them"). 9 NCC jobs, one per dataset x seed, arms ES BF BS BgF in turn (`scripts/revision/run_C3_ncc.sbatch`), same GPU types as stage 1 (DeepCrack, CrackSeg9k Turing; OmniCrack30k A100): DeepCrack 1223781/82/83, CrackSeg9k 1223784/85/86, OmniCrack30k 1223787/88/89 (seeds 42/123/2026). Forecast start 13 Dec ~02:45–06:30.
