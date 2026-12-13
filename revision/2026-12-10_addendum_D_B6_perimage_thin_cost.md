@@ -188,3 +188,22 @@ pixels per image), which is argmax rounding between CPU and the logging GPU.
 **W1 now reads:** re-inference passes if the pooled F1 is within 1e-3 of the logged final F1 **and** on ≥ 99 % of
 test images every count (tp, fp, fn) is within 2 pixels of the logged count. A wrong model or a wrong image order
 still fails (they move counts by hundreds of pixels). Everything else in the addendum is unchanged.
+
+## Dated change, 13 Dec 23:16: part 4 on Hamilton8 CPU, now, on the 70 finished runs (Kamil: "Do b6 on cpu hamilton")
+
+**Seen when written:** the B1 and B3 logs of 70 runs were fetched and read on 12 Dec (final F1, per-image counts in
+the logs, the pre-registered contrasts; note `2026-12-12_groupB_B1B3_and_groupC_stage0_results.md`). No B6 output
+exists: no thin-crack recall, clDice or component count of any run has been computed or seen.
+
+**Why:** Hamilton8's only GPU node (gn1) has been drained since 12 Dec 01:32 (epilog error). The checkpoints (43 GB)
+cannot move to NCC (24 GB free).
+
+**Changes:**
+1. Part 4 runs on Hamilton8 CPU (`scripts/revision/run_B6_ham_cpu.sbatch`, shared partition, an array of CPU jobs
+   that each take every N-th run). Same script `b6_infer.py` (it falls back to the CPU). W1 already allows CPU-vs-GPU
+   argmax rounding (dated change of 10 Dec, tested on CPU). A 15-min test on one DeepCrack run goes first.
+2. It runs now on the 70 finished B1 + B3 runs, not after every B1 + B3 job. The two OmniCrack30k seed-42 runs being
+   rerun (dyn_rl, rand_filt; Hamilton8 job 19709440) are inferred when they finish. Until then, every B6 contrast
+   that needs them is "pending", as in the B1 reading.
+
+Nothing else changes: metrics, bins, contrasts, words and checks W1–W4 as above.
