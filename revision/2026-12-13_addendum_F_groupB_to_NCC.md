@@ -106,3 +106,20 @@ file includes a hash of the pool list, and CrackSeg9k's pool is listed in a diff
 Within one seed, every B4 run shares that NCC file (V1 is checked as usual). Every B4 contrast is inside B4 on NCC,
 with the 5-epoch reruns as the reference, so no contrast changes. The same will hold for B2 DeepCrack. The copied
 files stay where they are, unused. Seen when written: the first cycles of B4 seeds 42 and 123 (logs only; no result).
+
+## F9. Hamilton8 V100s (13 Dec, 23:42; Kamil: "Yes move plz")
+
+**Seen when written:** nothing new of B2, B4, B5 (no result); B6 running on CPU, not read.
+
+- Why gn1 cannot be used: drained with "Epilog error" at 12 Dec 01:32:04, the second our job 19706844 ended (that job
+  finished normally). It waits for the admins. Hamilton8's second GPU node, cn7g01 (8× V100 32 GB, same `cuda`
+  partition), works: test 19737157 (the two B5 smoke runs, test output only, not read) ran at once in 8 min.
+- Bede: all working GH200 nodes busy, 150 jobs waiting; not used.
+- **Moved to Hamilton8 V100:** NCC jobs 1225120–23 (B2 DeepCrack, B2 CrackSeg9k) cancelled before they started; the
+  R50 DeepCrack configs synced (md5 match). Hamilton8 jobs (`run_B_ham.sbatch`, `--gres=gpu:v100:1`): B1 rerun
+  19737244 (OmniCrack30k s42 dyn_rl + rand_filt; replaces 19709440, cancelled); B2 DeepCrack 19737245–47 (one per
+  seed: R25, R50 × fixed_rl, dyn_rl); B2 CrackSeg9k 19737248–50 (one per seed, all 8 runs).
+- V8 holds: every B2 job covers a whole dataset × seed on Hamilton8; the B1 rerun is on Hamilton8 like the other arms
+  of OmniCrack30k s42, and loads the shared first-set file made there. **Caveat:** these two runs use a V100, the other
+  six arms of that seed an H200. V8 is per cluster, so the rule is met; the GPU type is reported beside the reading.
+- Still on NCC: B4 (1225117–19), B2 OmniCrack30k (1225124–26), B5 (1225143–54).
