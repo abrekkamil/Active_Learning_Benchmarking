@@ -1,0 +1,11 @@
+1225116 --gres=gpu:turing:1 --time=01:00:00 -J B5smoke scripts/revision/run_B_ncc.sbatch crackseg9k_pg 42 B5smoke:m8_random B5smoke:m8_coreset
+1225117 --gres=gpu:turing:1 --time=14:00:00 -J B4_cs_s42 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 42 B4:oe5_fixed_rl B4:oe5_dyn_rl B4:oe2_fixed_rl B4:oe2_dyn_rl B4:oe15_fixed_rl B4:oe15_dyn_rl
+1225118 --gres=gpu:turing:1 --time=14:00:00 -J B4_cs_s123 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 123 B4:oe5_fixed_rl B4:oe5_dyn_rl B4:oe2_fixed_rl B4:oe2_dyn_rl B4:oe15_fixed_rl B4:oe15_dyn_rl
+1225119 --gres=gpu:turing:1 --time=14:00:00 -J B4_cs_s2026 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 2026 B4:oe5_fixed_rl B4:oe5_dyn_rl B4:oe2_fixed_rl B4:oe2_dyn_rl B4:oe15_fixed_rl B4:oe15_dyn_rl
+1225120 --gres=gpu:turing:1 --time=03:00:00 -J B2_dc scripts/revision/run_B_ncc.sbatch deepcrack 42 123 2026 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl
+1225121 --gres=gpu:turing:1 --time=14:00:00 -J B2_cs_s42 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 42 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225122 --gres=gpu:turing:1 --time=14:00:00 -J B2_cs_s123 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 123 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225123 --gres=gpu:turing:1 --time=14:00:00 -J B2_cs_s2026 scripts/revision/run_B_ncc.sbatch crackseg9k_pg 2026 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225124 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s42 scripts/revision/run_B_ncc.sbatch omnicrack30k 42 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225125 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s123 scripts/revision/run_B_ncc.sbatch omnicrack30k 123 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225126 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s2026 scripts/revision/run_B_ncc.sbatch omnicrack30k 2026 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
