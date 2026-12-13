@@ -83,3 +83,16 @@ the 70 finished B1+B3 checkpoints, and later on the 2 rerun ones. Estimated 3–
 - First-set files for CrackSeg9k and DeepCrack copied from Hamilton8's B1 (`results/revision_B_ham/initial_sets/`) to
   `results/revision_B/initial_sets/` (md5 match).
 - B5 starts only after its smoke passes (addendum C section 9, item 7: both runs finish; V1, V5, V6, V7, V9 pass).
+
+## F7. Submitted (13 Dec)
+
+- 22:34: B5 smoke 1225116, B4 1225117–19, B2 DeepCrack 1225120, B2 CrackSeg9k 1225121–23, B2 OmniCrack30k 1225124–26.
+  Hamilton8 jobs 19707347–58 and 19707464 cancelled before they started; 19709440 (B1 rerun) stays.
+- 22:44: B5 smoke COMPLETED (9.5 min, TITAN RTX). `check_runs.py results/revision_B/B5smoke --prefix rvB5smoke_
+  --group B --stage B5`: ALL CHECKS PASS (V1 same 64 first images, V5 R 103 and pool 1,288, V6/V7, V8 all on NCC, V9).
+  Both runs finished, so the smoke passes (addendum C section 9, item 7). Its F1 values (2 cycles × 5 steps) are not
+  read.
+- ~22:40: Kamil, on the forecast that not all runs finish before Tue 15 Dec 14:00: "Keep everything queued" (whatever
+  finishes before the meeting is shown; the rest lands after it).
+- 23:04: B5 submitted, 12 jobs (one per level × seed, all 6 arms, Turing, 8 h limit): 1225143–54. Job list
+  `results/revision_B/submitted_NCC_20261213.txt`.

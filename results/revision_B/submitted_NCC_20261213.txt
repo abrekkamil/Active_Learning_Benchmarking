@@ -9,3 +9,15 @@
 1225124 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s42 scripts/revision/run_B_ncc.sbatch omnicrack30k 42 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
 1225125 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s123 scripts/revision/run_B_ncc.sbatch omnicrack30k 123 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
 1225126 --gres=gpu:ampere:1 --time=12:00:00 -J B2_oc_s2026 scripts/revision/run_B_ncc.sbatch omnicrack30k 2026 B2:R25_fixed_rl B2:R25_dyn_rl B2:R50_fixed_rl B2:R50_dyn_rl B2:R100_fixed_rl B2:R100_dyn_rl B2:R200_fixed_rl B2:R200_dyn_rl
+1225143 B5_m8_s42 crackseg9k_pg 42 B5:m8_random B5:m8_entropy B5:m8_fixed_rl B5:m8_rand_filt B5:m8_coreset B5:m8_full
+1225144 B5_m4_s42 crackseg9k_pg 42 B5:m4_random B5:m4_entropy B5:m4_fixed_rl B5:m4_rand_filt B5:m4_coreset B5:m4_full
+1225145 B5_m2_s42 crackseg9k_pg 42 B5:m2_random B5:m2_entropy B5:m2_fixed_rl B5:m2_rand_filt B5:m2_coreset B5:m2_full
+1225146 B5_m1_s42 crackseg9k_pg 42 B5:m1_random B5:m1_entropy B5:m1_fixed_rl B5:m1_rand_filt B5:m1_coreset B5:m1_full
+1225147 B5_m8_s123 crackseg9k_pg 123 B5:m8_random B5:m8_entropy B5:m8_fixed_rl B5:m8_rand_filt B5:m8_coreset B5:m8_full
+1225148 B5_m4_s123 crackseg9k_pg 123 B5:m4_random B5:m4_entropy B5:m4_fixed_rl B5:m4_rand_filt B5:m4_coreset B5:m4_full
+1225149 B5_m2_s123 crackseg9k_pg 123 B5:m2_random B5:m2_entropy B5:m2_fixed_rl B5:m2_rand_filt B5:m2_coreset B5:m2_full
+1225150 B5_m1_s123 crackseg9k_pg 123 B5:m1_random B5:m1_entropy B5:m1_fixed_rl B5:m1_rand_filt B5:m1_coreset B5:m1_full
+1225151 B5_m8_s2026 crackseg9k_pg 2026 B5:m8_random B5:m8_entropy B5:m8_fixed_rl B5:m8_rand_filt B5:m8_coreset B5:m8_full
+1225152 B5_m4_s2026 crackseg9k_pg 2026 B5:m4_random B5:m4_entropy B5:m4_fixed_rl B5:m4_rand_filt B5:m4_coreset B5:m4_full
+1225153 B5_m2_s2026 crackseg9k_pg 2026 B5:m2_random B5:m2_entropy B5:m2_fixed_rl B5:m2_rand_filt B5:m2_coreset B5:m2_full
+1225154 B5_m1_s2026 crackseg9k_pg 2026 B5:m1_random B5:m1_entropy B5:m1_fixed_rl B5:m1_rand_filt B5:m1_coreset B5:m1_full
