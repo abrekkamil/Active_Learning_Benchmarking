@@ -97,7 +97,7 @@ the 70 finished B1+B3 checkpoints, and later on the 2 rerun ones. Estimated 3–
 - 23:04: B5 submitted, 12 jobs (one per level × seed, all 6 arms, Turing, 8 h limit): 1225143–54. Job list
   `results/revision_B/submitted_NCC_20261213.txt`.
 
-## F8. Correction (13 Dec, 23:07): B4 does not start from B1's first images
+## F8. Correction (13 Dec, 23:05): B4 does not start from B1's first images
 
 F1 and F6 said B4 would start from B1's first set (files copied from Hamilton8). It does not. The key of a first-set
 file includes a hash of the pool list, and CrackSeg9k's pool is listed in a different order on NCC than on Hamilton8
