@@ -53,7 +53,7 @@ dear), DeepCrack C3 "lower" at λ = 0.05, OmniCrack30k C6 "no clear difference" 
 - Same as Group B: the interval covers test images, not training noise. Seeds disagree in most contrasts.
 - Policies were trained in a 64 px simulator with 20 updates and had not converged (stage 2).
 
-## Independent check (Sun 13 Dec, 22:25)
+## Independent check (Sun 13 Dec, 22:21)
 
 Written after the read above; changes no word. Script `scripts/revision/groupc_s3_check.py` (own loader, own bootstrap
 with 2,000 resamples and another seed).
