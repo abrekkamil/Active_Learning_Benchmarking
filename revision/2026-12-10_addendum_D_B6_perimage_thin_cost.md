@@ -189,7 +189,7 @@ pixels per image), which is argmax rounding between CPU and the logging GPU.
 test images every count (tp, fp, fn) is within 2 pixels of the logged count. A wrong model or a wrong image order
 still fails (they move counts by hundreds of pixels). Everything else in the addendum is unchanged.
 
-## Dated change, 13 Dec 23:16: part 4 on Hamilton8 CPU, now, on the 70 finished runs (Kamil: "Do b6 on cpu hamilton")
+## Dated change, 13 Dec 23:11: part 4 on Hamilton8 CPU, now, on the 70 finished runs (Kamil: "Do b6 on cpu hamilton")
 
 **Seen when written:** the B1 and B3 logs of 70 runs were fetched and read on 12 Dec (final F1, per-image counts in
 the logs, the pre-registered contrasts; note `2026-12-12_groupB_B1B3_and_groupC_stage0_results.md`). No B6 output
