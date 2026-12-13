@@ -207,3 +207,7 @@ cannot move to NCC (24 GB free).
    that needs them is "pending", as in the B1 reading.
 
 Nothing else changes: metrics, bins, contrasts, words and checks W1–W4 as above.
+- 23:15: 15-min test on Hamilton8 `test` (job 19737132, 3.5 min): rvB_deepcrack_random_s42, W1 ok (pooled F1 diff
+  6.5e-6, 100 % of images within 2 px), W2 ok, 132 s for 237 images. Its output is kept (the array skips it). Seen:
+  that one run's thin/medium/wide recall and clDice (printed by the script); no contrast computed.
+- 23:15: array 19737133 (10 tasks, shared, 16 CPUs, 5 h limit) submitted; all 10 running. ≈ 15 job-hours in total.
