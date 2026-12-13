@@ -52,3 +52,24 @@ dear), DeepCrack C3 "lower" at λ = 0.05, OmniCrack30k C6 "no clear difference" 
 
 - Same as Group B: the interval covers test images, not training noise. Seeds disagree in most contrasts.
 - Policies were trained in a 64 px simulator with 20 updates and had not converged (stage 2).
+
+## Independent check (Sun 13 Dec, 22:25)
+
+Written after the read above; changes no word. Script `scripts/revision/groupc_s3_check.py` (own loader, own bootstrap
+with 2,000 resamples and another seed).
+
+- U per run: recomputed from `final_test_metrics` and `cycle_budget`; equal to the reader's U in all 45 runs.
+  The labelled count at the last test point minus the first equals the summed budgets in all 45.
+- Contrasts: same mean (within 0.001) and same word in all 54 (6 contrasts × 3 datasets × 3 λ). Intervals differ
+  by ≤ 0.001.
+- Configs: stage 3 arms differ from stage 1's E+F only in the arm keys (policy, budget/choice switches, output
+  folders); CrackSeg9k also in `_initial_set_source` (same set, V1 passes). Same GPU type per dataset (TITAN RTX for
+  DeepCrack and CrackSeg9k, A100 for OmniCrack30k).
+- **Training noise is as large as the contrasts.** Up to cycle 0 all five arms train the same model (same seed, same
+  first set), yet cycle-0 F1 differs: DeepCrack s2026 0.605–0.638, CrackSeg9k s123 0.000–0.200 (DeepCrack s42 and
+  s123 agree within 0.005; OmniCrack30k is 0 at cycle 0 in every arm). A clean pair: DeepCrack s2026 B+F and B+S both
+  stopped with 0 labels, so both report a cycle-0 model on the same 45 images: final F1 0.638 vs 0.617.
+  The test-image intervals (about ±0.005–0.01) do not include this noise. Contrasts of 0.02–0.06 with seeds that
+  disagree should be read as "no effect shown"; the "lower"/"higher" words above are by the rule, not proof.
+- Descriptive: on DeepCrack s123 the learned stop bought 3 labels, trained one more round and reached F1 0.767,
+  the same as E+F with all 48 (0.765). One more round of training, not the labels, gave most of the gain there.
