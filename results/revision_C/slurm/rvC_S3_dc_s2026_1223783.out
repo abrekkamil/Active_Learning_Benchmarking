@@ -1,0 +1,408 @@
+node gpu7 | Sat Dec 12 10:58:57 PM GMT 2026 | job 1223783 | commit f087c82 | GPU 0: NVIDIA TITAN RTX (UUID: GPU-24aed8cd-cc55-27f4-1332-9df55d47d819) 
+=== rvC3_deepcrack_ES_s2026 start 22:58:57
+Data modules package initialized.
+Model packages initialized.
+2026-12-12 22:59:21,231 - rvC3_deepcrack_ES_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/deepcrack/12_12/rvC3_deepcrack_ES_s2026_deepcrack_simple_diversity_rl_policy_2259.json
+2026-12-12 22:59:21,233 - rvC3_deepcrack_ES_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_12/rvC3_deepcrack_ES_s2026_simple_diversity_rl_policy_2259
+[DeepCrack] 250 samples for split='train' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 50 samples for split='val' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 237 samples for split='test' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/deepcrack_simple_diversity_n45_s2026_0f7e8ef77bee.json
+2026-12-12 22:59:23,555 - rvC3_deepcrack_ES_s2026_RL - INFO - RL AL initialized with 45 labeled and 205 unlabeled samples
+2026-12-12 22:59:23,555 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward mode: f1
+2026-12-12 22:59:23,555 - rvC3_deepcrack_ES_s2026_RL - INFO - RL AL initialized with 45 labeled samples
+2026-12-12 22:59:23,555 - rvC3_deepcrack_ES_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+2026-12-12 22:59:53,379 - rvC3_deepcrack_ES_s2026_RL - INFO - Starting RL Active Learning
+
+                                                        
+
+                                                                                               
+2026-12-12 23:00:01,840 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.4806 | F1: 0.6631 | Dice: 0.4170 | Mean IoU: 0.3339 | Labeled: 45
+
+                                                                                                 
+2026-12-12 23:00:09,026 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 45 (+R 50) | F1 0.6354 | mIoU 0.3612
+2026-12-12 23:00:09,038 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-12 23:00:17,640 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 1 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:00:51,076 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.1232 | F1: 0.7561 | Dice: 0.5797 | Mean IoU: 0.4774 | Labeled: 51
+
+                                                                                                 
+2026-12-12 23:00:58,456 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 51 (+R 50) | F1 0.7250 | mIoU 0.5101
+2026-12-12 23:00:58,465 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:00:58,466 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0930 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:00:58,466 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-12 23:01:09,420 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 2 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:01:40,039 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0593 | F1: 0.6995 | Dice: 0.5662 | Mean IoU: 0.4516 | Labeled: 57
+
+                                                                                                 
+2026-12-12 23:01:47,467 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 57 (+R 50) | F1 0.6349 | mIoU 0.4443
+2026-12-12 23:01:47,480 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:01:47,480 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: -0.0567 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:01:47,480 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-12 23:01:53,112 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 3 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:02:27,992 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0459 | F1: 0.7825 | Dice: 0.6528 | Mean IoU: 0.5432 | Labeled: 63
+
+                                                                                                 
+2026-12-12 23:02:35,524 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 63 (+R 50) | F1 0.7840 | mIoU 0.5934
+2026-12-12 23:02:35,534 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:02:35,535 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0830 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:02:35,535 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-12 23:02:41,209 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 4 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:03:07,181 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0415 | F1: 0.7832 | Dice: 0.6537 | Mean IoU: 0.5423 | Labeled: 69
+
+                                                                                                 
+2026-12-12 23:03:14,642 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 69 (+R 50) | F1 0.7577 | mIoU 0.5627
+2026-12-12 23:03:14,656 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:03:14,657 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0007 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:03:14,657 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-12 23:03:20,214 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 5 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:03:45,688 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0400 | F1: 0.8053 | Dice: 0.7147 | Mean IoU: 0.5996 | Labeled: 75
+
+                                                                                                 
+2026-12-12 23:03:53,206 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 75 (+R 50) | F1 0.7618 | mIoU 0.5845
+2026-12-12 23:03:53,218 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:03:53,218 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0222 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:03:53,218 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-12 23:04:03,675 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 6 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:04:28,844 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0375 | F1: 0.7944 | Dice: 0.6898 | Mean IoU: 0.5738 | Labeled: 81
+
+                                                                                                 
+2026-12-12 23:04:36,356 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 81 (+R 50) | F1 0.7776 | mIoU 0.5909
+2026-12-12 23:04:36,380 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:04:36,381 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: -0.0109 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:04:36,381 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-12 23:04:41,985 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 7 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:05:08,664 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0340 | F1: 0.8024 | Dice: 0.7131 | Mean IoU: 0.5959 | Labeled: 87
+
+                                                                                                 
+2026-12-12 23:05:16,193 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 87 (+R 50) | F1 0.7838 | mIoU 0.6052
+2026-12-12 23:05:16,206 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:05:16,206 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0080 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:05:16,206 - rvC3_deepcrack_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-12 23:05:21,696 - rvC3_deepcrack_ES_s2026_RL - INFO - Group C: cycle 8 action x1.0 -> 6 images (learned choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:05:47,979 - rvC3_deepcrack_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0313 | F1: 0.8028 | Dice: 0.7208 | Mean IoU: 0.6021 | Labeled: 93
+
+                                                                                                 
+2026-12-12 23:05:55,500 - rvC3_deepcrack_ES_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 93 (+R 50) | F1 0.7671 | mIoU 0.5899
+2026-12-12 23:05:55,517 - rvC3_deepcrack_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:05:55,517 - rvC3_deepcrack_ES_s2026_RL - INFO - Reward: 0.0004 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:05:55,517 - rvC3_deepcrack_ES_s2026_RL - INFO - RL Active Learning completed in 0:06:02.138795
+2026-12-12 23:05:55,517 - rvC3_deepcrack_ES_s2026_RL - INFO - Total system time: 0:06:34.440063
+2026-12-12 23:05:55,896 - rvC3_deepcrack_ES_s2026_RL - INFO - FINAL TEST | F1 0.7671 | dice 0.7075 | mIoU 0.5899
+=== rvC3_deepcrack_ES_s2026 done 23:05:57
+=== rvC3_deepcrack_BF_s2026 start 23:05:57
+Data modules package initialized.
+Model packages initialized.
+2026-12-12 23:06:25,454 - rvC3_deepcrack_BF_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/deepcrack/12_12/rvC3_deepcrack_BF_s2026_deepcrack_simple_diversity_rl_policy_2306.json
+2026-12-12 23:06:25,455 - rvC3_deepcrack_BF_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_12/rvC3_deepcrack_BF_s2026_simple_diversity_rl_policy_2306
+[DeepCrack] 250 samples for split='train' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 50 samples for split='val' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 237 samples for split='test' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/deepcrack_simple_diversity_n45_s2026_0f7e8ef77bee.json
+2026-12-12 23:06:27,464 - rvC3_deepcrack_BF_s2026_RL - INFO - RL AL initialized with 45 labeled and 205 unlabeled samples
+2026-12-12 23:06:27,464 - rvC3_deepcrack_BF_s2026_RL - INFO - Reward mode: f1
+2026-12-12 23:06:27,464 - rvC3_deepcrack_BF_s2026_RL - INFO - RL AL initialized with 45 labeled samples
+2026-12-12 23:06:27,464 - rvC3_deepcrack_BF_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+2026-12-12 23:06:56,050 - rvC3_deepcrack_BF_s2026_RL - INFO - Starting RL Active Learning
+
+                                                        
+
+                                                                                               
+2026-12-12 23:07:04,154 - rvC3_deepcrack_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.4805 | F1: 0.6649 | Dice: 0.4190 | Mean IoU: 0.3356 | Labeled: 45
+
+                                                                                                 
+2026-12-12 23:07:11,072 - rvC3_deepcrack_BF_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 45 (+R 50) | F1 0.6385 | mIoU 0.3648
+2026-12-12 23:07:11,127 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-12 23:07:18,796 - rvC3_deepcrack_BF_s2026_RL - INFO - Group C: policy chose STOP at cycle 1
+2026-12-12 23:07:18,797 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:18,797 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-12 23:07:21,799 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:21,799 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-12 23:07:24,838 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:24,838 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-12 23:07:27,915 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:27,915 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-12 23:07:31,109 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:31,110 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-12 23:07:34,290 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:34,290 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-12 23:07:37,519 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:37,520 - rvC3_deepcrack_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-12 23:07:40,737 - rvC3_deepcrack_BF_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:07:40,737 - rvC3_deepcrack_BF_s2026_RL - INFO - RL Active Learning completed in 0:00:44.687496
+2026-12-12 23:07:40,737 - rvC3_deepcrack_BF_s2026_RL - INFO - Total system time: 0:01:15.437274
+2026-12-12 23:07:41,122 - rvC3_deepcrack_BF_s2026_RL - INFO - FINAL TEST | F1 0.6385 | dice 0.4659 | mIoU 0.3648
+=== rvC3_deepcrack_BF_s2026 done 23:07:42
+=== rvC3_deepcrack_BS_s2026 start 23:07:42
+Data modules package initialized.
+Model packages initialized.
+2026-12-12 23:07:52,151 - rvC3_deepcrack_BS_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/deepcrack/12_12/rvC3_deepcrack_BS_s2026_deepcrack_simple_diversity_rl_policy_2307.json
+2026-12-12 23:07:52,152 - rvC3_deepcrack_BS_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_12/rvC3_deepcrack_BS_s2026_simple_diversity_rl_policy_2307
+[DeepCrack] 250 samples for split='train' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 50 samples for split='val' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 237 samples for split='test' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/deepcrack_simple_diversity_n45_s2026_0f7e8ef77bee.json
+2026-12-12 23:07:54,131 - rvC3_deepcrack_BS_s2026_RL - INFO - RL AL initialized with 45 labeled and 205 unlabeled samples
+2026-12-12 23:07:54,131 - rvC3_deepcrack_BS_s2026_RL - INFO - Reward mode: f1
+2026-12-12 23:07:54,131 - rvC3_deepcrack_BS_s2026_RL - INFO - RL AL initialized with 45 labeled samples
+2026-12-12 23:07:54,131 - rvC3_deepcrack_BS_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+2026-12-12 23:08:23,879 - rvC3_deepcrack_BS_s2026_RL - INFO - Starting RL Active Learning
+
+                                                        
+
+                                                                                               
+2026-12-12 23:08:31,819 - rvC3_deepcrack_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.4790 | F1: 0.6610 | Dice: 0.4210 | Mean IoU: 0.3340 | Labeled: 45
+
+                                                                                                 
+2026-12-12 23:08:38,946 - rvC3_deepcrack_BS_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 45 (+R 50) | F1 0.6170 | mIoU 0.3454
+2026-12-12 23:08:38,956 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-12 23:08:46,096 - rvC3_deepcrack_BS_s2026_RL - INFO - Group C: policy chose STOP at cycle 1
+2026-12-12 23:08:46,096 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:08:46,096 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-12 23:08:49,237 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:08:49,237 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-12 23:08:52,454 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:08:52,454 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-12 23:08:55,691 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:08:55,692 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-12 23:08:58,907 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:08:58,907 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-12 23:09:02,210 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:09:02,211 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-12 23:09:05,552 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:09:05,552 - rvC3_deepcrack_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-12 23:09:08,891 - rvC3_deepcrack_BS_s2026_RL - INFO - No samples selected this cycle.
+2026-12-12 23:09:08,891 - rvC3_deepcrack_BS_s2026_RL - INFO - RL Active Learning completed in 0:00:45.011830
+2026-12-12 23:09:08,891 - rvC3_deepcrack_BS_s2026_RL - INFO - Total system time: 0:01:16.877882
+2026-12-12 23:09:09,290 - rvC3_deepcrack_BS_s2026_RL - INFO - FINAL TEST | F1 0.6170 | dice 0.4474 | mIoU 0.3454
+=== rvC3_deepcrack_BS_s2026 done 23:09:10
+=== rvC3_deepcrack_BgF_s2026 start 23:09:10
+Data modules package initialized.
+Model packages initialized.
+2026-12-12 23:09:32,391 - rvC3_deepcrack_BgF_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/deepcrack/12_12/rvC3_deepcrack_BgF_s2026_deepcrack_simple_diversity_rl_policy_2309.json
+2026-12-12 23:09:32,393 - rvC3_deepcrack_BgF_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_12/rvC3_deepcrack_BgF_s2026_simple_diversity_rl_policy_2309
+[DeepCrack] 250 samples for split='train' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 50 samples for split='val' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+[DeepCrack] 237 samples for split='test' (val_source=train, val_fraction=0.0, val_seed=12345, val_count=50)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/deepcrack_simple_diversity_n45_s2026_0f7e8ef77bee.json
+2026-12-12 23:09:34,434 - rvC3_deepcrack_BgF_s2026_RL - INFO - RL AL initialized with 45 labeled and 205 unlabeled samples
+2026-12-12 23:09:34,434 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward mode: f1
+2026-12-12 23:09:34,434 - rvC3_deepcrack_BgF_s2026_RL - INFO - RL AL initialized with 45 labeled samples
+2026-12-12 23:09:34,435 - rvC3_deepcrack_BgF_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+2026-12-12 23:10:03,287 - rvC3_deepcrack_BgF_s2026_RL - INFO - Starting RL Active Learning
+
+                                                        
+
+                                                                                               
+2026-12-12 23:10:11,146 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.4796 | F1: 0.6624 | Dice: 0.4215 | Mean IoU: 0.3355 | Labeled: 45
+
+                                                                                                 
+2026-12-12 23:10:18,158 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 45 (+R 50) | F1 0.6240 | mIoU 0.3538
+2026-12-12 23:10:18,167 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-12 23:10:25,303 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 1 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:10:50,850 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.1216 | F1: 0.7361 | Dice: 0.5534 | Mean IoU: 0.4501 | Labeled: 48
+
+                                                                                                 
+2026-12-12 23:10:58,038 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 48 (+R 50) | F1 0.6821 | mIoU 0.4670
+2026-12-12 23:10:58,045 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:10:58,045 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0737 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:10:58,045 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-12 23:11:02,462 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 2 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:11:35,262 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0591 | F1: 0.7642 | Dice: 0.5948 | Mean IoU: 0.4942 | Labeled: 51
+
+                                                                                                 
+2026-12-12 23:11:42,628 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 51 (+R 50) | F1 0.7170 | mIoU 0.5107
+2026-12-12 23:11:42,646 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:11:42,646 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0281 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:11:42,647 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-12 23:11:52,179 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 3 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:12:30,186 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0483 | F1: 0.7841 | Dice: 0.6417 | Mean IoU: 0.5363 | Labeled: 54
+
+                                                                                                 
+2026-12-12 23:12:37,611 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 54 (+R 50) | F1 0.7594 | mIoU 0.5616
+2026-12-12 23:12:37,622 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:12:37,622 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0199 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:12:37,622 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-12 23:12:45,998 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 4 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:13:16,368 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0555 | F1: 0.7366 | Dice: 0.5979 | Mean IoU: 0.4891 | Labeled: 57
+
+                                                                                                 
+2026-12-12 23:13:23,834 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 57 (+R 50) | F1 0.6591 | mIoU 0.4857
+2026-12-12 23:13:23,852 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:13:23,852 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: -0.0475 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:13:23,852 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-12 23:13:28,273 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 5 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:13:59,927 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0384 | F1: 0.7573 | Dice: 0.6669 | Mean IoU: 0.5495 | Labeled: 60
+
+                                                                                                 
+2026-12-12 23:14:07,396 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 60 (+R 50) | F1 0.6884 | mIoU 0.5423
+2026-12-12 23:14:07,408 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:14:07,408 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0207 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:14:07,408 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-12 23:14:11,749 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 6 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:14:46,230 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0383 | F1: 0.8045 | Dice: 0.6990 | Mean IoU: 0.5858 | Labeled: 63
+
+                                                                                                 
+2026-12-12 23:14:53,683 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 63 (+R 50) | F1 0.7737 | mIoU 0.6068
+2026-12-12 23:14:53,723 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:14:53,723 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0472 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:14:53,723 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-12 23:14:58,044 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 7 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:15:29,882 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0371 | F1: 0.8084 | Dice: 0.7113 | Mean IoU: 0.6000 | Labeled: 66
+
+                                                                                                 
+2026-12-12 23:15:37,271 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 66 (+R 50) | F1 0.7718 | mIoU 0.6043
+2026-12-12 23:15:37,285 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:15:37,285 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: 0.0039 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:15:37,285 - rvC3_deepcrack_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-12 23:15:41,484 - rvC3_deepcrack_BgF_s2026_RL - INFO - Group C: cycle 8 action x0.5 -> 3 images (random choice)
+
+                                                        
+
+                                                                                               
+2026-12-12 23:16:06,964 - rvC3_deepcrack_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0328 | F1: 0.8023 | Dice: 0.6976 | Mean IoU: 0.5864 | Labeled: 69
+
+                                                                                                 
+2026-12-12 23:16:14,470 - rvC3_deepcrack_BgF_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 69 (+R 50) | F1 0.7829 | mIoU 0.6066
+2026-12-12 23:16:14,499 - rvC3_deepcrack_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-12 23:16:14,499 - rvC3_deepcrack_BgF_s2026_RL - INFO - Reward: -0.0060 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-12 23:16:14,499 - rvC3_deepcrack_BgF_s2026_RL - INFO - RL Active Learning completed in 0:06:11.211991
+2026-12-12 23:16:14,499 - rvC3_deepcrack_BgF_s2026_RL - INFO - Total system time: 0:06:42.259590
+2026-12-12 23:16:14,890 - rvC3_deepcrack_BgF_s2026_RL - INFO - FINAL TEST | F1 0.7829 | dice 0.7201 | mIoU 0.6066
+=== rvC3_deepcrack_BgF_s2026 done 23:16:16
+end Sat Dec 12 11:16:16 PM GMT 2026

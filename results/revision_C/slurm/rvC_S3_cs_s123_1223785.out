@@ -1,0 +1,548 @@
+node gpu7 | Sun Dec 13 01:17:07 AM GMT 2026 | job 1223785 | commit f087c82 | GPU 0: NVIDIA TITAN RTX (UUID: GPU-b3630765-6c3f-bb78-1450-2e95d7b6f3fa) 
+=== rvC3_crackseg9k_pg_ES_s123 start 01:17:07
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 01:17:27,321 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/crackseg9k_pg/12_13/rvC3_crackseg9k_pg_ES_s123_crackseg9k_simple_diversity_rl_policy_0117.json
+2026-12-13 01:17:27,322 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_crackseg9k_pg_ES_s123_simple_diversity_rl_policy_0117
+[CrackSeg9K] 7224 samples for split='train' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 103 samples for split='val' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 1832 samples for split='test' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/crackseg9k_simple_diversity_n361_s123_5318edfc8a67.json
+2026-12-13 01:17:31,571 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - RL AL initialized with 361 labeled and 6863 unlabeled samples
+2026-12-13 01:17:31,571 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward mode: f1
+2026-12-13 01:17:31,571 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - RL AL initialized with 361 labeled samples
+2026-12-13 01:17:31,571 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 01:18:36,354 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 01:19:12,051 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.2156 | F1: 0.0000 | Dice: 0.0000 | Mean IoU: 0.0000 | Labeled: 361
+
+                                                                                                   
+2026-12-13 01:20:02,912 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 0 | labelled 361 (+R 103) | F1 0.0000 | mIoU 0.0000
+2026-12-13 01:20:02,924 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 01:22:24,773 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 1 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 01:26:46,885 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0971 | F1: 0.1570 | Dice: 0.0849 | Mean IoU: 0.0625 | Labeled: 505
+
+                                                                                                   
+2026-12-13 01:27:38,838 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 1 | labelled 505 (+R 103) | F1 0.2010 | mIoU 0.0482
+2026-12-13 01:27:38,904 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 01:27:38,904 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 01:27:38,904 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 01:29:57,204 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 2 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 01:34:18,997 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0905 | F1: 0.4423 | Dice: 0.2906 | Mean IoU: 0.2142 | Labeled: 649
+
+                                                                                                   
+2026-12-13 01:35:11,705 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 2 | labelled 649 (+R 103) | F1 0.5158 | mIoU 0.2139
+2026-12-13 01:35:11,848 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 01:35:11,848 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 01:35:11,849 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 01:37:23,425 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 3 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 01:41:40,873 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0811 | F1: 0.3041 | Dice: 0.1961 | Mean IoU: 0.1352 | Labeled: 793
+
+                                                                                                   
+2026-12-13 01:42:31,558 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 3 | labelled 793 (+R 103) | F1 0.4387 | mIoU 0.1572
+2026-12-13 01:42:31,615 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 01:42:31,616 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: -0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 01:42:31,616 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 01:44:43,651 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 4 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 01:49:00,167 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0736 | F1: 0.4753 | Dice: 0.3274 | Mean IoU: 0.2362 | Labeled: 937
+
+                                                                                                   
+2026-12-13 01:49:51,219 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 4 | labelled 937 (+R 103) | F1 0.5493 | mIoU 0.2352
+2026-12-13 01:49:51,283 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 01:49:51,283 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 01:49:51,283 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 01:52:02,977 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 5 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 01:56:19,894 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0697 | F1: 0.5697 | Dice: 0.4537 | Mean IoU: 0.3357 | Labeled: 1081
+
+                                                                                                   
+2026-12-13 01:57:53,830 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 5 | labelled 1081 (+R 103) | F1 0.5963 | mIoU 0.3073
+2026-12-13 01:57:53,896 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 01:57:53,896 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: 0.0944 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 01:57:53,896 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 01:59:57,611 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 6 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:04:20,279 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0666 | F1: 0.5499 | Dice: 0.3913 | Mean IoU: 0.2846 | Labeled: 1225
+
+                                                                                                   
+2026-12-13 02:05:11,874 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 6 | labelled 1225 (+R 103) | F1 0.6125 | mIoU 0.3075
+2026-12-13 02:05:11,961 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:05:11,961 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: -0.0199 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:05:11,961 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 02:07:28,780 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 7 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 02:11:50,308 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0638 | F1: 0.6394 | Dice: 0.4632 | Mean IoU: 0.3575 | Labeled: 1369
+
+                                                                                                   
+2026-12-13 02:12:41,606 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 7 | labelled 1369 (+R 103) | F1 0.6190 | mIoU 0.3240
+2026-12-13 02:12:41,730 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:12:41,730 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: 0.0895 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:12:41,731 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 02:14:53,497 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Group C: cycle 8 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 02:19:14,752 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Epoch 1 | Loss: 0.0671 | F1: 0.4733 | Dice: 0.3067 | Mean IoU: 0.2216 | Labeled: 1513
+
+                                                                                                   
+2026-12-13 02:20:11,358 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - TEST CURVE | cycle 8 | labelled 1513 (+R 103) | F1 0.5311 | mIoU 0.2061
+2026-12-13 02:20:11,463 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:20:11,463 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Reward: -0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:20:11,463 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - RL Active Learning completed in 1:01:35.109084
+2026-12-13 02:20:11,463 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - Total system time: 1:02:44.315896
+2026-12-13 02:20:11,803 - rvC3_crackseg9k_pg_ES_s123_RL - INFO - FINAL TEST | F1 0.5311 | dice 0.2898 | mIoU 0.2061
+=== rvC3_crackseg9k_pg_ES_s123 done 02:20:13
+=== rvC3_crackseg9k_pg_BF_s123 start 02:20:13
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 02:20:41,353 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/crackseg9k_pg/12_13/rvC3_crackseg9k_pg_BF_s123_crackseg9k_simple_diversity_rl_policy_0220.json
+2026-12-13 02:20:41,445 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_crackseg9k_pg_BF_s123_simple_diversity_rl_policy_0220
+[CrackSeg9K] 7224 samples for split='train' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 103 samples for split='val' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 1832 samples for split='test' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/crackseg9k_simple_diversity_n361_s123_5318edfc8a67.json
+2026-12-13 02:20:45,324 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - RL AL initialized with 361 labeled and 6863 unlabeled samples
+2026-12-13 02:20:45,324 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward mode: f1
+2026-12-13 02:20:45,324 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - RL AL initialized with 361 labeled samples
+2026-12-13 02:20:45,324 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 02:21:47,200 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 02:22:21,160 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.2157 | F1: 0.0759 | Dice: 0.0427 | Mean IoU: 0.0289 | Labeled: 361
+
+                                                                                                   
+2026-12-13 02:23:12,596 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 0 | labelled 361 (+R 103) | F1 0.1449 | mIoU 0.0367
+2026-12-13 02:23:12,612 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 02:25:21,559 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 1 action x0.5 -> 72 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:29:42,812 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0987 | F1: 0.0682 | Dice: 0.0389 | Mean IoU: 0.0254 | Labeled: 433
+
+                                                                                                   
+2026-12-13 02:30:33,243 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 1 | labelled 433 (+R 103) | F1 0.1469 | mIoU 0.0323
+2026-12-13 02:30:33,282 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:30:33,282 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: -0.0077 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:30:33,282 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 02:32:44,116 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 2 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:37:03,776 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0888 | F1: 0.2292 | Dice: 0.1455 | Mean IoU: 0.1030 | Labeled: 577
+
+                                                                                                   
+2026-12-13 02:37:54,326 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 2 | labelled 577 (+R 103) | F1 0.3280 | mIoU 0.0975
+2026-12-13 02:37:54,375 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:37:54,375 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:37:54,375 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 02:39:58,791 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 3 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:44:16,250 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0814 | F1: 0.3305 | Dice: 0.2353 | Mean IoU: 0.1601 | Labeled: 721
+
+                                                                                                   
+2026-12-13 02:45:10,775 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 3 | labelled 721 (+R 103) | F1 0.4686 | mIoU 0.1764
+2026-12-13 02:45:10,829 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:45:10,829 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:45:10,829 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 02:47:22,334 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 4 action x1.5 -> 216 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:51:47,122 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0781 | F1: 0.4134 | Dice: 0.2801 | Mean IoU: 0.1983 | Labeled: 937
+
+                                                                                                   
+2026-12-13 02:52:38,423 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 4 | labelled 937 (+R 103) | F1 0.5360 | mIoU 0.2328
+2026-12-13 02:52:38,535 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:52:38,535 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: 0.0829 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:52:38,535 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 02:54:35,994 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 5 action x0.5 -> 72 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 02:58:55,620 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0722 | F1: 0.4751 | Dice: 0.3436 | Mean IoU: 0.2473 | Labeled: 1009
+
+                                                                                                   
+2026-12-13 02:59:46,973 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 5 | labelled 1009 (+R 103) | F1 0.5687 | mIoU 0.2655
+2026-12-13 02:59:47,046 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:59:47,046 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: 0.0617 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:59:47,047 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 03:01:50,470 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 6 action x2.0 -> 288 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:06:10,809 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0702 | F1: 0.4967 | Dice: 0.3206 | Mean IoU: 0.2406 | Labeled: 1297
+
+                                                                                                   
+2026-12-13 03:07:01,831 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 6 | labelled 1297 (+R 103) | F1 0.5464 | mIoU 0.2295
+2026-12-13 03:07:01,985 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:07:01,985 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: 0.0216 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:07:01,985 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 03:09:14,596 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: cycle 7 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 03:13:35,396 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Epoch 1 | Loss: 0.0668 | F1: 0.3895 | Dice: 0.2823 | Mean IoU: 0.1947 | Labeled: 1441
+
+                                                                                                   
+2026-12-13 03:14:28,814 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - TEST CURVE | cycle 7 | labelled 1441 (+R 103) | F1 0.5000 | mIoU 0.2383
+2026-12-13 03:14:28,911 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:14:28,912 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Reward: -0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:14:28,912 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 03:16:17,631 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Group C: policy chose STOP at cycle 8
+2026-12-13 03:16:17,632 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - No samples selected this cycle.
+2026-12-13 03:16:17,632 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - RL Active Learning completed in 0:54:30.432388
+2026-12-13 03:16:17,632 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - Total system time: 0:55:36.513908
+2026-12-13 03:16:17,936 - rvC3_crackseg9k_pg_BF_s123_RL - INFO - FINAL TEST | F1 0.5000 | dice 0.3398 | mIoU 0.2383
+=== rvC3_crackseg9k_pg_BF_s123 done 03:16:19
+=== rvC3_crackseg9k_pg_BS_s123 start 03:16:19
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 03:16:43,068 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/crackseg9k_pg/12_13/rvC3_crackseg9k_pg_BS_s123_crackseg9k_simple_diversity_rl_policy_0316.json
+2026-12-13 03:16:43,078 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_crackseg9k_pg_BS_s123_simple_diversity_rl_policy_0316
+[CrackSeg9K] 7224 samples for split='train' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 103 samples for split='val' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 1832 samples for split='test' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/crackseg9k_simple_diversity_n361_s123_5318edfc8a67.json
+2026-12-13 03:16:48,061 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - RL AL initialized with 361 labeled and 6863 unlabeled samples
+2026-12-13 03:16:48,062 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward mode: f1
+2026-12-13 03:16:48,062 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - RL AL initialized with 361 labeled samples
+2026-12-13 03:16:48,062 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 03:17:51,094 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 03:18:25,577 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.2153 | F1: 0.0602 | Dice: 0.0371 | Mean IoU: 0.0234 | Labeled: 361
+
+                                                                                                   
+2026-12-13 03:19:20,350 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 0 | labelled 361 (+R 103) | F1 0.1998 | mIoU 0.0386
+2026-12-13 03:19:20,362 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 03:21:49,894 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 1 action x0.5 -> 72 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:26:08,823 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0975 | F1: 0.1468 | Dice: 0.0879 | Mean IoU: 0.0588 | Labeled: 433
+
+                                                                                                   
+2026-12-13 03:27:03,532 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 1 | labelled 433 (+R 103) | F1 0.2984 | mIoU 0.0770
+2026-12-13 03:27:03,570 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:27:03,570 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: 0.0866 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:27:03,570 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 03:29:19,637 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 2 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:33:46,131 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0890 | F1: 0.4058 | Dice: 0.2786 | Mean IoU: 0.1953 | Labeled: 577
+
+                                                                                                   
+2026-12-13 03:34:38,052 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 2 | labelled 577 (+R 103) | F1 0.4867 | mIoU 0.2013
+2026-12-13 03:34:38,109 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:34:38,109 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:34:38,109 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 03:36:53,653 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 3 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:41:13,271 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0835 | F1: 0.4316 | Dice: 0.2972 | Mean IoU: 0.2152 | Labeled: 721
+
+                                                                                                   
+2026-12-13 03:42:04,215 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 3 | labelled 721 (+R 103) | F1 0.4868 | mIoU 0.1835
+2026-12-13 03:42:04,271 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:42:04,271 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: 0.0258 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:42:04,271 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 03:44:15,742 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 4 action x1.5 -> 216 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:48:34,036 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0797 | F1: 0.5443 | Dice: 0.3466 | Mean IoU: 0.2634 | Labeled: 937
+
+                                                                                                   
+2026-12-13 03:49:27,552 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 4 | labelled 937 (+R 103) | F1 0.5474 | mIoU 0.2359
+2026-12-13 03:49:27,619 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:49:27,620 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:49:27,620 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 03:51:35,681 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 5 action x0.5 -> 72 images (learned choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 03:55:51,417 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0718 | F1: 0.5111 | Dice: 0.3519 | Mean IoU: 0.2574 | Labeled: 1009
+
+                                                                                                   
+2026-12-13 03:56:41,547 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 5 | labelled 1009 (+R 103) | F1 0.5213 | mIoU 0.2169
+2026-12-13 03:56:41,646 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:56:41,646 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: -0.0331 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:56:41,647 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 03:58:48,751 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 6 action x2.0 -> 288 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:02:56,372 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0701 | F1: 0.5725 | Dice: 0.4216 | Mean IoU: 0.3153 | Labeled: 1297
+
+                                                                                                   
+2026-12-13 04:03:47,072 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 6 | labelled 1297 (+R 103) | F1 0.5810 | mIoU 0.2910
+2026-12-13 04:03:47,218 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:03:47,218 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: 0.0613 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:03:47,218 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 04:05:45,364 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: cycle 7 action x1.0 -> 144 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:09:55,536 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Epoch 1 | Loss: 0.0662 | F1: 0.5400 | Dice: 0.3600 | Mean IoU: 0.2686 | Labeled: 1441
+
+                                                                                                   
+2026-12-13 04:10:45,450 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - TEST CURVE | cycle 7 | labelled 1441 (+R 103) | F1 0.5623 | mIoU 0.2433
+2026-12-13 04:10:45,557 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:10:45,557 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Reward: -0.0324 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:10:45,557 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 04:12:26,048 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Group C: policy chose STOP at cycle 8
+2026-12-13 04:12:26,049 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - No samples selected this cycle.
+2026-12-13 04:12:26,049 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - RL Active Learning completed in 0:54:34.955842
+2026-12-13 04:12:26,049 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - Total system time: 0:55:43.148208
+2026-12-13 04:12:26,402 - rvC3_crackseg9k_pg_BS_s123_RL - INFO - FINAL TEST | F1 0.5623 | dice 0.3368 | mIoU 0.2433
+=== rvC3_crackseg9k_pg_BS_s123 done 04:12:28
+=== rvC3_crackseg9k_pg_BgF_s123 start 04:12:28
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 04:12:43,306 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/crackseg9k_pg/12_13/rvC3_crackseg9k_pg_BgF_s123_crackseg9k_simple_diversity_rl_policy_0412.json
+2026-12-13 04:12:43,307 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_crackseg9k_pg_BgF_s123_simple_diversity_rl_policy_0412
+[CrackSeg9K] 7224 samples for split='train' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 103 samples for split='val' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+[CrackSeg9K] 1832 samples for split='test' (val_source=dir, val_fraction=0.0, val_seed=12345, val_count=0)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/crackseg9k_simple_diversity_n361_s123_5318edfc8a67.json
+2026-12-13 04:12:47,350 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - RL AL initialized with 361 labeled and 6863 unlabeled samples
+2026-12-13 04:12:47,351 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward mode: f1
+2026-12-13 04:12:47,351 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - RL AL initialized with 361 labeled samples
+2026-12-13 04:12:47,351 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 04:13:50,530 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 04:14:23,991 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.2164 | F1: 0.0815 | Dice: 0.0436 | Mean IoU: 0.0311 | Labeled: 361
+
+                                                                                                   
+2026-12-13 04:15:14,699 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 0 | labelled 361 (+R 103) | F1 0.1272 | mIoU 0.0294
+2026-12-13 04:15:14,713 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 04:17:18,960 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 1 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 04:21:30,617 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0950 | F1: 0.2135 | Dice: 0.1329 | Mean IoU: 0.0938 | Labeled: 505
+
+                                                                                                   
+2026-12-13 04:22:28,996 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 1 | labelled 505 (+R 103) | F1 0.2710 | mIoU 0.0781
+2026-12-13 04:22:29,038 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:22:29,038 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:22:29,039 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 04:24:30,140 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 2 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:28:39,423 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0842 | F1: 0.3331 | Dice: 0.2583 | Mean IoU: 0.1748 | Labeled: 649
+
+                                                                                                   
+2026-12-13 04:29:33,861 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 2 | labelled 649 (+R 103) | F1 0.3919 | mIoU 0.1571
+2026-12-13 04:29:33,911 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:29:33,911 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:29:33,911 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 04:31:32,876 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 3 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:35:42,649 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0740 | F1: 0.4587 | Dice: 0.2978 | Mean IoU: 0.2202 | Labeled: 793
+
+                                                                                                   
+2026-12-13 04:36:43,899 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 3 | labelled 793 (+R 103) | F1 0.5373 | mIoU 0.2075
+2026-12-13 04:36:44,088 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:36:44,088 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:36:44,088 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 04:38:50,479 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 4 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 04:42:57,767 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0691 | F1: 0.5516 | Dice: 0.3763 | Mean IoU: 0.2779 | Labeled: 937
+
+                                                                                                   
+2026-12-13 04:43:48,410 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 4 | labelled 937 (+R 103) | F1 0.6008 | mIoU 0.2871
+2026-12-13 04:43:48,480 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:43:48,480 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.0929 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:43:48,481 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 04:45:42,121 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 5 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 04:49:52,934 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0663 | F1: 0.5778 | Dice: 0.3999 | Mean IoU: 0.3036 | Labeled: 1081
+
+                                                                                                   
+2026-12-13 04:50:43,064 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 5 | labelled 1081 (+R 103) | F1 0.6002 | mIoU 0.2900
+2026-12-13 04:50:43,136 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:50:43,136 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.0262 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:50:43,136 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 04:52:32,673 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 6 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:56:41,865 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0636 | F1: 0.5794 | Dice: 0.3981 | Mean IoU: 0.2966 | Labeled: 1225
+
+                                                                                                   
+2026-12-13 04:57:32,150 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 6 | labelled 1225 (+R 103) | F1 0.6021 | mIoU 0.2633
+2026-12-13 04:57:32,243 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:57:32,243 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: 0.0016 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:57:32,243 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 04:59:15,297 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 7 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:03:24,030 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0628 | F1: 0.5753 | Dice: 0.4601 | Mean IoU: 0.3405 | Labeled: 1369
+
+                                                                                                   
+2026-12-13 05:04:14,491 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 7 | labelled 1369 (+R 103) | F1 0.6028 | mIoU 0.3370
+2026-12-13 05:04:14,600 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:04:14,600 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: -0.0041 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:04:14,600 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 05:05:55,006 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Group C: cycle 8 action x1.0 -> 144 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:10:03,638 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Epoch 1 | Loss: 0.0620 | F1: 0.4943 | Dice: 0.3241 | Mean IoU: 0.2306 | Labeled: 1513
+
+                                                                                                   
+2026-12-13 05:10:53,984 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - TEST CURVE | cycle 8 | labelled 1513 (+R 103) | F1 0.6025 | mIoU 0.2857
+2026-12-13 05:10:54,075 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:10:54,075 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Reward: -0.0810 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:10:54,075 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - RL Active Learning completed in 0:57:03.545219
+2026-12-13 05:10:54,075 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - Total system time: 0:58:10.920199
+2026-12-13 05:10:54,390 - rvC3_crackseg9k_pg_BgF_s123_RL - INFO - FINAL TEST | F1 0.6025 | dice 0.3907 | mIoU 0.2857
+=== rvC3_crackseg9k_pg_BgF_s123 done 05:10:56
+end Sun Dec 13 05:10:56 AM GMT 2026

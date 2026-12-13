@@ -1,0 +1,566 @@
+node gpu10 | Sun Dec 13 01:53:10 AM GMT 2026 | job 1223789 | commit f087c82 | GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-1865cf30-23ce-4517-5763-531e118db13e) 
+=== rvC3_omnicrack30k_ES_s2026 start 01:53:10
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 01:54:40,151 - rvC3_omnicrack30k_ES_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/omnicrack30k/12_13/rvC3_omnicrack30k_ES_s2026_omnicrack30k_simple_diversity_rl_policy_0154.json
+2026-12-13 01:54:40,152 - rvC3_omnicrack30k_ES_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_omnicrack30k_ES_s2026_simple_diversity_rl_policy_0154
+[OmniCrack30k] 13963 samples for split='train' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 100 samples for split='val' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 2080 samples for split='test' (val_count=100, val_seed=12345, cache=yes)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/omnicrack30k_simple_diversity_n698_s2026_33958190cc3f.json
+2026-12-13 01:54:42,569 - rvC3_omnicrack30k_ES_s2026_RL - INFO - RL AL initialized with 698 labeled and 13265 unlabeled samples
+2026-12-13 01:54:42,569 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward mode: f1
+2026-12-13 01:54:42,570 - rvC3_omnicrack30k_ES_s2026_RL - INFO - RL AL initialized with 698 labeled samples
+2026-12-13 01:54:42,570 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 01:55:22,750 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 01:55:43,964 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.1085 | F1: 0.0000 | Dice: 0.0000 | Mean IoU: 0.0000 | Labeled: 698
+
+                                                                                                   
+2026-12-13 01:59:49,993 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 698 (+R 100) | F1 0.0000 | mIoU 0.0000
+2026-12-13 01:59:50,012 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 02:02:39,556 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 1 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:05:18,405 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0613 | F1: 0.0022 | Dice: 0.0009 | Mean IoU: 0.0005 | Labeled: 977
+
+                                                                                                    
+2026-12-13 02:06:47,721 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 977 (+R 100) | F1 0.0029 | mIoU 0.0007
+2026-12-13 02:06:47,776 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:06:47,776 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0022 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:06:47,776 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 02:08:48,600 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 2 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:11:21,915 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0543 | F1: 0.1913 | Dice: 0.0619 | Mean IoU: 0.0429 | Labeled: 1256
+
+                                                                                                    
+2026-12-13 02:12:50,413 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 1256 (+R 100) | F1 0.2164 | mIoU 0.0506
+2026-12-13 02:12:50,482 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:12:50,482 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:12:50,482 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 02:14:55,490 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 3 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:17:32,197 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0524 | F1: 0.2724 | Dice: 0.1227 | Mean IoU: 0.0825 | Labeled: 1535
+
+                                                                                                    
+2026-12-13 02:18:58,780 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 1535 (+R 100) | F1 0.3125 | mIoU 0.0907
+2026-12-13 02:18:58,838 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:18:58,838 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0811 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:18:58,838 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 02:20:58,211 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 4 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:23:34,623 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0506 | F1: 0.3262 | Dice: 0.1377 | Mean IoU: 0.0965 | Labeled: 1814
+
+                                                                                                    
+2026-12-13 02:24:56,803 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 1814 (+R 100) | F1 0.3549 | mIoU 0.1017
+2026-12-13 02:24:56,866 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:24:56,867 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0537 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:24:56,867 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 02:26:47,073 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 5 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:29:20,318 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0501 | F1: 0.3287 | Dice: 0.1384 | Mean IoU: 0.0963 | Labeled: 2093
+
+                                                                                                    
+2026-12-13 02:30:42,537 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 2093 (+R 100) | F1 0.3797 | mIoU 0.1111
+2026-12-13 02:30:42,658 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:30:42,658 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0025 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:30:42,658 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 02:32:41,744 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 6 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:35:15,566 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0502 | F1: 0.2836 | Dice: 0.1085 | Mean IoU: 0.0750 | Labeled: 2372
+
+                                                                                                    
+2026-12-13 02:36:38,912 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 2372 (+R 100) | F1 0.3312 | mIoU 0.0876
+2026-12-13 02:36:39,002 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:36:39,003 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: -0.0451 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:36:39,003 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 02:38:32,799 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 7 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 02:41:06,962 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0501 | F1: 0.3068 | Dice: 0.1282 | Mean IoU: 0.0864 | Labeled: 2651
+
+                                                                                                    
+2026-12-13 02:42:28,522 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 2651 (+R 100) | F1 0.3709 | mIoU 0.1042
+2026-12-13 02:42:28,627 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:42:28,628 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0233 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:42:28,628 - rvC3_omnicrack30k_ES_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 02:44:23,414 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Group C: cycle 8 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:46:55,358 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Epoch 1 | Loss: 0.0498 | F1: 0.3719 | Dice: 0.1798 | Mean IoU: 0.1265 | Labeled: 2930
+
+                                                                                                    
+2026-12-13 02:49:21,692 - rvC3_omnicrack30k_ES_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 2930 (+R 100) | F1 0.4129 | mIoU 0.1330
+2026-12-13 02:49:21,803 - rvC3_omnicrack30k_ES_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:49:21,803 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Reward: 0.0650 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:49:21,803 - rvC3_omnicrack30k_ES_s2026_RL - INFO - RL Active Learning completed in 0:53:59.053143
+2026-12-13 02:49:21,803 - rvC3_omnicrack30k_ES_s2026_RL - INFO - Total system time: 0:54:41.836292
+2026-12-13 02:49:22,216 - rvC3_omnicrack30k_ES_s2026_RL - INFO - FINAL TEST | F1 0.4129 | dice 0.1821 | mIoU 0.1330
+=== rvC3_omnicrack30k_ES_s2026 done 02:49:24
+=== rvC3_omnicrack30k_BF_s2026 start 02:49:24
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 02:49:38,912 - rvC3_omnicrack30k_BF_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/omnicrack30k/12_13/rvC3_omnicrack30k_BF_s2026_omnicrack30k_simple_diversity_rl_policy_0249.json
+2026-12-13 02:49:38,913 - rvC3_omnicrack30k_BF_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_omnicrack30k_BF_s2026_simple_diversity_rl_policy_0249
+[OmniCrack30k] 13963 samples for split='train' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 100 samples for split='val' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 2080 samples for split='test' (val_count=100, val_seed=12345, cache=yes)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/omnicrack30k_simple_diversity_n698_s2026_33958190cc3f.json
+2026-12-13 02:49:40,898 - rvC3_omnicrack30k_BF_s2026_RL - INFO - RL AL initialized with 698 labeled and 13265 unlabeled samples
+2026-12-13 02:49:40,898 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward mode: f1
+2026-12-13 02:49:40,899 - rvC3_omnicrack30k_BF_s2026_RL - INFO - RL AL initialized with 698 labeled samples
+2026-12-13 02:49:40,899 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 02:50:17,601 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 02:50:39,561 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.1096 | F1: 0.0000 | Dice: 0.0000 | Mean IoU: 0.0000 | Labeled: 698
+
+                                                                                                   
+2026-12-13 02:52:56,284 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 698 (+R 100) | F1 0.0000 | mIoU 0.0000
+2026-12-13 02:52:56,301 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 02:54:51,593 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 1 action x2.0 -> 558 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 02:57:25,946 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0630 | F1: 0.2872 | Dice: 0.1242 | Mean IoU: 0.0848 | Labeled: 1256
+
+                                                                                                    
+2026-12-13 02:59:31,337 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 1256 (+R 100) | F1 0.3137 | mIoU 0.0890
+2026-12-13 02:59:31,369 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 02:59:31,369 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 02:59:31,369 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 03:01:22,122 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 2 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:04:02,623 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0525 | F1: 0.2329 | Dice: 0.0787 | Mean IoU: 0.0525 | Labeled: 1396
+
+                                                                                                   
+2026-12-13 03:05:36,000 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 1396 (+R 100) | F1 0.2257 | mIoU 0.0552
+2026-12-13 03:05:36,066 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:05:36,066 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: -0.0543 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:05:36,066 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 03:07:22,868 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 3 action x2.0 -> 558 images (random choice)
+
+                                                            
+
+                                                                                                  
+2026-12-13 03:10:01,940 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0510 | F1: 0.4058 | Dice: 0.1621 | Mean IoU: 0.1168 | Labeled: 1954
+
+                                                                                                    
+2026-12-13 03:11:23,974 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 1954 (+R 100) | F1 0.4157 | mIoU 0.1227
+2026-12-13 03:11:24,150 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:11:24,150 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:11:24,151 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 03:13:28,424 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 4 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:16:08,480 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0494 | F1: 0.4185 | Dice: 0.1724 | Mean IoU: 0.1228 | Labeled: 2094
+
+                                                                                                    
+2026-12-13 03:17:51,092 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 2094 (+R 100) | F1 0.4407 | mIoU 0.1307
+2026-12-13 03:17:51,194 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:17:51,194 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: 0.0127 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:17:51,195 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 03:19:28,188 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 5 action x1.0 -> 279 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:22:02,808 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0479 | F1: 0.3783 | Dice: 0.1490 | Mean IoU: 0.1055 | Labeled: 2373
+
+                                                                                                    
+2026-12-13 03:24:03,469 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 2373 (+R 100) | F1 0.3777 | mIoU 0.1087
+2026-12-13 03:24:03,549 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:24:03,549 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: -0.0402 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:24:03,549 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 03:25:36,269 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 6 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:28:09,070 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0471 | F1: 0.4730 | Dice: 0.1858 | Mean IoU: 0.1338 | Labeled: 2513
+
+                                                                                                    
+2026-12-13 03:30:21,313 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 2513 (+R 100) | F1 0.5057 | mIoU 0.1418
+2026-12-13 03:30:21,405 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:30:21,405 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: 0.0947 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:30:21,406 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 03:31:55,275 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 7 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:34:28,395 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0475 | F1: 0.4836 | Dice: 0.2182 | Mean IoU: 0.1587 | Labeled: 2653
+
+                                                                                                    
+2026-12-13 03:36:34,679 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 2653 (+R 100) | F1 0.5029 | mIoU 0.1657
+2026-12-13 03:36:34,789 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:36:34,789 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: 0.0106 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:36:34,789 - rvC3_omnicrack30k_BF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 03:38:14,530 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Group C: cycle 8 action x1.0 -> 277 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:40:47,365 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Epoch 1 | Loss: 0.0478 | F1: 0.4818 | Dice: 0.2099 | Mean IoU: 0.1528 | Labeled: 2930
+
+                                                                                                    
+2026-12-13 03:42:55,165 - rvC3_omnicrack30k_BF_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 2930 (+R 100) | F1 0.5062 | mIoU 0.1621
+2026-12-13 03:42:55,278 - rvC3_omnicrack30k_BF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:42:55,278 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Reward: -0.0019 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:42:55,279 - rvC3_omnicrack30k_BF_s2026_RL - INFO - RL Active Learning completed in 0:52:37.677372
+2026-12-13 03:42:55,279 - rvC3_omnicrack30k_BF_s2026_RL - INFO - Total system time: 0:53:16.477205
+2026-12-13 03:42:55,740 - rvC3_omnicrack30k_BF_s2026_RL - INFO - FINAL TEST | F1 0.5062 | dice 0.2175 | mIoU 0.1621
+=== rvC3_omnicrack30k_BF_s2026 done 03:42:57
+=== rvC3_omnicrack30k_BS_s2026 start 03:42:58
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 03:43:13,707 - rvC3_omnicrack30k_BS_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/omnicrack30k/12_13/rvC3_omnicrack30k_BS_s2026_omnicrack30k_simple_diversity_rl_policy_0343.json
+2026-12-13 03:43:13,713 - rvC3_omnicrack30k_BS_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_omnicrack30k_BS_s2026_simple_diversity_rl_policy_0343
+[OmniCrack30k] 13963 samples for split='train' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 100 samples for split='val' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 2080 samples for split='test' (val_count=100, val_seed=12345, cache=yes)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/omnicrack30k_simple_diversity_n698_s2026_33958190cc3f.json
+2026-12-13 03:43:15,669 - rvC3_omnicrack30k_BS_s2026_RL - INFO - RL AL initialized with 698 labeled and 13265 unlabeled samples
+2026-12-13 03:43:15,670 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward mode: f1
+2026-12-13 03:43:15,670 - rvC3_omnicrack30k_BS_s2026_RL - INFO - RL AL initialized with 698 labeled samples
+2026-12-13 03:43:15,670 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 03:43:52,793 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                
+2026-12-13 03:44:15,325 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.1083 | F1: 0.0000 | Dice: 0.0000 | Mean IoU: 0.0000 | Labeled: 698
+
+                                                                                                    
+2026-12-13 03:46:10,221 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 698 (+R 100) | F1 0.0000 | mIoU 0.0000
+2026-12-13 03:46:10,238 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 03:48:09,372 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 1 action x2.0 -> 558 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:50:43,032 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0661 | F1: 0.2129 | Dice: 0.0692 | Mean IoU: 0.0475 | Labeled: 1256
+
+                                                                                                   
+2026-12-13 03:52:45,162 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 1256 (+R 100) | F1 0.2248 | mIoU 0.0530
+2026-12-13 03:52:45,193 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:52:45,193 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:52:45,194 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 03:54:36,425 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 2 action x0.5 -> 140 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 03:57:11,562 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0544 | F1: 0.3132 | Dice: 0.1335 | Mean IoU: 0.0923 | Labeled: 1396
+
+                                                                                                    
+2026-12-13 03:59:29,386 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 1396 (+R 100) | F1 0.3105 | mIoU 0.0889
+2026-12-13 03:59:29,473 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 03:59:29,474 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 03:59:29,474 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 04:01:25,084 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 3 action x2.0 -> 558 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:03:55,649 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0497 | F1: 0.4255 | Dice: 0.1877 | Mean IoU: 0.1342 | Labeled: 1954
+
+                                                                                                    
+2026-12-13 04:05:58,736 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 1954 (+R 100) | F1 0.4377 | mIoU 0.1352
+2026-12-13 04:05:58,816 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:05:58,816 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:05:58,817 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 04:07:49,208 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 4 action x0.5 -> 140 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:10:24,021 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0469 | F1: 0.4395 | Dice: 0.2021 | Mean IoU: 0.1433 | Labeled: 2094
+
+                                                                                                    
+2026-12-13 04:12:39,488 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 2094 (+R 100) | F1 0.4567 | mIoU 0.1464
+2026-12-13 04:12:39,555 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:12:39,555 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.0140 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:12:39,555 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 04:14:39,004 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 5 action x1.0 -> 279 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:17:11,389 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0460 | F1: 0.4561 | Dice: 0.1975 | Mean IoU: 0.1423 | Labeled: 2373
+
+                                                                                                    
+2026-12-13 04:19:25,349 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 2373 (+R 100) | F1 0.5114 | mIoU 0.1614
+2026-12-13 04:19:25,430 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:19:25,430 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.0166 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:19:25,431 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 04:21:15,676 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 6 action x0.5 -> 140 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:23:47,380 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0464 | F1: 0.4222 | Dice: 0.1704 | Mean IoU: 0.1228 | Labeled: 2513
+
+                                                                                                    
+2026-12-13 04:26:05,801 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 2513 (+R 100) | F1 0.4742 | mIoU 0.1354
+2026-12-13 04:26:05,892 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:26:05,892 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: -0.0339 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:26:05,893 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 04:28:05,180 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 7 action x0.5 -> 140 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:30:36,173 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0459 | F1: 0.4631 | Dice: 0.1942 | Mean IoU: 0.1414 | Labeled: 2653
+
+                                                                                                    
+2026-12-13 04:32:54,088 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 2653 (+R 100) | F1 0.4889 | mIoU 0.1482
+2026-12-13 04:32:54,187 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:32:54,187 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: 0.0409 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:32:54,187 - rvC3_omnicrack30k_BS_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 04:34:49,283 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Group C: cycle 8 action x1.0 -> 277 images (learned choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:37:20,151 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Epoch 1 | Loss: 0.0453 | F1: 0.4426 | Dice: 0.1785 | Mean IoU: 0.1309 | Labeled: 2930
+
+                                                                                                    
+2026-12-13 04:39:05,287 - rvC3_omnicrack30k_BS_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 2930 (+R 100) | F1 0.4937 | mIoU 0.1403
+2026-12-13 04:39:05,464 - rvC3_omnicrack30k_BS_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:39:05,464 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Reward: -0.0206 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:39:05,464 - rvC3_omnicrack30k_BS_s2026_RL - INFO - RL Active Learning completed in 0:55:12.671131
+2026-12-13 04:39:05,464 - rvC3_omnicrack30k_BS_s2026_RL - INFO - Total system time: 0:55:51.918302
+2026-12-13 04:39:05,876 - rvC3_omnicrack30k_BS_s2026_RL - INFO - FINAL TEST | F1 0.4937 | dice 0.1864 | mIoU 0.1403
+=== rvC3_omnicrack30k_BS_s2026 done 04:39:08
+=== rvC3_omnicrack30k_BgF_s2026 start 04:39:08
+Data modules package initialized.
+Model packages initialized.
+2026-12-13 04:39:21,964 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - the results will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/omnicrack30k/12_13/rvC3_omnicrack30k_BgF_s2026_omnicrack30k_simple_diversity_rl_policy_0439.json
+2026-12-13 04:39:21,965 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - checkpoints will be saved in: /home3/vzcl68/Code/Active_Learning_Benchmarking/results/revision_C/S3/checkpoints/12_13/rvC3_omnicrack30k_BgF_s2026_simple_diversity_rl_policy_0439
+[OmniCrack30k] 13963 samples for split='train' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 100 samples for split='val' (val_count=100, val_seed=12345, cache=yes)
+[OmniCrack30k] 2080 samples for split='test' (val_count=100, val_seed=12345, cache=yes)
+Applying cold start strategy: simple_diversity
+  first set loaded: results/revision_C/initial_sets/omnicrack30k_simple_diversity_n698_s2026_33958190cc3f.json
+2026-12-13 04:39:23,886 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - RL AL initialized with 698 labeled and 13265 unlabeled samples
+2026-12-13 04:39:23,887 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward mode: f1
+2026-12-13 04:39:23,887 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - RL AL initialized with 698 labeled samples
+2026-12-13 04:39:23,887 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Training oracle model on initial labeled set
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+
+                                                                       
+2026-12-13 04:40:01,132 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Starting RL Active Learning
+
+                                                          
+
+                                                                                                 
+2026-12-13 04:40:22,494 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.1097 | F1: 0.0000 | Dice: 0.0000 | Mean IoU: 0.0000 | Labeled: 698
+
+                                                                                                    
+2026-12-13 04:41:37,510 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 0 | labelled 698 (+R 100) | F1 0.0000 | mIoU 0.0000
+2026-12-13 04:41:37,526 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 1/8 ===
+2026-12-13 04:43:29,524 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 1 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 04:46:16,050 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0560 | F1: 0.0166 | Dice: 0.0075 | Mean IoU: 0.0041 | Labeled: 838
+
+                                                                                                    
+2026-12-13 04:50:34,036 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 1 | labelled 838 (+R 100) | F1 0.0149 | mIoU 0.0031
+2026-12-13 04:50:34,066 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:50:34,066 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.0166 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:50:34,066 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 2/8 ===
+2026-12-13 04:52:33,628 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 2 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 04:55:08,482 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0520 | F1: 0.0937 | Dice: 0.0318 | Mean IoU: 0.0220 | Labeled: 978
+
+                                                                                                    
+2026-12-13 04:57:26,923 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 2 | labelled 978 (+R 100) | F1 0.0951 | mIoU 0.0219
+2026-12-13 04:57:26,961 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 04:57:26,961 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.0772 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 04:57:26,962 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 3/8 ===
+2026-12-13 04:59:16,060 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 3 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:01:49,468 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0503 | F1: 0.2017 | Dice: 0.0952 | Mean IoU: 0.0634 | Labeled: 1118
+
+                                                                                                    
+2026-12-13 05:04:09,093 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 3 | labelled 1118 (+R 100) | F1 0.2319 | mIoU 0.0655
+2026-12-13 05:04:09,143 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:04:09,143 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.1000 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:04:09,143 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 4/8 ===
+2026-12-13 05:05:50,801 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 4 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:08:23,000 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0520 | F1: 0.2243 | Dice: 0.1004 | Mean IoU: 0.0670 | Labeled: 1258
+
+                                                                                                    
+2026-12-13 05:10:40,824 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 4 | labelled 1258 (+R 100) | F1 0.2612 | mIoU 0.0733
+2026-12-13 05:10:40,890 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:10:40,890 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.0226 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:10:40,890 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 5/8 ===
+2026-12-13 05:12:27,680 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 5 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:15:01,589 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0529 | F1: 0.3102 | Dice: 0.1296 | Mean IoU: 0.0889 | Labeled: 1398
+
+                                                                                                    
+2026-12-13 05:17:20,050 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 5 | labelled 1398 (+R 100) | F1 0.3513 | mIoU 0.1010
+2026-12-13 05:17:20,125 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:17:20,125 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.0859 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:17:20,126 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 6/8 ===
+2026-12-13 05:19:01,455 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 6 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                
+2026-12-13 05:21:33,792 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0523 | F1: 0.2305 | Dice: 0.0999 | Mean IoU: 0.0679 | Labeled: 1538
+
+                                                                                                    
+2026-12-13 05:23:52,369 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 6 | labelled 1538 (+R 100) | F1 0.2717 | mIoU 0.0759
+2026-12-13 05:23:52,452 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:23:52,452 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: -0.0798 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:23:52,453 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 7/8 ===
+2026-12-13 05:25:38,986 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 7 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:28:16,484 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0529 | F1: 0.2835 | Dice: 0.1360 | Mean IoU: 0.0918 | Labeled: 1678
+
+                                                                                                    
+2026-12-13 05:30:36,079 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 7 | labelled 1678 (+R 100) | F1 0.3266 | mIoU 0.1019
+2026-12-13 05:30:36,173 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:30:36,174 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: 0.0531 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:30:36,174 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - 
+=== Reinforcement AL Cycle 8/8 ===
+2026-12-13 05:32:13,878 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Group C: cycle 8 action x0.5 -> 140 images (random choice)
+
+                                                            
+
+                                                                                                 
+2026-12-13 05:34:45,025 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Epoch 1 | Loss: 0.0518 | F1: 0.2385 | Dice: 0.1033 | Mean IoU: 0.0696 | Labeled: 1818
+
+                                                                                                    
+2026-12-13 05:37:07,603 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - TEST CURVE | cycle 8 | labelled 1818 (+R 100) | F1 0.3060 | mIoU 0.0855
+2026-12-13 05:37:07,706 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - No policy update (no query this cycle)
+2026-12-13 05:37:07,706 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Reward: -0.0450 | Baseline: 0.0000 | Advantage: 0.0000
+2026-12-13 05:37:07,706 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - RL Active Learning completed in 0:57:06.574155
+2026-12-13 05:37:07,706 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - Total system time: 0:57:45.902428
+2026-12-13 05:37:08,113 - rvC3_omnicrack30k_BgF_s2026_RL - INFO - FINAL TEST | F1 0.3060 | dice 0.1223 | mIoU 0.0855
+=== rvC3_omnicrack30k_BgF_s2026 done 05:37:10
+end Sun Dec 13 05:37:10 AM GMT 2026
