@@ -96,3 +96,13 @@ the 70 finished B1+B3 checkpoints, and later on the 2 rerun ones. Estimated 3–
   finishes before the meeting is shown; the rest lands after it).
 - 23:04: B5 submitted, 12 jobs (one per level × seed, all 6 arms, Turing, 8 h limit): 1225143–54. Job list
   `results/revision_B/submitted_NCC_20261213.txt`.
+
+## F8. Correction (13 Dec, 23:07): B4 does not start from B1's first images
+
+F1 and F6 said B4 would start from B1's first set (files copied from Hamilton8). It does not. The key of a first-set
+file includes a hash of the pool list, and CrackSeg9k's pool is listed in a different order on NCC than on Hamilton8
+(the directory-order difference found on 10 Dec, addendum D). So the NCC runs did not find the copied files
+(`..._81d4fe3d692d.json`) and computed their own (`crackseg9k_simple_diversity_n361_s{42,123}_5318edfc8a67.json`).
+Within one seed, every B4 run shares that NCC file (V1 is checked as usual). Every B4 contrast is inside B4 on NCC,
+with the 5-epoch reruns as the reference, so no contrast changes. The same will hold for B2 DeepCrack. The copied
+files stay where they are, unused. Seen when written: the first cycles of B4 seeds 42 and 123 (logs only; no result).
